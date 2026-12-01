@@ -1,0 +1,308 @@
+{
+ "type": "reel",
+ "reel_type": "montage in the Virgil V4 format (REELS_FORMULU.md, approved 23 Nov)",
+ "fps": 60,
+ "music": "Axwell, Barricade (V4's audio, studio part left out)",
+ "title": "Milano, 2019–2020",
+ "works": [
+  "cellular-spleens",
+  "wings-of-abyss",
+  "cute-but-unemployed-cartoon-figure",
+  "baby-rights-101",
+  "the-family-dinner-after-a-night-in-jail",
+  "viperella",
+  "duality-of-the-angelic-summarization",
+  "sin-over-black-matter"
+ ],
+ "fast": [
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-17.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:viperella/viperella-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-01.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:viperella/viperella-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-02.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:viperella/viperella-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-03.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:viperella/viperella-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-04.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-06.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:viperella/viperella-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-05.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cellular-spleens/cellular-spleens-detail-06.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:wings-of-abyss/wings-of-abyss-detail-07.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-06.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:baby-rights-101/baby-rights-101-detail-06.jpg"
+  },
+  {
+   "kind": "detail",
+   "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-06.jpg"
+  }
+ ],
+ "assembly": {
+  "kind": "mosaic",
+  "tiles": [
+   {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-08.jpg",
+    "work": "cellular-spleens"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:wings-of-abyss/wings-of-abyss-detail-09.jpg",
+    "work": "wings-of-abyss"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-08.jpg",
+    "work": "cute-but-unemployed-cartoon-figure"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:baby-rights-101/baby-rights-101-detail-08.jpg",
+    "work": "baby-rights-101"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-08.jpg",
+    "work": "the-family-dinner-after-a-night-in-jail"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:viperella/viperella-detail-08.jpg",
+    "work": "viperella"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-08.jpg",
+    "work": "duality-of-the-angelic-summarization"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-08.jpg",
+    "work": "sin-over-black-matter"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-11.jpg",
+    "work": "cellular-spleens"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:wings-of-abyss/wings-of-abyss-detail-10.jpg",
+    "work": "wings-of-abyss"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-11.jpg",
+    "work": "cute-but-unemployed-cartoon-figure"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:baby-rights-101/baby-rights-101-detail-11.jpg",
+    "work": "baby-rights-101"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:the-family-dinner-after-a-night-in-jail/the-family-dinner-after-a-night-in-jail-detail-07.jpg",
+    "work": "the-family-dinner-after-a-night-in-jail"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:viperella/viperella-detail-06.jpg",
+    "work": "viperella"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:duality-of-the-angelic-summarization/duality-of-the-angelic-summarization-detail-11.jpg",
+    "work": "duality-of-the-angelic-summarization"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:sin-over-black-matter/sin-over-black-matter-detail-06.jpg",
+    "work": "sin-over-black-matter"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-14.jpg",
+    "work": "cellular-spleens"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:wings-of-abyss/wings-of-abyss-detail-08.jpg",
+    "work": "wings-of-abyss"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-09.jpg",
+    "work": "cute-but-unemployed-cartoon-figure"
+   },
+   {
+    "kind": "detail",
+    "src": "details2:baby-rights-101/baby-rights-101-detail-14.jpg",
+    "work": "baby-rights-101"
+   }
+  ]
+ }
+}

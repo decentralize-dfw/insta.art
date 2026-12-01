@@ -295,10 +295,24 @@ KOPSTAL = ["angora-mergvs", "kreatine-klaude-kettlebell", "gxd-is-afk-we-banned-
            "painstaking", "gary-grills-cooper", "sept-neuf", "walls-of-perception"]   # high-resolution details only
 
 
-def recipe_kopstal():
-    data = {s: details_of(s)[1] for s in KOPSTAL}
-    groups = [[{"kind": "detail", "src": f} for f in data[s]] for s in KOPSTAL]
-    first = {"kind": "detail", "src": by_name(data["kreatine-klaude-kettlebell"], "kreatine-klaude-kettlebell-detail-01")}
+MILANO = ["cellular-spleens", "wings-of-abyss", "cute-but-unemployed-cartoon-figure", "baby-rights-101",
+          "the-family-dinner-after-a-night-in-jail", "viperella", "duality-of-the-angelic-summarization",
+          "sin-over-black-matter"]                         # 2019-2020, high-resolution details; not the crow
+
+
+def recipe_milano():
+    r = recipe_kopstal(MILANO, first_work="cellular-spleens")
+    r["title"] = "Milano, 2019–2020"
+    return r
+
+
+def recipe_kopstal(works=None, first_work=None):
+    works = works or KOPSTAL
+    data = {s: [f for f in details_of(s)[1] if min(Image.open(workposts.path_of(f)).size) >= 1700] or details_of(s)[1]
+            for s in works}
+    groups = [[{"kind": "detail", "src": f} for f in data[s]] for s in works]
+    first = ({"kind": "detail", "src": data[first_work][len(data[first_work]) - 1]} if first_work else
+             {"kind": "detail", "src": by_name(data["kreatine-klaude-kettlebell"], "kreatine-klaude-kettlebell-detail-01")})
     fast = spread(groups, len(FAST_CUTS), first)
     used = {x["src"] for x in fast}
     tiles, looks = [], []
@@ -306,7 +320,7 @@ def recipe_kopstal():
     def look(f):                                             # the tile as it will be seen, small and grey
         return np.asarray(detail(f, 270, 384).convert("L").resize((27, 38))).astype(float)
 
-    for s in KOPSTAL * 6:                                    # 20 tiles: unused in the fast part where possible,
+    for s in works * 6:                                    # 20 tiles: unused in the fast part where possible,
         spaced = data[s][1::3] + data[s][2::3] + data[s][::3]           # neighbours in a list look alike
         for f in [f for f in spaced if f not in used] + spaced:       # and never two that look alike
             lk = look(f)
@@ -326,7 +340,7 @@ def recipe_kopstal():
         pool.remove(t)
         grid.append(t)
     tiles = grid
-    return {"title": "Kopstal, 2026", "works": KOPSTAL, "fast": fast, "assembly": {"kind": "mosaic", "tiles": tiles}}
+    return {"title": "Kopstal, 2026", "works": works, "fast": fast, "assembly": {"kind": "mosaic", "tiles": tiles}}
 
 
 GENERAL_SKIP = {"the-assassination-of-the-crow"}          # Yiğit: not soon
@@ -361,7 +375,7 @@ def recipe_general():
             "assembly": {"kind": "mosaic", "tiles": mosaic}}
 
 
-RECIPES = {"sept-neuf": recipe_sept_neuf, "kopstal": recipe_kopstal, "genel": recipe_general}
+RECIPES = {"sept-neuf": recipe_sept_neuf, "kopstal": recipe_kopstal, "genel": recipe_general, "milano": recipe_milano}
 
 
 def build(recipe, folder):

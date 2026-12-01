@@ -1,0 +1,25 @@
+{
+ "sound": "effects only, no music",
+ "events": [
+  [
+   1.1,
+   "swipe"
+  ],
+  [
+   2.483,
+   "swipe"
+  ],
+  [
+   3.867,
+   "swipe"
+  ],
+  [
+   5.25,
+   "swipe"
+  ],
+  [
+   6.633,
+   "shimmer"
+  ]
+ ]
+}

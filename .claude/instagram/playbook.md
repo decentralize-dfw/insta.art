@@ -253,13 +253,14 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 
 - **Yapı:** R1 uzun, yalnız 2019–2020 eserlerinden: detaylar → 20 detaylık tam ekran mozaik. Kopstal seçkisinin Milano karşılığı.
 - **Malzeme:** hazır (`tools/montage.py`, yeni tarif).
-- **Örnek:** `posts/montage/genel` (en yakın örnek: yılları karışık seçki)
+- **Örnek:** `posts/playbook/a4-milano-seckisi` (örnek, 12,4 sn: 8 Milano eseri, 20 detaylık mozaik; Barricade)
 
 ### A5 · Dün ve bugün · öneri · rol: tepki ve dönüşüm
 
 - **Yapı:** aynı motifin 2019–2020 ve 2026 hali. Carousel: 1. sayfa eski resim, 2. sayfa yeni resim, 3. sayfa iki detay yan yana. Reel: iki resmin detayları vuruşla dönüşümlü, son vurguda iki resim üst üste.
 - **Neden:** arşivi dolgu olmaktan çıkarıp bugünkü işe bağlar; "aynı el, yedi yıl" okuması.
 - **Malzeme:** hazır; motif eşleşmesini Yiğit seçer (kuşlar, figür + araba, yüzler).
+- **Örnek:** `posts/playbook/a5-dun-ve-bugun` (carousel: wings of abyss 2019, articulo 2026, iki detay yan yana; kaydırma sesli önizleme) + `posts/playbook/n5-yan-yana` (reel hali)
 
 ### A6 · Arşiv duvarda · öneri · rol: dönüşüm
 
@@ -270,36 +271,41 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 
 ## Yeni öneriler
 
-Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenler önce.
+Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenlerin örneği var: reel örneklerinde müzik yok, yalnız geçişi anlatan efekt sesleri (tık, whoosh, glitch, kick, darbe); müziği Yiğit ekler. Carousel örneklerinde sayfalar ve kaydırma sesli bir önizleme videosu var.
 
 ### N1 · Göz turu (reel) · öneri · rol: keşif
 
 - **Yapı:** yalnız gözler: farklı resimlerden göz detayları, her vuruşta bir göz (1/8 nota); son vurguda son gözün ait olduğu resmin tamamı. 5–7 sn, müziğe oturur.
 - **Neden:** ilk saniyede en iyi tutan kareler yüzlerdi (gxd); göz teması kaydırmayı durduran en eski işaret.
 - **Malzeme:** hazır (detay fotoğraflarından göz kesitleri).
+- **Örnek:** `posts/playbook/n1-goz-turu` (örnek, 4,8 sn: 10 göz, her biri bir tık; son vurguda sept neuf, darbe sesi)
 
 ### N2 · Renk zinciri (reel) · öneri · rol: keşif
 
 - **Yapı:** her kesme, bir öncekiyle aynı renk ya da biçimde başka bir resme geçer (kırmızı daire → kırmızı daire). Akan, dikişsiz bir zincir; sonda bir resim. 6–8 sn, döngü.
 - **Neden:** göz kesmeyi fark etmeden akar; döngü tekrar izlenmeyi artırır.
 - **Malzeme:** hazır (renk eşleşmesi otomatik seçilebilir).
+- **Örnek:** `posts/playbook/n2-renk-zinciri` (örnek, 5,3 sn: 14 kesme, her biri bir öncekinin rengine en yakın detay; whoosh; sonda cellular spleens)
 
 ### N3 · İçeri dalış (reel) · öneri · rol: keşif
 
 - **Yapı:** R5'in tersi: ilk kare resmin tamamı, tek, hızlanan bir zoom ile bir göze ya da dokuya dalar; vurguda yeniden resmin tamamı, döngü. 5 sn.
 - **Neden:** test listesindeki "ilk kare resmin tamamı" sorusunu tek reel'de dener; okunur resimlerde ilk kare tanınır.
 - **Malzeme:** hazır (yüksek çözünürlüklü ana dosyalar: kreatine 9.600 px, virgil 8.268 px).
+- **Örnek:** `posts/playbook/n3-iceri-dalis` (örnek, 5,1 sn: kreatine'nin tamamı, yükselen sesle yüze dalış, darbede yeniden tamamı)
 
 ### N4 · Nabız (reel) · öneri · rol: tepki
 
 - **Yapı:** resmin tamamı sabit; her kick'te %3'lük kısa bir yakınlaşma ve geri dönüş. Başka hiçbir şey yok. 5–7 sn.
 - **Neden:** en sade montaj; okunur resim tek başına çalışıyor (P1), müzik onu reel'e taşıyor.
 - **Malzeme:** hazır.
+- **Örnek:** `posts/playbook/n4-nabiz` (örnek, 5,6 sn: gxd, her kick'te %3,5 yakınlaşma, kick sesi)
 
 ### N5 · Yan yana (reel) · öneri · rol: tepki
 
 - **Yapı:** ekranın üst yarısında bir resmin detayı, alt yarısında başka bir resminki; vuruşlarla değişir; son vurguda iki resim üst üste. Arşiv için A5'in reel hali.
 - **Malzeme:** hazır.
+- **Örnek:** `posts/playbook/n5-yan-yana` (örnek, 6,7 sn: üstte wings of abyss (2019), altta articulo (2026); glitch sesiyle değişir; darbede iki resim)
 
 ### N6 · Gerçek ölçek (reel) · öneri · rol: keşif ve dönüşüm
 
@@ -312,11 +318,13 @@ Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öne
 - **Yapı:** 3 sayfa: 1. çok yakın doku (soyut, merak uyandırır), 2. bir yüz ya da figür, 3. resmin tamamı. Yazı yok; kaydırmak açılmak demek.
 - **Neden:** çok sayfalı carousel'lerde beğeni kapakta kalıyordu; 3 sayfa kısa ve her kaydırma bir şey açar.
 - **Malzeme:** hazır.
+- **Örnek:** `posts/playbook/n7-yakindan-uzaga` (örnek: 3 sayfa ve kaydırma sesli önizleme; gxd)
 
 ### N8 · Gözler 3 × 3 (carousel) · öneri · rol: tepki
 
 - **Yapı:** kapak 9 resimden 9 gözün 3 × 3 kolajı; sonraki sayfalar her gözün ait olduğu resim. Editoryel temanın (P4) yüz odaklı hali.
 - **Malzeme:** hazır.
+- **Örnek:** `posts/playbook/n8-gozler-3x3` (örnek: dokuz göz kapak ve 6 resim; kaydırma sesli önizleme)
 
 ### N9 · Duvarda + yakın (carousel) · öneri · rol: dönüşüm
 
@@ -329,6 +337,7 @@ Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öne
 - **Yapı:** 5–7 sayfa, farklı resimlerden aynı renkte detaylar (yalnız kırmızılar, yalnız maviler); kapak renk şeridi.
 - **Neden:** profil grid'inde tutarlı bir renk bloğu; arşivle yeniyi aynı renkte buluşturur.
 - **Malzeme:** hazır.
+- **Örnek:** `posts/playbook/n10-renk-ailesi` (örnek: kırmızılar; şerit kapak ve 6 detay; kaydırma sesli önizleme)
 
 ## Resim türü → format
 
