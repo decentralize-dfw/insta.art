@@ -198,7 +198,15 @@ def playbook():
                 role = next((x[4:].strip() for x in bits[2:] if x.startswith("rol:")), "")
                 fields, examples = [], []
                 for line in rest.splitlines():
-                    m = re.match(r"- \*\*(.+?):\*\* (.*)", line.strip())
+                    sub = re.match(r"\s+(?:-|\d+\.) (.*)", line)
+                    if sub and fields:                      # an indented item belongs to the field above
+                        tag = "ol" if line.strip()[0].isdigit() else "ul"
+                        item = f"<li>{inline(sub.group(1))}</li>"
+                        v = fields[-1][1]
+                        fields[-1][1] = (v[: -len(f"</{tag}>")] + item + f"</{tag}>" if v.endswith(f"</{tag}>")
+                                         else v + f"<{tag}>{item}</{tag}>")
+                        continue
+                    m = re.match(r"- \*\*(.+?):\*\*\s*(.*)", line.strip())
                     if not m:
                         continue
                     if m.group(1) == "Örnek":
@@ -397,6 +405,8 @@ main { padding:16px; max-width:1200px; margin:0 auto; }
 .ppanel dl { display:grid; grid-template-columns:110px 1fr; gap:4px 12px; margin:10px 0; }
 .ppanel dt { font-weight:600; }
 .ppanel dd { margin:0; }
+.ppanel dd ul, .ppanel dd ol { margin:4px 0 0; padding-left:18px; }
+.ppanel dd li { margin:2px 0; }
 .pex { display:flex; flex-wrap:wrap; gap:12px; }
 .pexi { display:flex; gap:10px; align-items:flex-start; max-width:440px; }
 .pexi img { width:72px; aspect-ratio:4/5; object-fit:cover; background:var(--soft); }

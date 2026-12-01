@@ -3,15 +3,11 @@
  "events": [
   [
    1.1,
-   "swipe"
+   "pageturn"
   ],
   [
    2.483,
-   "swipe"
-  ],
-  [
-   3.867,
-   "shimmer"
+   "pageturn"
   ]
  ]
 }

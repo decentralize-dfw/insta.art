@@ -257,10 +257,10 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 
 ### A5 · Dün ve bugün · öneri · rol: tepki ve dönüşüm
 
-- **Yapı:** aynı motifin 2019–2020 ve 2026 hali. Carousel: 1. sayfa eski resim, 2. sayfa yeni resim, 3. sayfa iki detay yan yana. Reel: iki resmin detayları vuruşla dönüşümlü, son vurguda iki resim üst üste.
+- **Yapı:** aynı motifin 2019–2020 ve 2026 hali. Carousel: 1. sayfa eski resim, 2. sayfa yeni resim, 3. sayfa iki detay yan yana.
 - **Neden:** arşivi dolgu olmaktan çıkarıp bugünkü işe bağlar; "aynı el, yedi yıl" okuması.
 - **Malzeme:** hazır; motif eşleşmesini Yiğit seçer (kuşlar, figür + araba, yüzler).
-- **Örnek:** `posts/playbook/a5-dun-ve-bugun` (carousel: wings of abyss 2019, articulo 2026, iki detay yan yana; kaydırma sesli önizleme) + `posts/playbook/n5-yan-yana` (reel hali)
+- **Örnek:** `posts/playbook/a5-dun-ve-bugun` (carousel: wings of abyss 2019, articulo 2026, iki detay yan yana; kaydırma önizlemesi)
 
 ### A6 · Arşiv duvarda · öneri · rol: dönüşüm
 
@@ -271,73 +271,67 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 
 ## Yeni öneriler
 
-Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenlerin örneği var: reel örneklerinde müzik yok, yalnız geçişi anlatan efekt sesleri (tık, whoosh, glitch, kick, darbe); müziği Yiğit ekler. Carousel örneklerinde sayfalar ve kaydırma sesli bir önizleme videosu var.
+Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenlerin örneği var.
+
+- **Reel örnekleri:** müzik yok, müziği Yiğit ekler. Geçişi yalnız doğal sesler anlatır: tuvale fırça dokunuşu, duvara yaslanan tuvalin tok vuruşu.
+- **Carousel örnekleri:** sayfalar ve kaydırma önizlemesi var. Her kaydırmada sayfa çevirme sesi.
 
 ### N1 · Göz döngüsü (reel, tek seferlik) · öneri · rol: keşif
 
 - **Yapı:** dört resimden dört göz; her biri ekranın tam ortasında ve aynı boyutta, her vuruşta bir göz. Sonda resim yok: son gözden ilk göze dönülür, reel kesintisiz döner.
 - **Neden tek seferlik:** göz bir konu, format değil. Bir ya da iki kez kullanılır.
 - **Kural:** gözler ölçülerek hizalanır (merkez ve boyut her karede aynı). Hizalanamayan ya da büyütünce yumuşayan göz kullanılmaz.
-- **Örnek:** `posts/playbook/n1-goz-turu` (5,6 sn: duality 2020, gxd, kreatine, kreatine; her göz bir vuruş, bir tık; 3 tur)
+- **Örnek:** `posts/playbook/n1-goz-turu` (5,6 sn: duality 2020, gxd, kreatine, kreatine; her göz bir vuruş, her kesmede fırça dokunuşu; 3 tur)
 
 ### N2 · Form zinciri (reel) · öneri · rol: keşif
 
-- **Yapı:** aynı biçim (daire, halka, göz) ekranda aynı yerde ve aynı boyutta kalır; her vuruşta biçimin ait olduğu resim ve renk değişir. Sıra renkleri dolaşıp başa döner, reel kesintisiz döner.
-- **Neden:** göz kesmeyi biçim üzerinden takip eder; kesme "eşleşir". Döngü tekrar izlenmeyi artırır.
-- **Kural:** her biçim ölçülür (merkez ve çap) ve aynı ekran boyutuna getirilir. Fotoğrafın kenarına taşan ya da büyütünce yumuşayan biçim kullanılmaz. Başka biçim aileleri: dikey çizgiler, üçgenler, eller.
-- **Örnek:** `posts/playbook/n2-renk-zinciri` (4,7 sn: sarı göz → koyu halka → yeşil halka → kırmızı güneş → pembe yüz, tekrar; her vuruşta hafif whoosh)
+- **Yapı:** tek bir fırça hareketi farklı resimlerden art arda gelir; ekranda hep aynı yerde ve aynı boyutta. Her vuruşta resim ve renk değişir, hareket aynı kalır. Son halkadan ilkine dönülür, reel kesintisiz döner.
+- **Kural:** biçim değil fırça hareketi eşleşir. Göz, güneş ve yüz aynı zincire girmez.
+  - Örnekteki hareket halka: fırça bir kez döner, bir merkezin çevresinde boya halkası bırakır.
+  - Başka hareket aileleri: dikey sürükleme, zikzak, kıvrım.
+- **Hizalama:** her hareket ölçülür (merkez ve dış çap), aynı ekran boyutuna getirilir ve elips ile kontrol edilir. Fotoğrafın kenarına taşan ya da 1,3×'ten fazla büyütülmesi gereken hareket kullanılmaz. Yan yana iki halka aynı resimden gelmez.
+- **Neden:** göz kesmeyi hareket üzerinden takip eder; kesme "eşleşir". Aynı elin yıllar içinde aynı hareketi tekrarladığını gösterir. Döngü tekrar izlenmeyi artırır.
+- **Örnek:** `posts/playbook/n2-form-zinciri` (4,7 sn: wings of abyss → cellular spleens → kreatine → cellular spleens → portal ticino, tekrar; her halka bir vuruş, her kesmede fırça dokunuşu)
 
-### N3 · İçeri dalış (reel) · öneri · rol: keşif
+### N3 · Gerçek ölçek (reel) · öneri · rol: keşif ve dönüşüm
 
-- **Yapı:** R5'in tersi: ilk kare resmin tamamı, tek, hızlanan bir zoom ile bir göze ya da dokuya dalar; vurguda yeniden resmin tamamı, döngü. 5 sn.
-- **Neden:** test listesindeki "ilk kare resmin tamamı" sorusunu tek reel'de dener; okunur resimlerde ilk kare tanınır.
-- **Malzeme:** hazır (yüksek çözünürlüklü ana dosyalar: kreatine 9.600 px, virgil 8.268 px).
-- **Örnek:** `posts/playbook/n3-iceri-dalis` (örnek, 5,1 sn: kreatine'nin tamamı, yükselen sesle yüze dalış, darbede yeniden tamamı)
+- **Yapı:** üç adım, 5–7 sn, tek bir geri çekiliş:
+  1. Ekranı dolduran bir yüz detayı.
+  2. Kamera geri çekilir: resmin tamamı.
+  3. Resim gerçek bir mekânda, yanında boyunu gösteren nesnelerle (kapı, sandalye, sehpa ya da Yiğit'in kendisi).
+- **Neden:** ekranda her resim aynı boyda görünür; izleyici gerçek boyutu ancak mekânla görür. P2'nin (duvarda) dönüşümü + reel'in keşfi.
+- **Malzeme:** yüzden resmin tamamına geri çekiliş ana dosyadan yapılır. Mekân için Yiğit'in çekimi gerekir; virgil için V4'teki stüdyo fotoğrafı hazır.
+- **Çekim (diğer resimler için):**
+  - **Fotoğraf:** resmi duvara yasla. Telefonu resmin tam karşısına, resmin ortası yüksekliğine tut; aynı noktadan geri git, odanın bir kısmı (kapı, sandalye) girene kadar. Yatay ya da dikey, editsiz.
+  - **Video (daha iyi):** dikey, 4K. Telefon tuvale 20–30 cm yakın, bir yüzde başla; 3–4 sn boyunca düz geri yürü, resim duvarda ve yanında bir nesne görününce dur. Zoom yok, el titrese de editsiz.
+- **Örnek:** `posts/playbook/n3-gercek-olcek` (5,1 sn: virgil'in yüzü → resmin tamamı → V4'ün stüdyo çekimi, resim ahşap duvara yaslı; stüdyo gelince tuvalin duvara yaslanma sesi)
 
-### N4 · Nabız (reel) · öneri · rol: tepki
-
-- **Yapı:** resmin tamamı sabit; her kick'te %3'lük kısa bir yakınlaşma ve geri dönüş. Başka hiçbir şey yok. 5–7 sn.
-- **Neden:** en sade montaj; okunur resim tek başına çalışıyor (P1), müzik onu reel'e taşıyor.
-- **Malzeme:** hazır.
-- **Örnek:** `posts/playbook/n4-nabiz` (örnek, 5,6 sn: gxd, her kick'te %3,5 yakınlaşma, kick sesi)
-
-### N5 · Yan yana (reel) · öneri · rol: tepki
-
-- **Yapı:** ekranın üst yarısında bir resmin detayı, alt yarısında başka bir resminki; vuruşlarla değişir; son vurguda iki resim üst üste. Arşiv için A5'in reel hali.
-- **Malzeme:** hazır.
-- **Örnek:** `posts/playbook/n5-yan-yana` (örnek, 6,7 sn: üstte wings of abyss (2019), altta articulo (2026); glitch sesiyle değişir; darbede iki resim)
-
-### N6 · Gerçek ölçek (reel) · öneri · rol: keşif ve dönüşüm
-
-- **Yapı:** tuvalin kenarına dokunan bir el → kamera geri çekilir, resim duvarda gerçek boyutuyla. 5–7 sn, editsiz.
-- **Neden:** P2'nin (duvarda) dönüşümü + reel'in keşfi.
-- **Malzeme:** Yiğit'in çekimi (telefon, dikey).
-
-### N7 · Yakından uzağa (carousel) · öneri · rol: tepki
+### N4 · Yakından uzağa (carousel) · öneri · rol: tepki
 
 - **Yapı:** 3 sayfa: 1. çok yakın doku (soyut, merak uyandırır), 2. bir yüz ya da figür, 3. resmin tamamı. Yazı yok; kaydırmak açılmak demek.
 - **Neden:** çok sayfalı carousel'lerde beğeni kapakta kalıyordu; 3 sayfa kısa ve her kaydırma bir şey açar.
 - **Malzeme:** hazır.
-- **Örnek:** `posts/playbook/n7-yakindan-uzaga` (örnek: 3 sayfa ve kaydırma sesli önizleme; gxd)
+- **Örnek:** `posts/playbook/n4-yakindan-uzaga` (örnek: 3 sayfa ve kaydırma önizlemesi; gxd)
 
-### N8 · Gözler (carousel, tek seferlik) · öneri · rol: tepki
+### N5 · Gözler (carousel, tek seferlik) · öneri · rol: tepki
 
 - **Yapı:** kapak dört gözün 2 × 2 tam ekran kolajı (gözler aynı boyutta, ortada); sonraki her sayfa o gözün çevresindeki detay, kenardan kenara. Resmin tamamı ve beyaz zemin yok.
 - **Neden tek seferlik:** göz döngüsüyle aynı konu; bir kez kullanılır.
-- **Örnek:** `posts/playbook/n8-gozler-3x3` (kapak ve 4 detay sayfası; kaydırma sesli önizleme)
+- **Örnek:** `posts/playbook/n5-gozler` (kapak ve 4 detay sayfası; kaydırma önizlemesi)
 
-### N9 · Duvarda + yakın (carousel) · öneri · rol: dönüşüm
+### N6 · Duvarda + yakın (carousel) · öneri · rol: dönüşüm
 
 - **Yapı:** 1. sayfa duvar fotoğrafı (P2), 2. sayfa resmin tamamı, 3. sayfa bir detay.
 - **Neden:** iki en iyi dönüşüm formatı (P2 ve P1) tek postta.
 - **Malzeme:** Yiğit'in duvar fotoğrafı.
 
-### N10 · Renk ailesi (carousel) · öneri · rol: çevre
+### N7 · Renk ailesi (carousel) · öneri · rol: çevre
 
-- **Yapı:** 5–7 sayfa, farklı resimlerden aynı renkte detaylar (yalnız kırmızılar, yalnız maviler); kapak renk şeridi.
+- **Yapı:** 5–7 sayfa, farklı resimlerden aynı renkte detaylar (yalnız kırmızılar, yalnız maviler). Kapak, rengi en güçlü detay.
+- **Kural:** detaylar gözle seçilir. İmza, beyaz zemin ve başka rengin baskın olduğu detay girmez.
 - **Neden:** profil grid'inde tutarlı bir renk bloğu; arşivle yeniyi aynı renkte buluşturur.
 - **Malzeme:** hazır.
-- **Örnek:** `posts/playbook/n10-renk-ailesi` (örnek: kırmızılar; şerit kapak ve 6 detay; kaydırma sesli önizleme)
+- **Örnek:** `posts/playbook/n7-renk-ailesi` (örnek: kırmızılar; altı resimden altı detay; kaydırma önizlemesi)
 
 ## Resim türü → format
 
@@ -371,7 +365,7 @@ Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öne
   2. **İlk kare:** montajın ilk planı yüz detayı ya da resmin tamamı.
   3. **Story:** aynı format Story'li ve Story'siz.
   4. **Resim türü:** okunur ve karmaşık resim aynı formatta.
-  5. **Yeni öneriler:** önce hazır malzemeyle yapılabilenler (N1 göz turu, N3 içeri dalış, N7 yakından uzağa).
+  5. **Yeni öneriler:** önce hazır malzemeyle yapılabilenler (N2 form zinciri, N3 gerçek ölçek, N4 yakından uzağa).
 - **Başarı çizgileri:**
 
   | rol | ölçü | şu an | hedef |

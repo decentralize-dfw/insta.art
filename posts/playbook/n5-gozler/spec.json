@@ -1,0 +1,21 @@
+{
+ "sound": "effects only, no music",
+ "events": [
+  [
+   1.1,
+   "pageturn"
+  ],
+  [
+   2.483,
+   "pageturn"
+  ],
+  [
+   3.867,
+   "pageturn"
+  ],
+  [
+   5.25,
+   "pageturn"
+  ]
+ ]
+}

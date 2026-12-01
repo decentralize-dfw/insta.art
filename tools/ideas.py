@@ -1,12 +1,12 @@
-"""Examples for the playbook's new ideas (N1-N10, A4, A5), with sound effects that tell the cut.
+"""Examples for the playbook's new ideas (N1-N7, A5): natural sound effects tell each cut, no music.
 
     python3 tools/ideas.py <name> [<name> ...]      # names: see EXAMPLES at the bottom
     python3 tools/ideas.py all
 
 Each example goes to posts/playbook/<folder>/: reel.mp4 (1080 x 1920, 60 fps) and cover.jpg,
 or for a carousel 00.jpg, 01.jpg ... plus reel.mp4 as a swipe preview. No music: Yiğit adds it.
-The sound is only effects (assets/sfx/, made with ElevenLabs sound generation) placed on each
-cut, so the timing can be heard. Whole paintings are never cropped; details fill the frame.
+The sound is only natural effects placed on each cut, so the timing can be heard: a brush tapping the
+canvas, a page turning, a canvas knocking against a wall (assets/sfx/, made with ElevenLabs sound generation). Whole paintings are never cropped; details fill the frame.
 """
 import io, json, math, os, subprocess, sys, tempfile, wave
 
@@ -165,7 +165,7 @@ def save_pages(folder, pages):
 
 
 def swipe_preview(folder, pages, show=1.1, slide=0.28, title=None):
-    """A carousel as it is swiped: each page shown, then pushed left by the next, with a swipe sound."""
+    """A carousel as it is swiped: each page shown, then pushed left by the next, with a page-turn sound."""
     r = Reel(folder)
     top = (H - CH) // 2
     def on_white(p, x=0, nxt=None):
@@ -183,12 +183,11 @@ def swipe_preview(folder, pages, show=1.1, slide=0.28, title=None):
         on_white.i = i
         r.hold(on_white(p), round(show * FPS))
         if i + 1 < len(pages):
-            r.sound("swipe", 2.5, 0.02)
+            r.sound("pageturn", 5.0, 0.2)
             m = round(slide * FPS)
             for k in range(1, m + 1):
                 e = 1 - (1 - k / m) ** 3
                 r.frame(on_white(p, -round(e * W), pages[i + 1]))
-    r.sound("shimmer", 0.35, 0.0)
     r.hold(r.first, 1)
     r.close(cover_img=None)
     pages[0].save(os.path.join(REPO, folder, "cover.jpg"), quality=92)
@@ -201,13 +200,13 @@ def src(slug, name=None):
     return m if name is None else M.by_name(d, name)
 
 
-def aligned(src, cx, cy, d, D, w=W, h=H):
-    """Crop so the form at (cx, cy) (fractions) with size d (source px) lands at the frame centre with size D (px).
-    Returns the image and how far (screen px) the form had to move off centre to stay inside the picture."""
+def aligned(src, cx, cy, d, D, w=W, h=H, ty=0.5):
+    """Crop so the form at (cx, cy) (fractions) with size d (source px) lands at (w/2, ty*h) with size D (px).
+    Returns the image and how far (screen px) the form had to move off that spot to stay inside the picture."""
     im = load(src)
     ww = w / D * d
     wh = ww * h / w
-    x0, y0 = cx * im.width - ww / 2, cy * im.height - wh / 2
+    x0, y0 = cx * im.width - ww / 2, cy * im.height - ty * wh
     sx = min(max(x0, 0), im.width - ww) - x0
     sy = min(max(y0, 0), im.height - wh) - y0
     x0, y0 = x0 + sx, y0 + sy
@@ -223,15 +222,17 @@ EYES2 = [   # photo, centre x, centre y (fractions), eye size (photo px), size o
     (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.44, 0.43, 778, 520, "kreatine-klaude-kettlebell"),
     (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-08"), 0.415, 0.645, 667, 520, "kreatine-klaude-kettlebell"),
 ]
-# circles for the form chain: centre (fractions), diameter (photo px); the colours walk round and come back
-CIRCLES = [
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-08"), 0.4075, 0.645, 667, "yellow eye in a black square"),
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.44, 0.43, 778, "dark ring"),
-    (src("cellular-spleens", "cellular-spleens-detail-02"), 0.65, 0.686, 747, "green ring"),
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-10"), 0.481, 0.365, 1106, "red sun"),
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-09"), 0.33, 0.58, 1400, "pink face circle"),
+# form chain (1 Dec, second version): one brush gesture only, the loop stroke: the brush goes round once and
+# leaves a ring of paint around a centre. Measured on gridded views and checked with an ellipse overlay:
+# centre (fractions of the photo), outer width and height of the loop (photo px). Neighbours are never the same painting.
+LOOPS = [
+    (src("wings-of-abyss", "wings-of-abyss-detail-05"), 0.482, 0.385, 1150, 1700, "wings of abyss: white loop on blue"),
+    (src("cellular-spleens", "cellular-spleens-detail-02"), 0.525, 0.47, 960, 960, "cellular spleens: grey loop round a red eye"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.445, 0.433, 1000, 1000, "kreatine: white loop round a black ring"),
+    (src("cellular-spleens", "cellular-spleens-detail-02"), 0.652, 0.686, 860, 860, "cellular spleens: white loop round green"),
+    (src("portal-ticino"), 0.497, 0.455, 1630, 2030, "portal ticino: pink loop on black"),
 ]
-CIRCLE_D = 900
+LOOP_D, LOOP_Y = 1040, 0.42      # loop size on screen (mean of width and height) and its height on screen (share of 1920)
 
 
 def eye_loop():
@@ -243,28 +244,89 @@ def eye_loop():
             img, off, ww = aligned(s, cx, cy, d, D)
             if cycle == 0:
                 print("eye", os.path.basename(s), "offset", off, "window", ww)
-            r.sound("tick", 1.4, 0.0)
+            r.sound("brushtap", 1.3, 0.136)
             r.hold(img, beat)
     r.close()
 
 
 def circle_chain():
-    """N2 · Form zinciri: the same circle stays in place and size; the painting and colour change on each beat."""
-    r = Reel("posts/playbook/n2-renk-zinciri")
+    """N2 · Form zinciri: one brush gesture (the loop) from different paintings, always at the same place and size;
+    a new painting on every beat, a brush tap on every cut. Ends on the frame it started from, so it loops."""
+    r = Reel("posts/playbook/n2-form-zinciri")
     beat = round(BEAT * FPS)
-    D = CIRCLE_D
     for cycle in range(2):
-        for s, cx, cy, d, name in CIRCLES:
-            img, off, ww = aligned(s, cx, cy, d, D)
+        for s, cx, cy, w, h, name in LOOPS:
+            img, off, ww = aligned(s, cx, cy, (w + h) / 2, LOOP_D, ty=LOOP_Y)
             if cycle == 0:
-                print("circle", name, "offset", off, "window", ww)
-            r.sound("whoosh", 0.45, 0.08)
+                print("loop", name, "offset", off, "scale", round(W / ww, 2))
+            r.sound("brushtap", 1.3, 0.136)
             r.hold(img, beat)
     r.close()
 
 
+V4 = "posts/montage/virgil-barricade-studio/reel.mp4"   # approved Virgil V4: its studio shot is the only real-scale footage
+
+
+def v4_frames(t0, t1):
+    """Frames of the V4 reel from t0 to t1 (s), as raw RGB bytes."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-i", os.path.join(REPO, V4), "-frames:v",
+                          str(round((t1 - t0) * FPS)), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    return [raw[i:i + W * H * 3] for i in range(0, len(raw), W * H * 3)]
+
+
+def real_scale():
+    """N3 · Gerçek ölçek: the face, pulled back to the whole painting, then the painting leaning on the studio wall
+    (the V4 studio shot, joined on the same frame). A wooden knock when the canvas meets the wall."""
+    r = Reel("posts/playbook/n3-gercek-olcek")
+    im = load(src("virgil-on-virtual-cage-final-final-finalv9"))
+    levels = [im]                                            # half-size copies, so every frame is drawn from enough pixels
+    while levels[-1].width > 1200:
+        levels.append(levels[-1].resize((levels[-1].width // 2, levels[-1].height // 2), Image.LANCZOS))
+    s1 = 1000 / im.width                                     # the whole painting as V4 shows it: 1000 px wide at (40, 335)
+    p1 = (-40 / s1, -335 / s1)
+    face = (0.46 * im.width, 0.30 * im.height)               # the white-wigged face, filling the screen
+    s0 = W / (0.24 * im.width)
+    p0 = (face[0] - W / 2 / s0, face[1] - H / 2 / s0)
+    q = [(s0 * a - s1 * b) / (s0 - s1) for a, b in zip(p0, p1)]   # the point that stays still: a pure pull-back
+    sq = [s0 * (qq - pp) for qq, pp in zip(q, p0)]
+
+    def at(s):
+        f = 1
+        while (f * 2).bit_length() <= len(levels) and s * f * 2 <= 1:
+            f *= 2
+        lv = levels[f.bit_length() - 1]
+        x0, y0 = [(qq - ss / s) / f for qq, ss in zip(q, sq)]
+        k = s * f
+        out = Image.new("RGB", (W, H), "white")
+        ix0, iy0 = max(0, x0), max(0, y0)
+        ix1, iy1 = min(lv.width, x0 + W / k), min(lv.height, y0 + H / k)
+        part = lv.resize((round((ix1 - ix0) * k), round((iy1 - iy0) * k)), Image.LANCZOS, box=(ix0, iy0, ix1, iy1))
+        out.paste(part, (round((ix0 - x0) * k), round((iy0 - y0) * k)))
+        return out
+
+    r.hold(at(s0), round(0.45 * FPS))                        # first frame: the face
+    n = round(1.7 * FPS)
+    for i in range(1, n + 1):
+        u = i / n
+        e = u * u * (3 - 2 * u)                              # ease in and out
+        r.frame(at(s0 ** (1 - e) * s1 ** e))
+    mine = np.asarray(at(s1)).astype(np.float32)             # V4 at 11.05 s is this same whole-painting frame;
+    v4 = v4_frames(11.05, 13.75)                             # fade into its pixels while holding, so the join is clean
+    theirs = np.frombuffer(v4[0], np.uint8).reshape(H, W, 3).astype(np.float32)
+    m = round(0.25 * FPS)
+    for i in range(1, m + 1):
+        r.frame(Image.fromarray(np.round(mine + (theirs - mine) * i / m).astype(np.uint8)))
+    t_join = r.t()
+    for f in v4:
+        r.enc.stdin.write(f)
+        r.n += 1
+    r.sound("canvaslean", 1.0, 0.02, t=t_join + 0.15)        # the studio fills the screen 0.15 s after the join
+    r.close()
+
+
 def eyes_carousel():
-    """Göz carousel (one-off): four eyes on the cover (2 x 2, full bleed), then each eye's detail, full bleed."""
+    """N5 · Gözler (carousel, one-off): four eyes on the cover (2 x 2, full bleed), then each eye's detail, full bleed."""
     cw, ch = CW // 2, CH // 2
     cov = Image.new("RGB", (CW, CH), "white")
     for i, (s, cx, cy, d, D, _) in enumerate(EYES2):
@@ -276,124 +338,35 @@ def eyes_carousel():
         wh = im.height * 0.92
         img, off, ww = aligned(s, cx, cy, d, d * CH / wh, CW, CH)
         pages.append(img)
-    save_pages("posts/playbook/n8-gozler-3x3", pages)
-    swipe_preview("posts/playbook/n8-gozler-3x3", pages)
+    save_pages("posts/playbook/n5-gozler", pages)
+    swipe_preview("posts/playbook/n5-gozler", pages)
 
 
-def n3_dive():
-    """N3 · İçeri dalış: the whole painting first, one accelerating zoom into an eye, back to the whole on the hit."""
-    s = src("kreatine-klaude-kettlebell")
-    im = load(s)
-    ex, ey = 0.465 * im.width, 0.215 * im.height        # the central face
-    r = Reel("posts/playbook/n3-iceri-dalis")
-    r.hold(view(s, im.width / 2, im.height / 2, im.width), round(0.5 * FPS))
-    n = round(3.0 * FPS)
-    r.sound("riser", 0.8, 1.9, t=r.t() + 3.0)
-    for k in range(1, n + 1):
-        e = (k / n) ** 2.6
-        vw = im.width * (1 - e) + 420 * e
-        cx = im.width / 2 * (1 - e) + ex * e
-        cy = im.height / 2 * (1 - e) + ey * e
-        r.frame(view(s, cx, cy, vw))
-    r.sound("impact", 0.9, 0.0)
-    r.hold(view(s, im.width / 2, im.height / 2, im.width), round(1.6 * FPS))
-    r.close()
-
-
-def n4_pulse():
-    """N4 · Nabız: the painting still; on every kick a short 3 % push in."""
-    s = src("gxd-is-afk-we-banned-it")
-    im = load(s)
-    base = im.width
-    small = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
-    r = Reel("posts/playbook/n4-nabiz")
-    beats = 12
-    per = BEAT * FPS
-    total = round(beats * per)
-    for f in range(total):
-        tb = (f % per) / FPS                               # seconds since the last kick
-        if f % per < 1:
-            r.sound("thump", 1.2, 0.0)
-        z = 1 + 0.035 * math.exp(-tb / 0.09)
-        vw = small.width / z
-        fr = Image.new("RGB", (W, H), "white")
-        k = W / vw
-        pw, ph = round(small.width * k), round(small.height * k)
-        x0 = (W - pw) // 2
-        y0 = (H - ph) // 2
-        cropx = max(0, -x0) / k
-        part = small.resize((min(W, pw), min(H, ph)), Image.LANCZOS,
-                            box=(cropx, max(0, -y0) / k, small.width - cropx, small.height - max(0, -y0) / k))
-        fr.paste(part, (max(0, x0), max(0, y0)))
-        r.frame(fr)
-    r.close()
-
-
-def split_pair(top_src, bottom_src, folder):
-    """N5 · Yan yana (and A5 as a reel): two paintings on the two halves, swapping on the beat."""
-    hh = H // 2
-    t_det = [f for f in M.details_of(top_src)[1] if min(Image.open(workposts.path_of(f)).size) >= 1300][:6]
-    b_det = [f for f in M.details_of(bottom_src)[1] if min(Image.open(workposts.path_of(f)).size) >= 1300][:6]
-    r = Reel(folder)
-    beat = round(BEAT * FPS)
-    ti = bi = 0
-    top, bot = cover(t_det[0], W, hh), cover(b_det[0], W, hh)
-    for k in range(10):
-        if k % 2 == 0:
-            ti += 1
-            top = cover(t_det[ti % len(t_det)], W, hh)
-        else:
-            bi += 1
-            bot = cover(b_det[bi % len(b_det)], W, hh)
-        fr = Image.new("RGB", (W, H), "white")
-        fr.paste(top, (0, 0))
-        fr.paste(bot, (0, hh))
-        r.sound("glitch", 1.0, 0.0)
-        r.hold(fr, beat)
-    fr = Image.new("RGB", (W, H), "white")
-    fr.paste(fit(src(top_src), W, hh - 20), (0, 0))
-    fr.paste(fit(src(bottom_src), W, hh - 20), (0, hh + 20))
-    r.sound("impact", 0.9, 0.0)
-    r.hold(fr, round(2.0 * FPS))
-    r.close()
-
-
-def n5_split():
-    split_pair("wings-of-abyss", "articulo-attack-on-mandarin", "posts/playbook/n5-yan-yana")
-
-
-def n7_near_far():
-    """N7 · Yakından uzağa (carousel): texture, then a face, then the whole painting."""
+def near_far():
+    """N4 · Yakından uzağa (carousel): texture, then a face, then the whole painting."""
     pages = [crop_at(src("gxd-is-afk-we-banned-it", "IMG_6743"), 0.47, 0.40, 0.22, CW, CH),
              crop_at(src("gxd-is-afk-we-banned-it", "IMG_6734"), 0.55, 0.55, 0.62, CW, CH),
              fit(src("gxd-is-afk-we-banned-it"), CW, CH)]
-    save_pages("posts/playbook/n7-yakindan-uzaga", pages)
-    swipe_preview("posts/playbook/n7-yakindan-uzaga", pages)
+    save_pages("posts/playbook/n4-yakindan-uzaga", pages)
+    swipe_preview("posts/playbook/n4-yakindan-uzaga", pages)
 
 
-def n10_colour_family():
-    """N10 · Renk ailesi (carousel): details in one colour (reds) from different paintings."""
-    works = ["kreatine-klaude-kettlebell", "gxd-is-afk-we-banned-it", "sept-neuf", "angora-mergvs", "cellular-spleens",
-             "virgil-on-virtual-cage-final-final-finalv9", "painstaking", "baby-rights-101", "cute-but-unemployed-cartoon-figure",
-             "the-family-dinner-after-a-night-in-jail"]
-    best = []
-    for w in works:
-        cands = [(f, cover(f, CW, CH)) for f in M.details_of(w)[1][:10]]
-        def red(img):
-            a = np.asarray(img.resize((40, 50))).astype(float)
-            return ((a[..., 0] - a[..., 1:].max(-1)) > 40).mean()
-        f, img = max(cands, key=lambda c: red(c[1]))
-        best.append((red(img), w, img))
-    best.sort(reverse=True)
-    slides = [b[2] for b in best[:6]]
-    strip = Image.new("RGB", (CW, CH), "white")
-    sw = CW // len(slides)
-    for i, s in enumerate(slides):
-        strip.paste(s.crop(((CW - sw) // 2, 0, (CW - sw) // 2 + sw + (CW % len(slides) if i == len(slides) - 1 else 0), CH)),
-                    (i * sw, 0))
-    pages = [strip] + slides
-    save_pages("posts/playbook/n10-renk-ailesi", pages)
-    swipe_preview("posts/playbook/n10-renk-ailesi", pages[:5])
+REDS = [   # chosen by eye from all details: red is the main colour, no signature; (detail, crop position)
+    ("details2:q1b3l3-igfluencer/q1b3l3-igfluencer-detail-07.jpg", 0.5),
+    ("details:wallsofperception/wallofperception_detail_2.png", 0.2),
+    ("details2:cute-but-unemployed-cartoon-figure/cute-but-unemployed-cartoon-figure-detail-08.jpg", 0.2),
+    ("details:virgilonvirtualcage/virgilonvirtualcage_detail_5.png", 0.2),
+    ("details2:untitled/untitled-detail-01.jpg", 0.2),
+    ("details2:when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire/"
+     "when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire-detail-10.jpg", 0.5),
+]
+
+
+def colour_family():
+    """N7 · Renk ailesi (carousel): six red details from six paintings, 2019-2020 and 2026 mixed; the reddest is the cover."""
+    pages = [cover(s, CW, CH, pos) for s, pos in REDS]
+    save_pages("posts/playbook/n7-renk-ailesi", pages)
+    swipe_preview("posts/playbook/n7-renk-ailesi", pages)
 
 
 def a5_then_now():
@@ -410,8 +383,7 @@ def a5_then_now():
     swipe_preview("posts/playbook/a5-dun-ve-bugun", pages)
 
 
-EXAMPLES = {"n1": eye_loop, "n2": circle_chain, "n8": eyes_carousel, "n3": n3_dive, "n4": n4_pulse, "n5": n5_split,
-            "n7": n7_near_far, "n10": n10_colour_family, "a5": a5_then_now}
+EXAMPLES = {"n1": eye_loop, "n2": circle_chain, "n3": real_scale, "n4": near_far, "n5": eyes_carousel, "n7": colour_family, "a5": a5_then_now}
 
 if __name__ == "__main__":
     names = list(EXAMPLES) if sys.argv[1:] == ["all"] else sys.argv[1:]

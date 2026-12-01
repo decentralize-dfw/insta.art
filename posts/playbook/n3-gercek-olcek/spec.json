@@ -1,0 +1,9 @@
+{
+ "sound": "effects only, no music",
+ "events": [
+  [
+   2.55,
+   "canvaslean"
+  ]
+ ]
+}

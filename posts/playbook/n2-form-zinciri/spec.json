@@ -1,0 +1,45 @@
+{
+ "sound": "effects only, no music",
+ "events": [
+  [
+   0.0,
+   "brushtap"
+  ],
+  [
+   0.467,
+   "brushtap"
+  ],
+  [
+   0.933,
+   "brushtap"
+  ],
+  [
+   1.4,
+   "brushtap"
+  ],
+  [
+   1.867,
+   "brushtap"
+  ],
+  [
+   2.333,
+   "brushtap"
+  ],
+  [
+   2.8,
+   "brushtap"
+  ],
+  [
+   3.267,
+   "brushtap"
+  ],
+  [
+   3.733,
+   "brushtap"
+  ],
+  [
+   4.2,
+   "brushtap"
+  ]
+ ]
+}
