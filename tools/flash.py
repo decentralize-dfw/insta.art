@@ -1,4 +1,4 @@
-"""Short reels from a timeline of segments (playbook examples: R5, M1, M2, M5).
+"""Short reels from a timeline of segments (playbook: R1 short, M2 3D + painting).
 
     python3 tools/flash.py <folder>          # renders <folder>/spec.json to <folder>/reel.mp4
 

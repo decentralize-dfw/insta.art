@@ -1,9 +1,9 @@
 {
- "code": "M1",
+ "code": "R1",
  "fps": 60,
  "segments": [
   {
-   "n": 12,
+   "n": 10,
    "shot": {
     "kind": "detail",
     "src": "details:gxdisbanned/IMG_6743.jpg"
@@ -115,52 +115,32 @@
    }
   },
   {
-   "n": 7,
+   "n": 10,
    "shot": {
     "kind": "detail",
     "src": "details:gxdisbanned/IMG_6756.jpg"
    }
   },
   {
-   "n": 7,
+   "n": 11,
    "shot": {
     "kind": "detail",
     "src": "details:gxdisbanned/IMG_6720.jpg"
    }
   },
   {
-   "n": 7,
+   "n": 14,
    "shot": {
     "kind": "detail",
     "src": "details:gxdisbanned/IMG_6728.jpg"
    }
   },
   {
-   "n": 7,
+   "n": 30,
    "shot": {
     "kind": "detail",
-    "src": "details:gxdisbanned/IMG_6729.jpg"
-   }
-  },
-  {
-   "n": 10,
-   "shot": {
-    "kind": "detail",
-    "src": "details:gxdisbanned/IMG_6730.jpg"
-   }
-  },
-  {
-   "n": 11,
-   "shot": {
-    "kind": "detail",
-    "src": "details:gxdisbanned/IMG_6731.jpg"
-   }
-  },
-  {
-   "n": 14,
-   "shot": {
-    "kind": "detail",
-    "src": "details:gxdisbanned/IMG_6733.jpg"
+    "src": "details:gxdisbanned/IMG_6743.jpg",
+    "pos": 1.0
    }
   },
   {
@@ -173,7 +153,8 @@
  ],
  "audio": {
   "src": "posts/montage/virgil-barricade-studio/reel.mp4",
-  "ss": 2.8,
+  "ss": 3.3,
   "fade": 0.4
- }
+ },
+ "sync": "cuts on the song's sixteenth grid (V4); last detail held through the break 6.04-6.28 s; the painting lands on the punch at 6.30 s of the excerpt (video 3.00 s)"
 }

@@ -2,12 +2,13 @@
 
 1 Aralık 2026 · 13 post ve iki telefon ölçümünden (22 Kasım, 1 Aralık) çıkan formatlar. Tek bir format yok: her formatın bir **rolü** var ve hafta, rolleri karıştırarak kurulur. Sayılar Analytics sekmesinde, gerekçeler Analytics analiz sekmesinde.
 
-## Dört kural (bütün formatlar için)
+## Beş kural (bütün formatlar için)
 
-1. **Kısa kazanır.** Reels sekmesi ve Explore'dan gelen görüntülenme, reel kısaldıkça düzenli olarak artıyor: 11 sn'de 197, 15 sn'de 131, 33 sn'de 91, 63 sn'de 43 (8 reel'in hepsi bu sıraya uyuyor). Ortalama izleme süre ne olursa olsun 4–9 sn. **Reel'de üst sınır 15 sn, hedef 5–11 sn.**
+1. **Keşif için kısa.** Reels sekmesi ve Explore'dan gelen görüntülenme, reel kısaldıkça düzenli olarak artıyor: 11 sn'de 197, 15 sn'de 131, 33 sn'de 91, 63 sn'de 43 (8 reel'in hepsi bu sıraya uyuyor). Ortalama izleme süre ne olursa olsun 4–9 sn. **Keşif reel'inde üst sınır 15 sn, hedef 5–11 sn.** İstisna R5 detay turu: keşif için değil, beğeni ve takip için, arada bir.
 2. **Ekranda küçük beyaz yok.** Reel'in hızlı kısmında her kare kenardan kenara dolu. Beyaz, yalnız bitmiş resmin etrafında (resim kesilmez) ve logo karesinde.
 3. **Okunur resim tek başına, karmaşık resim detayla.** Tek bakışta okunan resimler (sept neuf, gxd, penguin) tek resim olarak en çok beğeniyi alıyor. Karmaşık resimler (kreatine) tek başına daha az, detay montajında daha iyi.
 4. **Erişim, tepki ve takip ayrı işler.** Keşif için kısa reel, tepki için montaj, takip için resmin tamamı ve profil. Ana hesabın getirebileceği takip doldu (13 postta 19 takip); büyüme artık keşiften gelecek.
+5. **Kurgu müziğe oturur.** Müzik önce seçilir. Kesmeler ve resmin geliş anı, parçanın o bölümde baskın vurgusuna oturur: kick, bas, clap ya da punchline, hangisi öndeyse. Müziğe oturmayan hızlı montaj yapılmaz. Yöntem: `REELS_FORMULU.md` (vuruş ızgarası, çıpa anı).
 
 ## Roller
 
@@ -31,12 +32,12 @@
 
 ### R1 · Montaj · kesin · rol: tepki ve keşif
 
-- **Yapı:** Virgil V4 düzeni. Kenardan kenara detaylar (hızlı kesme, ilk plan 0,3 sn) → resim 4 × 5 parçadan vuruşla birleşir → bitmiş resim → son vuruş ve logo. Müzik gömülü (Barricade).
-- **Süre:** şimdi 12,4–15,7 sn. Sonraki adım 8–10 sn'lik kısa sürüm (R5).
-- **Ne zaman:** karmaşık resimler ve çok eserli seçkiler (Kopstal, genel). Detaylar resmi taşıyor.
-- **Kanıt:** Virgil: 306 görüntülenme, %43'ü keşiften (Story olmadan), izlenen pay %40, paylaşım %4,6, beğeni %11,6, 2 takip.
-- **Araç:** `tools/montage.py` (tarifler: tek eser, Kopstal, genel).
-- **Örnek:** `posts/montage/virgil-barricade-studio` (paylaşıldı, 23 Kasım)
+- **Yapı:** Virgil V4 düzeni. Kenardan kenara detaylar (hızlı kesme, ilk plan 0,3 sn) → resim 4 × 5 parçadan vuruşla birleşir → bitmiş resim → son vuruş ve logo. Müzik gömülü.
+- **İki uzunluk:** uzun 12–16 sn (birleşme dahil) ve kısa 5–6 sn (birleşme yok). Kısa halde detaylar müziğin yükselişinde akar, son detay aradaki kısa sessizlikte durur, resim sessizlikten sonraki ilk vurguda (punch) tam ekran gelir. İkisinde de kesmeler parçanın baskın vurgusuna oturur (kural 5).
+- **Ne zaman:** uzun hali karmaşık resimler ve çok eserli seçkiler (Kopstal, genel) için; kısa hali okunur resimler için.
+- **Kanıt:** Virgil: 306 görüntülenme, %43'ü keşiften (Story olmadan), izlenen pay %40, paylaşım %4,6, beğeni %11,6, 2 takip. Kısa hali henüz paylaşılmadı.
+- **Araç:** uzun `tools/montage.py`, kısa `tools/flash.py`.
+- **Örnek:** `posts/montage/virgil-barricade-studio` (uzun, paylaşıldı, 23 Kasım) + `posts/playbook/r1-kisa-montaj-gxd` (kısa, deneme, 5,5 sn: resim Barricade'deki aradan sonraki ilk vurguda, 3,00. saniyede gelir)
 
 ### R2 · Süreç kısa · kesin · rol: keşif
 
@@ -63,12 +64,14 @@
 - **Kanıt:** hesabın en iyi ilk 3 saniyesi viperella kaydında (atlama %69,2). Ama 63 sn olduğu için keşfi en düşük (43). Kısaltılınca ikisinin iyi yanı birleşebilir.
 - **Örnek:** `posts/milan/viperella-footage` (paylaşıldı, 12 Kasım; uzun hali, kısaltılacak)
 
-### R5 · Flaş · test · rol: keşif
+### R5 · Detay turu · koşullu · rol: beğeni ve takip
 
-- **Yapı:** bütün hikâye 5–7 sn'de: 2–3 sn detay flaşları, sonra resmin tamamı ekranda 2 sn, döngü. Yazı yok.
-- **Neden:** keşif ile süre arasındaki ilişkinin uzantısı 5 sn'de ~320 keşif görüntülenmesi veriyor (veri aralığının dışında, test şart). Bütün tutma grafiklerinde 5. saniyede izleyicinin ~%20'si kalıyor; 5 sn'lik reel'i kalanların çoğu sonuna kadar izler ve döngüye girer.
-- **Ne zaman:** okunur resimler (sept neuf, gxd, penguin).
-- **Örnek:** `posts/playbook/r5-flas-sept-neuf` (deneme, 5 sn: 24 detay flaşı, sonra resim; sessiz)
+- **Yapı:** yakın planlar, her biri tek eksende kayar; sonda merkezden zoom-out ile resmin tamamı. Kamera durmaz.
+- **Süre:** 25–35 sn. Keşif kuralının (kural 1) dışında: amacı yeni kişi değil, resme bakan kişinin beğenisi ve takibi.
+- **Ne zaman:** arada bir, ana hesap Story'si olan bir günde. Uzun bakmayı hak eden resimlerde.
+- **Kanıt:** Angora detay turu (33 sn, 11 Kasım): reel'ler içinde en çok beğeni (26) ve en çok takip (7), 31 profil ziyareti. Keşfi düşük (91) ve izlenen pay %21; beğeni ve takip Story'den gelen kitleden.
+- **Araç:** `tools/render.py`.
+- **Örnek:** `posts/kopstal/angora-mergvs-details` (paylaşıldı, 11 Kasım)
 
 ## Carousel ve gönderi formatları
 
@@ -110,54 +113,33 @@
 
 ## Melez formatlar
 
-Çalışan iki formatın iyi tarafını birleştirir. Hepsi **test**; her biri tek bir değişkeni dener. Örneklerin çoğu bu playbook için üretildi, henüz paylaşılmadı.
+Çalışan iki formatın iyi tarafını birleştirir. Hepsi **test**; her biri tek bir değişkeni dener. Bir formatın kısa ya da uzun hali melez sayılmaz, formatın içinde durur (R1'in kısa hali gibi).
 
-### M1 · Montaj flaş · test · rol: tepki ve keşif
-
-- **Yapı:** montajın hızlı kısmı 3 sn (müziğin yükselişi) → resim müziğin vuruşunda tam ekran gelir, 2,5 sn kalır. Toplam 5,5 sn, Barricade gömülü.
-- **Birleştirdiği:** R1'in tepkisi + R5'in kısalığı.
-- **Eser:** okunur resimler (gxd, sept neuf).
-- **Örnek:** `posts/playbook/m1-montaj-flas-gxd` (deneme, 5,5 sn)
-
-### M2 · Süreç flaş · test · rol: keşif
-
-- **Yapı:** aşamalar yaklaşık 2 sn'de (her biri 1/6 sn) → bitmiş resim 2,5 sn → döngü. Toplam 4,3 sn, sessiz.
-- **Birleştirdiği:** R2'nin keşfi + R5'in kısalığı.
-- **Eser:** aşama fotoğrafı olan dikey resimler (gary, walls, virgil).
-- **Örnek:** `posts/playbook/m2-surec-flas-gary` (deneme, 4,3 sn)
-
-### M3 · Süreçten montaj · test · rol: tepki
-
-- **Yapı:** montajın hızlı kısmı detaylar yerine aşama fotoğraflarından, resim boyandığı sırayla → bitmiş resim 4 × 5 parçadan vuruşla birleşir → logo. V4 düzeni ve sesi.
-- **Birleştirdiği:** R1'in müziği ve birleşmesi + R2'nin hikâyesi.
-- **Not:** aşama fotoğrafları 1.100–1.200 px; tam ekranda biraz büyütülüyor.
-- **Örnek:** `posts/playbook/m3-surecten-montaj-virgil` (deneme, 12,4 sn)
-
-### M4 · Kayıt + montaj · test · rol: keşif ve tepki
+### M1 · Kayıt + montaj · test · rol: keşif ve tepki
 
 - **Yapı:** ilk 2 sn gerçek fırça kaydı (hesabın en iyi ilk 3 saniyesi kayıttaydı) → montaj.
 - **Şart:** keskin kayıt. Elimizdeki kayıtlar tam ekran için yetersiz (viperella 760 px); yeni çekim gerekir.
 - **Örnek:** `posts/milan/viperella-footage` (en yakın örnek: kaydın kendisi)
 
-### M5 · 3D + resim · test · rol: niş
+### M2 · 3D + resim · test · rol: niş
 
 - **Yapı:** model 3 sn döner → resim 2 sn. Toplam 5 sn, sessiz.
 - **Birleştirdiği:** R3'ün nişi + P1'in okunurluğu.
-- **Örnek:** `posts/playbook/m5-3d-resim-angora` (deneme, 5 sn)
+- **Örnek:** `posts/playbook/m2-3d-resim-angora` (deneme, 5 sn)
 
-### M6 · Resim + şerit carousel · test · rol: dönüşüm ve tepki
+### M3 · Resim + şerit carousel · test · rol: dönüşüm ve tepki
 
 - **Yapı:** 1. sayfa resim kapak düzeninde → 3–4 sayfa kesintisiz detay şeridi → son sayfa resmin tamamı tam ekran.
 - **Birleştirdiği:** P1'in dönüşümü + P3'ün detayı, kısa.
 - **Eser:** karmaşık resimler.
-- **Örnek:** `posts/playbook/m6-resim-serit-virgil` (deneme, 6 sayfa)
+- **Örnek:** `posts/playbook/m3-resim-serit-virgil` (deneme, 6 sayfa)
 
-### M7 · İkiz post · test · rol: keşif sonra dönüşüm
+### M4 · İkiz post · test · rol: keşif sonra dönüşüm
 
 - **Yapı:** aynı eser önce reel (keşif), iki hafta sonra 2 sayfa tek resim (dönüşüm). Reel'den gelen yabancı, resmi profilde bir daha görür.
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-process` + `posts/single/gxd-is-afk-we-banned-it`
 
-### M8 · Kitap flaş · test · rol: tepki
+### M5 · Kitap flaş · test · rol: tepki
 
 - **Yapı:** kitabın elde çevrilişi, 5–6 sn.
 - **Şart:** yeni çekim gerekir.
@@ -168,22 +150,17 @@
 
 Veri çalışmadığını gösterdi; bu formatlar takvime girmez.
 
-### D1 · Uzun detay pan'ı · durdu
-
-- **Neden:** 25 sn üstü reel'lerde keşif 43–103, izlenen pay %11–21.
-- **Örnek:** `posts/kopstal/angora-mergvs-details` (33 sn; takipleri Story'den geldi)
-
-### D2 · Büyük başlık ve yapay ses · durdu
+### D1 · Büyük başlık ve yapay ses · durdu
 
 - **Neden:** gxd B: atlama %79,8, tipiğin üstünde (hesabın en kötüsü).
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-details` (reel-B-baslik.mp4)
 
-### D3 · Trial reel · durdu
+### D2 · Trial reel · durdu
 
 - **Neden:** bu hesapta dağıtılmadı (3 saatte 2 görüntülenme).
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-details` (reel.mp4)
 
-### D4 · Düşük kaliteli boyama kaydı · durdu
+### D3 · Düşük kaliteli boyama kaydı · durdu
 
 - **Neden:** 7 fam ve sept neuf kayıtları bulanık ve kaymış (Yiğit).
 - **Örnek:** `posts/kopstal/7-fam-board-game-footage`
@@ -192,10 +169,10 @@ Veri çalışmadığını gösterdi; bu formatlar takvime girmez.
 
 | gün | rol | format | Story |
 | --- | --- | --- | --- |
-| Pzt | tepki | R1 montaj (ya da M1) | ana hesaptan Story |
+| Pzt | tepki | R1 montaj (uzun ya da kısa); arada R5 detay turu | ana hesaptan Story |
 | Çrş | dönüşüm | P1 tek resim, 2 sayfa (okunur resim) | yok |
-| Per | keşif | R2 süreç kısa, R5 flaş ya da M2 | yok: keşfi temiz ölçmek için |
-| Cmt | dönüşüm / çevre | P3 kısa şerit, M6 ya da P4 editoryel; ayda bir R3 3D | yok |
+| Per | keşif | R2 süreç kısa ya da R1 kısa | yok: keşfi temiz ölçmek için |
+| Cmt | dönüşüm / çevre | P3 kısa şerit, M3 ya da P4 editoryel; ayda bir R3 3D | yok |
 
 Arşiv (2019–2020) 2 Ocak'tan sonra Cumartesileri, aynı formatlarla: okunur arşiv resmi P1, karmaşık olan R1.
 
@@ -205,15 +182,15 @@ Arşiv (2019–2020) 2 Ocak'tan sonra Cumartesileri, aynı formatlarla: okunur a
 
 | tür | eserler (öneri) | reel | gönderi |
 | --- | --- | --- | --- |
-| **Okunur**: tek ya da iki ana figür, küçük ekranda bile okunuyor | sept neuf, gxd, penguin, gary grills cooper, walls of perception, 7 fam | R5 flaş, M1, M2 | P1, P2 (duvarda) |
-| **Karmaşık**: çok figür, yoğun yüzey | kreatine, articulo, virgil, painstaking (triptik) | R1 montaj, M3 | P3, M6 |
+| **Okunur**: tek ya da iki ana figür, küçük ekranda bile okunuyor | sept neuf, gxd, penguin, gary grills cooper, walls of perception, 7 fam | R1 kısa, R2 | P1, P2 (duvarda) |
+| **Karmaşık**: çok figür, yoğun yüzey | kreatine, articulo, virgil, painstaking (triptik) | R1 uzun, R5 detay turu | P3, M3 |
 
 ## Her format için çekim ve kurgu kuralları
 
 - **İlk kare:** en okunur şey (yüz, figür, bitmiş resmin tamamı). Soyut yüzey, boş zemin, siyah kare, logo ile açılmaz.
 - **Reel'de yazı yok.** Açıklama: başlık, künye, 5 hashtag.
 - **Kapak:** kapak düzeni (`tools/covers.py`): sol üst, %10 kenar, %60.
-- **Ses:** montajda gömülü müzik. Diğerlerinde müziği Yiğit uygulamada ekler; hangi müzik eklendiği log'a yazılır.
+- **Ses:** montajda müzik önce seçilir ve gömülür; kesmeler parçanın baskın vurgusuna oturur (kural 5). Diğerlerinde müziği Yiğit uygulamada ekler; hangi müzik eklendiği log'a yazılır.
 - **Kalite:** her video takvime girmeden önce karelerine bakılır. Bulanık, kaymış, siyah köşeli kare varsa önerilmez.
 
 ## Ölçüm ve test
@@ -227,7 +204,7 @@ Arşiv (2019–2020) 2 Ocak'tan sonra Cumartesileri, aynı formatlarla: okunur a
   - ana hesap repost ve Story bilgisi
   - eklenen müzik
 - **Test kuralı:** her testte tek değişken. Sırayla:
-  1. **Süre:** M1 (6 sn) ile R1 (12–15 sn), aynı türden resim.
+  1. **Süre:** R1 kısa (5–6 sn) ile R1 uzun (12–16 sn), aynı türden resim, aynı müzik.
   2. **İlk kare:** montajın ilk planı yüz detayı ya da resmin tamamı.
   3. **Story:** aynı format Story'li ve Story'siz.
   4. **Resim türü:** okunur ve karmaşık resim aynı formatta.
