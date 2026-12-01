@@ -2,7 +2,7 @@
  "timezone": "Europe/Paris",
  "start": "2026-11-11",
  "week1_monday": "2026-11-09",
- "rhythm": "haftada 4: Pzt 2026 Reel (ana hesaptan Story), Çrş carousel, Per 2026 Reel, Cmt 2026 Reel. 2019–2020 arşivi geride: 2 Ocak 2027'den itibaren yalnız Cumartesi, haftada bir; the assassination of the crow en sonda. Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok.",
+ "rhythm": "haftada 4, rol karışımı (playbook.md): tepki (R1 uzun ya da R5, ana hesaptan Story), dönüşüm (P1/P2), keşif (R2 ya da R1 kısa), ve her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok.",
  "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md",
  "spare": [
   "posts/milan/portal-ticino-details",
@@ -17,7 +17,12 @@
   "posts/details/painstaking",
   "posts/kopstal/sept-neuf-footage",
   "posts/kopstal/7-fam-board-game-footage",
-  "posts/kopstal/gary-grills-cooper-process"
+  "posts/kopstal/gary-grills-cooper-process",
+  "posts/editorial/chairs",
+  "posts/kopstal/7-fam-board-game-process",
+  "posts/process-carousel/painstaking",
+  "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details",
+  "posts/kopstal/s-t-lop-details"
  ],
  "posts": [
   {
@@ -138,14 +143,16 @@
    "week": 4
   },
   {
-   "date": "2026-12-02",
-   "day": "Çrş",
+   "date": "2026-12-01",
+   "day": "Sal",
    "time": "19:00",
    "week": 4,
-   "kind": "carousel-editorial",
-   "folder": "posts/editorial/chairs",
-   "work": "chairs",
-   "note": "editoryel"
+   "kind": "reel-detay",
+   "folder": "posts/milan/cellular-spleens-r1-kisa",
+   "work": "cellular-spleens",
+   "note": "Haftanın arşiv eseri (2020). Playbook R1 kısa: 5,5 sn, Barricade gömülü, resim müzikteki aradan sonraki ilk vurguda (3,00 sn). Story yok: R1 kısanın keşfini temiz ölçmek için (ilk test). Alternatif: posts/single/cellular-spleens (P1).",
+   "video": "reel.mp4",
+   "status": "ready"
   },
   {
    "date": "2026-12-03",
@@ -153,29 +160,19 @@
    "time": "19:00",
    "week": 4,
    "kind": "reel-süreç",
-   "folder": "posts/kopstal/7-fam-board-game-process",
-   "work": "7-fam-board-game",
-   "note": "2026 süreç reel'i (aşama fotoğrafları, kayıt değil)."
-  },
-  {
-   "date": "2026-12-04",
-   "day": "Cum",
-   "time": "19:00",
-   "week": 4,
-   "kind": "carousel-süreç",
-   "folder": "posts/process-carousel/painstaking",
-   "work": "painstaking",
-   "note": "painstaking süreç carousel'i: kapak eskiz ve bitmiş yan yana, bitmiş resim 4. sayfada. Yorumlara cevap."
+   "folder": "posts/kopstal/walls-of-perception-process",
+   "work": "walls-of-perception",
+   "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"
   },
   {
    "date": "2026-12-05",
    "day": "Cmt",
    "time": "19:00",
    "week": 4,
-   "kind": "reel-detay",
-   "folder": "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details",
-   "work": "virgil-on-virtual-cage-final-final-finalv9",
-   "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
+   "kind": "tek",
+   "folder": "posts/single/gary-grills-cooper",
+   "work": "gary-grills-cooper",
+   "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."
   },
   {
    "date": "2026-12-07",
@@ -183,9 +180,10 @@
    "time": "19:00",
    "week": 5,
    "kind": "reel-detay",
-   "folder": "posts/kopstal/s-t-lop-details",
-   "work": "s-t-lop",
-   "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
+   "folder": "posts/montage/kopstal",
+   "work": "kopstal",
+   "note": "Playbook R1 uzun: Kopstal montajı (8 eser, 12,4 sn, Barricade gömülü, 20 detaylık tam ekran mozaik). Rol tepki. Ana hesaptan Story.",
+   "video": "reel.mp4"
   },
   {
    "date": "2026-12-09",
@@ -206,16 +204,6 @@
    "folder": "posts/kopstal/articulo-attack-on-mandarin-process",
    "work": "articulo-attack-on-mandarin",
    "note": "2026 süreç reel'i."
-  },
-  {
-   "date": "2026-12-11",
-   "day": "Cum",
-   "time": "19:00",
-   "week": 5,
-   "kind": "reel-süreç",
-   "folder": "posts/kopstal/walls-of-perception-process",
-   "work": "walls-of-perception",
-   "note": "Cumartesi artık 2026 (arşiv Ocak'tan sonra). 11 sn süreç reel'i."
   },
   {
    "date": "2026-12-12",
@@ -570,6 +558,16 @@
    "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."
   },
   {
+   "date": "2026-12-01",
+   "short": "cellular spleens hazır",
+   "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."
+  },
+  {
+   "date": "2026-12-06",
+   "short": "haftalık ölçüm",
+   "text": "Bu haftanın 4 postunun 24/72. saat rakamları: R1 kısa (cellular spleens) ile R2 (walls) keşfini karşılaştır."
+  },
+  {
    "date": "2027-01-04",
    "short": "yeni içerik lazım",
    "text": "2026 reel'leri 31 Aralık'ta bitiyor. Ocak'ta Pzt ve Per için yeni içerik: yeni resim, yeni çekim ya da yeni kesim."
@@ -578,6 +576,11 @@
  "spare_notes": {
   "posts/kopstal/7-fam-board-game-footage": "Kayıt kalitesi düşük (Yiğit, 23 Kasım). Yakında paylaşılmaz; profil oturunca belki.",
   "posts/kopstal/sept-neuf-footage": "Kayıt kalitesi düşük (Yiğit).",
-  "posts/kopstal/gary-grills-cooper-process": "23 Kasım slotu kullanıcının seçtiği Virgil müzikli V4 montajına ayrıldı. Gary süreç videosu korunuyor; yeni tarih atanmadı."
+  "posts/kopstal/gary-grills-cooper-process": "23 Kasım slotu kullanıcının seçtiği Virgil müzikli V4 montajına ayrıldı. Gary süreç videosu korunuyor; yeni tarih atanmadı.",
+  "posts/editorial/chairs": "1 Aralık haftalık planıyla 2026-12-02 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/kopstal/7-fam-board-game-process": "1 Aralık haftalık planıyla 2026-12-03 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/process-carousel/painstaking": "1 Aralık haftalık planıyla 2026-12-04 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details": "1 Aralık haftalık planıyla 2026-12-05 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/kopstal/s-t-lop-details": "1 Aralık haftalık planıyla 2026-12-07 tarihinden alındı; yeni tarih atanmadı."
  }
 }

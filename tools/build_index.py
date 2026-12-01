@@ -172,7 +172,8 @@ def md(text):
     return "\n".join(out)
 
 
-PB_SECTIONS = ("Reel formatları", "Carousel ve gönderi formatları", "Melez formatlar", "Duranlar")
+PB_SECTIONS = ("Reel formatları", "Carousel ve gönderi formatları", "Melez formatlar", "Duranlar",
+               "2019–2020 arşivi", "Yeni öneriler")
 
 
 def playbook():
@@ -191,7 +192,7 @@ def playbook():
                 head, _, rest = b.partition("\n")
                 bits = [x.strip() for x in head.split("·")]
                 code, name = bits[0], bits[1] if len(bits) > 1 else ""
-                status = next((x for x in bits[2:] if x in ("kesin", "koşullu", "test", "durdu")), "")
+                status = next((x for x in bits[2:] if x in ("kesin", "koşullu", "test", "durdu", "öneri")), "")
                 role = next((x[4:].strip() for x in bits[2:] if x.startswith("rol:")), "")
                 fields, examples = [], []
                 for line in rest.splitlines():
@@ -387,6 +388,9 @@ main { padding:16px; max-width:1200px; margin:0 auto; }
 .st.kesin { background:#000; color:#fff; }
 .st.test { border-style:dashed; }
 .st.durdu { border-color:#aaa; color:#888; text-decoration:line-through; }
+.st.öneri { border-style:dotted; }
+.pw { margin-left:auto; font-size:11px; font-weight:600; }
+.pnone { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--muted); }
 .ppanel { grid-column:1 / -1; border:1px solid #000; padding:12px 14px; background:#fff; font-size:13px; line-height:1.5; }
 .ppanel dl { display:grid; grid-template-columns:110px 1fr; gap:4px 12px; margin:10px 0; }
 .ppanel dt { font-weight:600; }
@@ -690,15 +694,18 @@ function analyticsView() {
 }
 
 // Playbook: every format as a card with an example; a tap opens its description under the row.
-const STATUS = { "kesin": "kesin", "koşullu": "koşullu", "test": "test", "durdu": "durdu" };
+const STATUS = { "kesin": "kesin", "koşullu": "koşullu", "test": "test", "durdu": "durdu", "öneri": "öneri" };
+const power = c => { const f = c.fields.find(([k]) => k === "Güç"); if (!f) return "";
+  const m = f[1].match(/^(\d+,\d)\/10/) || f[1].match(/puanı \((\d+,\d)\)/); return m ? m[1] : "–"; };
 function playbookView() {
   const byPath = p => DATA.find(d => d.path === p && d.group !== "recordings");
   const card = (c, si, ci) => {
     const ex = c.examples.map(e => byPath(e.path)).filter(Boolean);
-    const th = ex.length && ex[0].thumb ? `<img loading="lazy" src="${esc(ex[0].thumb)}" alt="">` : "";
+    const th = ex.length && ex[0].thumb ? `<img loading="lazy" src="${esc(ex[0].thumb)}" alt="">` : `<div class="pnone">örnek yok</div>`;
+    const pw = power(c);
     return `<div class="pcard" data-s="${si}" data-c="${ci}">
       <div class="pthumb">${th}${ex.length > 1 && ex[1].thumb ? `<img class="p2nd" loading="lazy" src="${esc(ex[1].thumb)}" alt="">` : ""}</div>
-      <div class="pcode"><b>${esc(c.code)}</b> <span class="st ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span></div>
+      <div class="pcode"><b>${esc(c.code)}</b> <span class="st ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span>${pw ? `<span class="pw">güç ${esc(pw)}</span>` : ""}</div>
       <div class="pname">${esc(c.name)}</div>
       ${c.role ? `<div class="prole">${esc(c.role)}</div>` : ""}</div>`;
   };

@@ -1,0 +1,161 @@
+{
+ "type": "reel",
+ "format": "R1 kısa",
+ "work": "cellular-spleens",
+ "fps": 60,
+ "segments": [
+  {
+   "n": 10,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-17.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-02.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-03.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-04.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-05.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-06.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-07.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-09.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-10.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-12.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-13.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-15.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-16.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-17.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-02.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-03.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-04.jpg"
+   }
+  },
+  {
+   "n": 11,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-05.jpg"
+   }
+  },
+  {
+   "n": 14,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-06.jpg"
+   }
+  },
+  {
+   "n": 30,
+   "shot": {
+    "kind": "detail",
+    "src": "details2:cellular-spleens/cellular-spleens-detail-04.jpg"
+   }
+  },
+  {
+   "n": 150,
+   "shot": {
+    "kind": "fit",
+    "src": "details2:cellular-spleens/cellular-spleens.png"
+   }
+  }
+ ],
+ "audio": {
+  "src": "posts/montage/virgil-barricade-studio/reel.mp4",
+  "ss": 3.3,
+  "fade": 0.4
+ },
+ "sync": "cuts on the song's sixteenth grid (V4); the red eye held through the break; the painting lands on the punch at 3.00 s"
+}

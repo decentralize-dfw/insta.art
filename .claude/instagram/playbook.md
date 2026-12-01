@@ -27,11 +27,53 @@
 | **koşullu** | çalıştı ama belli bir şartla (kalite, sıklık, resim türü) |
 | **test** | veriden çıkan öneri, henüz paylaşılmadı |
 | **durdu** | veri çalışmadığını gösterdi |
+| **öneri** | yeni fikir, henüz örneği ya da verisi yok |
+
+## Güç puanı (10 üzerinden, 1 Aralık verisi)
+
+Her format dört alt puanla ölçülür (0–10): **keşif** (Reels sekmesi + Explore görüntülenmesi, takipçi olmayan erişim; 250+ keşif görüntülenmesi ≈ 10), **tepki** (beğeni, paylaşım, kayıt oranı ve Instagram'ın "tipik" karşılaştırması), **dönüşüm** (profil ziyareti, bio tıklaması, takip), **güven** (kaç postla ölçüldüğü; tek post = 4). Güç = 0,35 × keşif + 0,25 × tepki + 0,30 × dönüşüm + 0,10 × güven.
+
+| sıra | format | güç | güçlü yanı | zayıf yanı |
+| --- | --- | --- | --- | --- |
+| 1 | R1 Montaj | **6,9** | tepki (paylaşım %4,6, beğeni %11,6), Story'siz keşif %43 | tek post; kısa hali denenmedi |
+| 2 | P2 Duvarda, editsiz | **6,0** | dönüşüm: 14 profil ziyareti, 3 takip | tek post |
+| 3 | R5 Detay turu | **5,9** | dönüşüm: 7 takip, 31 ziyaret; en çok beğeni (26) | keşif düşük (91), Story'ye bağlı |
+| 3 | P1 Tek resim, 2 sayfa | **5,9** | tepki: izleyen başına beğeni %18–30, 7 paylaşım | keşif düşük (takipçi olmayan %37–39) |
+| 5 | R2 Süreç kısa | **5,5** | keşif: 197, yeni kitle | tepki ve takip zayıf |
+| 6 | R4 Boyama kaydı kısa | 4,2 | ilk 3 sn'de en iyi tutma (%69) | kısa hali yok, kayıt kalitesi |
+| 7 | R3 3D model | 3,9 | niş takipçi | bütün oranlar tipiğin altında |
+| 8 | P3 Kısa şerit | 3,7 | karmaşık resme detay | uzun hali kaydırılmadı |
+| 9 | P4 Editoryel | 2,6 | çevreye arşiv | keşfe gitmiyor |
+
+Puanlar 13 post üstünde; formatların çoğu tek postla ölçüldü. Her yeni ölçümle güncellenir.
+
+## Haftalık plan
+
+Haftada 4 post. Her hafta dört rol ve **bir 2019–2020 eseri** (Yiğit, 1 Aralık).
+
+| sıra | rol | format | Story |
+| --- | --- | --- | --- |
+| 1 | tepki | R1 uzun (ayda bir R5 detay turu) | ana hesaptan Story (haftanın tek Story'si) |
+| 2 | keşif | R2 süreç kısa ya da R1 kısa | yok: keşfi temiz ölçmek için |
+| 3 | dönüşüm | P1 tek resim 2 sayfa ya da P2 duvarda (ayda bir P3 ya da M3) | yok |
+| 4 | arşiv | 2019–2020 eseri, aşağıdaki A formatlarından biri | yok |
+
+Postlar arasında en az bir gün. Aynı eser iki hafta içinde ikinci kez gelirse yeni görsel bilgiyle gelir.
+
+**Bu hafta (1–7 Aralık)**
+
+| gün | rol | post | format |
+| --- | --- | --- | --- |
+| Sal 1 | arşiv + keşif | cellular spleens (2020) | A1 = R1 kısa, 5,5 sn, Story yok (R1 kısanın ilk testi) |
+| Per 3 | keşif | walls of perception | R2 süreç kısa, 11 sn |
+| Cmt 5 | dönüşüm | gary grills cooper | P1 tek resim, 2 sayfa (duvar fotoğrafı varsa P2) |
+| Pzt 7 | tepki | Kopstal seçkisi (8 eser) | R1 uzun, 12,4 sn, ana hesaptan Story |
 
 ## Reel formatları
 
 ### R1 · Montaj · kesin · rol: tepki ve keşif
 
+- **Güç:** 6,9/10 (keşif 7 · tepki 9 · dönüşüm 6 · güven 4)
 - **Yapı:** Virgil V4 düzeni. Kenardan kenara detaylar (hızlı kesme, ilk plan 0,3 sn) → resim 4 × 5 parçadan vuruşla birleşir → bitmiş resim → son vuruş ve logo. Müzik gömülü.
 - **İki uzunluk:** uzun 12–16 sn (birleşme dahil) ve kısa 5–6 sn (birleşme yok). Kısa halde detaylar müziğin yükselişinde akar, son detay aradaki kısa sessizlikte durur, resim sessizlikten sonraki ilk vurguda (punch) tam ekran gelir. İkisinde de kesmeler parçanın baskın vurgusuna oturur (kural 5).
 - **Ne zaman:** uzun hali karmaşık resimler ve çok eserli seçkiler (Kopstal, genel) için; kısa hali okunur resimler için.
@@ -41,6 +83,7 @@
 
 ### R2 · Süreç kısa · kesin · rol: keşif
 
+- **Güç:** 5,5/10 (keşif 9 · tepki 4 · dönüşüm 3 · güven 4)
 - **Yapı:** aşama fotoğrafları hızlı ileri, bitmiş resim, döngü. Kamera sabit.
 - **Süre:** 11 sn ve altı.
 - **Ne zaman:** aşama fotoğrafı olan eserler. Haftada en fazla bir; tepki ve takip getirmiyor.
@@ -50,6 +93,7 @@
 
 ### R3 · 3D model · koşullu · rol: niş
 
+- **Güç:** 3,9/10 (keşif 6 · tepki 2 · dönüşüm 3 · güven 4)
 - **Yapı:** dönen model, sonra resim.
 - **Süre:** 13 sn ve altı.
 - **Ne zaman:** ayda en fazla bir. Takip eden "ilginç birkaç kişi" (Yiğit) için; erişim formatı değil.
@@ -58,6 +102,7 @@
 
 ### R4 · Boyama kaydı kısa · koşullu · rol: keşif
 
+- **Güç:** 4,2/10 (keşif 5 · tepki 6 · dönüşüm 2 · güven 3; uzun kaydın verisi; kısa hali denenmedi)
 - **Yapı:** gerçek fırça kaydının en hareketli anı, bitmiş resimle biter.
 - **Süre:** 10 sn ve altı.
 - **Şart:** kayıt keskin olmalı. 7 fam ve sept neuf kayıtları kullanılmaz.
@@ -66,6 +111,7 @@
 
 ### R5 · Detay turu · koşullu · rol: beğeni ve takip
 
+- **Güç:** 5,9/10 (keşif 4 · tepki 6 · dönüşüm 8 · güven 6)
 - **Yapı:** yakın planlar, her biri tek eksende kayar; sonda merkezden zoom-out ile resmin tamamı. Kamera durmaz.
 - **Süre:** 25–35 sn. Keşif kuralının (kural 1) dışında: amacı yeni kişi değil, resme bakan kişinin beğenisi ve takibi.
 - **Ne zaman:** arada bir, ana hesap Story'si olan bir günde. Uzun bakmayı hak eden resimlerde.
@@ -77,6 +123,7 @@
 
 ### P1 · Tek resim, 2 sayfa · kesin · rol: dönüşüm ve tepki
 
+- **Güç:** 5,9/10 (keşif 4 · tepki 8 · dönüşüm 6 · güven 7)
 - **Yapı:** 1. sayfa kapak düzeninde resim (sol üst, beyaz), 2. sayfa resmin tamamı.
 - **Ne zaman:** okunur resimler. Haftada bir.
 - **Kanıt:** sept neuf: 455 görüntülenme, 31 beğeni, 7 paylaşım, 9 profil ziyareti, 2 bio tıklaması. Penguin: izleyen başına beğeni %30 (hesabın en yükseği).
@@ -85,6 +132,7 @@
 
 ### P2 · Duvarda, editsiz · kesin · rol: dönüşüm
 
+- **Güç:** 6,0/10 (keşif 4 · tepki 6 · dönüşüm 9 · güven 4)
 - **Yapı:** resmin duvarda gerçekten nasıl durduğu: telefonla çekilmiş, editsiz tek fotoğraf. Duvar, ışık, gölge yerinde; kırpma, beyaz zemin, kapak düzeni yok. Tek sayfa.
 - **Neden çalışıyor:** resmi bir nesne olarak, gerçek boyutu ve odasıyla gösteriyor. Dijital düzenlenmiş görsellerden farklı okunuyor.
 - **Kanıt:** articulo (80x80, 6 Kasım): 14 profil ziyareti, 3 takip; Story olmayan postlar içinde en iyi dönüşüm.
@@ -93,6 +141,7 @@
 
 ### P3 · Kısa şerit · koşullu · rol: tepki
 
+- **Güç:** 3,7/10 (keşif 3 · tepki 4 · dönüşüm 4 · güven 4; 19 sayfalık uzun halin verisi)
 - **Yapı:** kreatine'deki kesintisiz detay şeridi, ama kısa: kapakta resmin tamamı, 3–5 sayfa şerit, son sayfa resmin tamamı tam ekran.
 - **Ne zaman:** karmaşık resimler.
 - **Kanıt:** kreatine 19 sayfa: beğeni ilk iki kartta (11 ve 5), sonra 0; izleyen başına beğeni %13 (gönderilerin en düşüğü). Uzun şerit kaydırılmıyor.
@@ -101,6 +150,7 @@
 
 ### P4 · Editoryel tema · koşullu · rol: çevre
 
+- **Güç:** 2,6/10 (keşif 1 · tepki 5 · dönüşüm 2 · güven 4)
 - **Yapı:** tema (kuşlar, sandalyeler...) üstüne en fazla 9 sayfa, 3 × 3 kolaj kapak.
 - **Kanıt:** birds 14 sayfa: 61 izleyici, %87'si takipçi. Keşfe gitmiyor; takipçiye arşivi gösteriyor.
 - **Ne zaman:** ayda bir.
@@ -108,6 +158,7 @@
 
 ### P5 · Süreç carousel'i · test
 
+- **Güç:** veri yok: 4 Aralık sonrası
 - painstaking 4 Aralık'ta ölçülecek. Referans: sept neuf (izleyici, kart beğenisi, profil ziyareti, takip).
 - **Örnek:** `posts/process-carousel/painstaking`
 
@@ -117,18 +168,21 @@
 
 ### M1 · Kayıt + montaj · test · rol: keşif ve tepki
 
+- **Güç:** veri yok; tahmin ~6 (R4 açılışı + R1 tepkisi)
 - **Yapı:** ilk 2 sn gerçek fırça kaydı (hesabın en iyi ilk 3 saniyesi kayıttaydı) → montaj.
 - **Şart:** keskin kayıt. Elimizdeki kayıtlar tam ekran için yetersiz (viperella 760 px); yeni çekim gerekir.
 - **Örnek:** `posts/milan/viperella-footage` (en yakın örnek: kaydın kendisi)
 
 ### M2 · 3D + resim · test · rol: niş
 
+- **Güç:** veri yok; tahmin ~4,5
 - **Yapı:** model 3 sn döner → resim 2 sn. Toplam 5 sn, sessiz.
 - **Birleştirdiği:** R3'ün nişi + P1'in okunurluğu.
 - **Örnek:** `posts/playbook/m2-3d-resim-angora` (deneme, 5 sn)
 
 ### M3 · Resim + şerit carousel · test · rol: dönüşüm ve tepki
 
+- **Güç:** veri yok; tahmin ~5
 - **Yapı:** 1. sayfa resim kapak düzeninde → 3–4 sayfa kesintisiz detay şeridi → son sayfa resmin tamamı tam ekran.
 - **Birleştirdiği:** P1'in dönüşümü + P3'ün detayı, kısa.
 - **Eser:** karmaşık resimler.
@@ -136,11 +190,13 @@
 
 ### M4 · İkiz post · test · rol: keşif sonra dönüşüm
 
+- **Güç:** veri yok; tahmin ~6
 - **Yapı:** aynı eser önce reel (keşif), iki hafta sonra 2 sayfa tek resim (dönüşüm). Reel'den gelen yabancı, resmi profilde bir daha görür.
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-process` + `posts/single/gxd-is-afk-we-banned-it`
 
 ### M5 · Kitap flaş · test · rol: tepki
 
+- **Güç:** veri yok; tahmin ~5,5 (kitabın paylaşım oranı %4,5)
 - **Yapı:** kitabın elde çevrilişi, 5–6 sn.
 - **Şart:** yeni çekim gerekir.
 - **Kanıt:** kitap reel'inin paylaşım oranı %4,5 (hesabın en yükseklerinden), ama 45 sn olduğu için keşfi düşük.
@@ -152,29 +208,127 @@ Veri çalışmadığını gösterdi; bu formatlar takvime girmez.
 
 ### D1 · Büyük başlık ve yapay ses · durdu
 
+- **Güç:** 4,1/10 (keşif 5 · tepki 3 · dönüşüm 4 · güven 4; puanı değil kuralı durduruyor: atlama hesabın en kötüsü ve voice.md'ye aykırı)
 - **Neden:** gxd B: atlama %79,8, tipiğin üstünde (hesabın en kötüsü).
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-details` (reel-B-baslik.mp4)
 
 ### D2 · Trial reel · durdu
 
+- **Güç:** 0,3/10 (keşif 0 · tepki 0 · dönüşüm 0 · güven 3)
 - **Neden:** bu hesapta dağıtılmadı (3 saatte 2 görüntülenme).
 - **Örnek:** `posts/kopstal/gxd-is-afk-we-banned-it-details` (reel.mp4)
 
 ### D3 · Düşük kaliteli boyama kaydı · durdu
 
+- **Güç:** puanlanmadı: kalite kararı (Yiğit)
 - **Neden:** 7 fam ve sept neuf kayıtları bulanık ve kaymış (Yiğit).
 - **Örnek:** `posts/kopstal/7-fam-board-game-footage`
 
-## Haftalık karışım
+## 2019–2020 arşivi
 
-| gün | rol | format | Story |
-| --- | --- | --- | --- |
-| Pzt | tepki | R1 montaj (uzun ya da kısa); arada R5 detay turu | ana hesaptan Story |
-| Çrş | dönüşüm | P1 tek resim, 2 sayfa (okunur resim) | yok |
-| Per | keşif | R2 süreç kısa ya da R1 kısa | yok: keşfi temiz ölçmek için |
-| Cmt | dönüşüm / çevre | P3 kısa şerit, M3 ya da P4 editoryel; ayda bir R3 3D | yok |
+Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eserde 5.184 px (keskin); bütün resim dosyaları 1.400–3.000 px. Okunur arşiv resmi tek başına ya da kısa reel; karmaşık olan detayla.
 
-Arşiv (2019–2020) 2 Ocak'tan sonra Cumartesileri, aynı formatlarla: okunur arşiv resmi P1, karmaşık olan R1.
+### A1 · Arşiv R1 kısa · test · rol: keşif ve arşiv
+
+- **Güç:** R1 puanı (6,9); arşivde ilk kez
+- **Yapı:** R1'in kısa hali: detaylar müziğin yükselişinde, resim aradan sonraki ilk vurguda.
+- **Eser:** okunur arşiv figürleri: cellular spleens, cute but unemployed cartoon figure, viperella, baby rights 101.
+- **Örnek:** `posts/milan/cellular-spleens-r1-kisa` (1 Aralık için hazır)
+
+### A2 · Arşiv detay turu · koşullu · rol: beğeni ve takip
+
+- **Güç:** R5 puanı (5,9)
+- **Yapı:** R5 ile aynı; Milano detay reel'leri hazır (her eser için ~27 sn).
+- **Ne zaman:** ayda bir, Story'li günde.
+- **Örnek:** `posts/milan/cute-but-unemployed-cartoon-figure-details`
+
+### A3 · Arşiv tek resim · kesin · rol: dönüşüm
+
+- **Güç:** P1 puanı (5,9)
+- **Yapı:** P1: kapak + resmin tamamı. Bütün arşiv resimleri için hazır (`posts/single/`).
+- **Eser:** okunur arşiv resimleri.
+- **Örnek:** `posts/single/cellular-spleens`
+
+### A4 · Milano seçkisi · öneri · rol: tepki
+
+- **Yapı:** R1 uzun, yalnız 2019–2020 eserlerinden: detaylar → 20 detaylık tam ekran mozaik. Kopstal seçkisinin Milano karşılığı.
+- **Malzeme:** hazır (`tools/montage.py`, yeni tarif).
+- **Örnek:** `posts/montage/genel` (en yakın örnek: yılları karışık seçki)
+
+### A5 · Dün ve bugün · öneri · rol: tepki ve dönüşüm
+
+- **Yapı:** aynı motifin 2019–2020 ve 2026 hali. Carousel: 1. sayfa eski resim, 2. sayfa yeni resim, 3. sayfa iki detay yan yana. Reel: iki resmin detayları vuruşla dönüşümlü, son vurguda iki resim üst üste.
+- **Neden:** arşivi dolgu olmaktan çıkarıp bugünkü işe bağlar; "aynı el, yedi yıl" okuması.
+- **Malzeme:** hazır; motif eşleşmesini Yiğit seçer (kuşlar, figür + araba, yüzler).
+
+### A6 · Arşiv duvarda · öneri · rol: dönüşüm
+
+- **Yapı:** P2'nin arşiv hali: eski resmin bugün durduğu yerde (depoda, duvarda, rafta), editsiz tek fotoğraf.
+- **Neden:** P2 en iyi dönüşüm puanını aldı (9); arşivi gerçek bir nesne olarak gösterir.
+- **Malzeme:** Yiğit'in çekimi.
+- **Örnek:** `posts/playbook/p2-duvar-articulo` (en yakın örnek: 2026 resmi)
+
+## Yeni öneriler
+
+Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenler önce.
+
+### N1 · Göz turu (reel) · öneri · rol: keşif
+
+- **Yapı:** yalnız gözler: farklı resimlerden göz detayları, her vuruşta bir göz (1/8 nota); son vurguda son gözün ait olduğu resmin tamamı. 5–7 sn, müziğe oturur.
+- **Neden:** ilk saniyede en iyi tutan kareler yüzlerdi (gxd); göz teması kaydırmayı durduran en eski işaret.
+- **Malzeme:** hazır (detay fotoğraflarından göz kesitleri).
+
+### N2 · Renk zinciri (reel) · öneri · rol: keşif
+
+- **Yapı:** her kesme, bir öncekiyle aynı renk ya da biçimde başka bir resme geçer (kırmızı daire → kırmızı daire). Akan, dikişsiz bir zincir; sonda bir resim. 6–8 sn, döngü.
+- **Neden:** göz kesmeyi fark etmeden akar; döngü tekrar izlenmeyi artırır.
+- **Malzeme:** hazır (renk eşleşmesi otomatik seçilebilir).
+
+### N3 · İçeri dalış (reel) · öneri · rol: keşif
+
+- **Yapı:** R5'in tersi: ilk kare resmin tamamı, tek, hızlanan bir zoom ile bir göze ya da dokuya dalar; vurguda yeniden resmin tamamı, döngü. 5 sn.
+- **Neden:** test listesindeki "ilk kare resmin tamamı" sorusunu tek reel'de dener; okunur resimlerde ilk kare tanınır.
+- **Malzeme:** hazır (yüksek çözünürlüklü ana dosyalar: kreatine 9.600 px, virgil 8.268 px).
+
+### N4 · Nabız (reel) · öneri · rol: tepki
+
+- **Yapı:** resmin tamamı sabit; her kick'te %3'lük kısa bir yakınlaşma ve geri dönüş. Başka hiçbir şey yok. 5–7 sn.
+- **Neden:** en sade montaj; okunur resim tek başına çalışıyor (P1), müzik onu reel'e taşıyor.
+- **Malzeme:** hazır.
+
+### N5 · Yan yana (reel) · öneri · rol: tepki
+
+- **Yapı:** ekranın üst yarısında bir resmin detayı, alt yarısında başka bir resminki; vuruşlarla değişir; son vurguda iki resim üst üste. Arşiv için A5'in reel hali.
+- **Malzeme:** hazır.
+
+### N6 · Gerçek ölçek (reel) · öneri · rol: keşif ve dönüşüm
+
+- **Yapı:** tuvalin kenarına dokunan bir el → kamera geri çekilir, resim duvarda gerçek boyutuyla. 5–7 sn, editsiz.
+- **Neden:** P2'nin (duvarda) dönüşümü + reel'in keşfi.
+- **Malzeme:** Yiğit'in çekimi (telefon, dikey).
+
+### N7 · Yakından uzağa (carousel) · öneri · rol: tepki
+
+- **Yapı:** 3 sayfa: 1. çok yakın doku (soyut, merak uyandırır), 2. bir yüz ya da figür, 3. resmin tamamı. Yazı yok; kaydırmak açılmak demek.
+- **Neden:** çok sayfalı carousel'lerde beğeni kapakta kalıyordu; 3 sayfa kısa ve her kaydırma bir şey açar.
+- **Malzeme:** hazır.
+
+### N8 · Gözler 3 × 3 (carousel) · öneri · rol: tepki
+
+- **Yapı:** kapak 9 resimden 9 gözün 3 × 3 kolajı; sonraki sayfalar her gözün ait olduğu resim. Editoryel temanın (P4) yüz odaklı hali.
+- **Malzeme:** hazır.
+
+### N9 · Duvarda + yakın (carousel) · öneri · rol: dönüşüm
+
+- **Yapı:** 1. sayfa duvar fotoğrafı (P2), 2. sayfa resmin tamamı, 3. sayfa bir detay.
+- **Neden:** iki en iyi dönüşüm formatı (P2 ve P1) tek postta.
+- **Malzeme:** Yiğit'in duvar fotoğrafı.
+
+### N10 · Renk ailesi (carousel) · öneri · rol: çevre
+
+- **Yapı:** 5–7 sayfa, farklı resimlerden aynı renkte detaylar (yalnız kırmızılar, yalnız maviler); kapak renk şeridi.
+- **Neden:** profil grid'inde tutarlı bir renk bloğu; arşivle yeniyi aynı renkte buluşturur.
+- **Malzeme:** hazır.
 
 ## Resim türü → format
 
@@ -208,6 +362,7 @@ Arşiv (2019–2020) 2 Ocak'tan sonra Cumartesileri, aynı formatlarla: okunur a
   2. **İlk kare:** montajın ilk planı yüz detayı ya da resmin tamamı.
   3. **Story:** aynı format Story'li ve Story'siz.
   4. **Resim türü:** okunur ve karmaşık resim aynı formatta.
+  5. **Yeni öneriler:** önce hazır malzemeyle yapılabilenler (N1 göz turu, N3 içeri dalış, N7 yakından uzağa).
 - **Başarı çizgileri:**
 
   | rol | ölçü | şu an | hedef |
