@@ -223,6 +223,20 @@ def recordings(folder, rel):
     return out
 
 
+def apply_publication(it, cal, posted):
+    c = cal.get(it["path"])
+    it["date"] = c["date"] if c else ""
+    it["when"] = f'{c["date"]} {c["day"]} {c.get("time", "")}'.strip() if c else ""
+    it["note"] = c.get("note", "") if c else ""
+    it["week"] = c.get("week", 0) if c else 0
+    it["ckind"] = c.get("kind", "") if c else ""
+    it["cvideo"] = c.get("video", "") if c else ""
+    it["publishStatus"] = c.get("status", "") if c else ""
+    p = posted.get(it["path"]) if it["group"] != "recordings" else None
+    it["posted"] = {"date": p["date"], "url": p.get("url") or "", "video": p.get("video") or "",
+                    "other": p.get("same_file") is False} if p else None
+
+
 def collect():
     cal = calendar()
     posted = {p["folder"]: p for p in analytics()["posts"] if p.get("folder")}
@@ -245,17 +259,7 @@ def collect():
             if it:
                 out.append(it)
     for it in out:
-        c = cal.get(it["path"])
-        it["date"] = c["date"] if c else ""
-        it["when"] = f'{c["date"]} {c["day"]} {c.get("time", "")}'.strip() if c else ""
-        it["note"] = c.get("note", "") if c else ""
-        it["week"] = c.get("week", 0) if c else 0
-        it["ckind"] = c.get("kind", "") if c else ""
-        it["cvideo"] = c.get("video", "") if c else ""
-        it["publishStatus"] = c.get("status", "") if c else ""
-        p = posted.get(it["path"]) if it["group"] != "recordings" else None
-        it["posted"] = {"date": p["date"], "url": p.get("url", ""), "video": p.get("video") or "",
-                        "other": p.get("same_file") is False} if p else None
+        apply_publication(it, cal, posted)
         it["thumb"] = thumb(it)
     return out
 
@@ -303,6 +307,12 @@ main { padding:16px; max-width:1200px; margin:0 auto; }
 .rets { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
 .rets img { width:100%; display:block; border:1px solid var(--line); }
 .rets div { font-size:11px; margin-top:3px; }
+.an details { border-top:1px solid var(--line); padding:10px 0; }
+.an summary { cursor:pointer; font-weight:600; }
+.an-dist { display:flex; flex-wrap:wrap; gap:12px 24px; margin:10px 0; }
+.an-dist dl { margin:3px 0; display:grid; grid-template-columns:auto auto; gap:2px 12px; }
+.an-dist dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+.an figure { margin:0; }
 .bars { display:flex; align-items:flex-end; gap:2px; height:40px; }
 .bars span { width:10px; background:#000; min-height:1px; }
 .md { max-width:760px; font-size:14px; }
@@ -444,6 +454,8 @@ const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDa
 const dayDiff = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
 const KIND = { "reel-detay": "Reel detay", "reel-süreç": "Reel süreç", "reel-kayıt": "Reel kayıt", "reel-model": "Reel 3D", "reel-portfolyo": "Reel portf.", "tek": "Tek resim", "carousel-detay": "Car. detay", "carousel-editorial": "Car. edit.", "carousel-süreç": "Car. süreç" };
 function status(d) {
+  if (d.publishStatus === "posted" || (d.posted && !d.posted.other && d.date === d.posted.date))
+    return ["past", "✓ paylaşıldı"];
   const now = NOW || parisParts(new Date());
   const diff = dayDiff(now.date, d.date);
   const time = (d.when.split(" ")[2] || "19:00");
@@ -533,6 +545,27 @@ function feed() {
 // Analytics: every number shared so far (.claude/instagram/analytics.json).
 const pc = v => v == null ? "–" : "%" + (v * 100).toFixed(1).replace(".", ",");
 const nm = v => v == null ? "–" : String(v);
+function phoneDetail(p) {
+  const labels = {Men: "Erkek", Women: "Kadın", Feed: "Ana Sayfa", Profile: "Profil", Stories: "Stories", Explore: "Keşfet", "Reels tab": "Reels sekmesi"};
+  const distribution = (title, values) => values && Object.keys(values).length
+    ? `<div><b>${esc(title)}</b><dl>${Object.entries(values).map(([label, value]) =>
+      `<dt>${esc(labels[label] || label)}</dt><dd>${pc(value)}</dd>`).join("")}</dl></div>`
+    : "";
+  const yesNo = value => value == null ? "–" : value ? "evet" : "hayır";
+  const cards = p.card_likes && p.card_likes.length ? ` · kart beğenmeleri ${p.card_likes.join(" / ")}` : "";
+  return `<details>
+    <summary>${esc(longDate(p.date))} · ${esc(p.title)}</summary>
+    <p>Ana hesap repost ${yesNo(p.main_repost)} · Ana hesap Story ${yesNo(p.main_story)}${p.music ? ` · ${esc(p.music)}` : ""}</p>
+    <p>Gönderi üstünde ${nm(p.post_views)} görüntüleme ve ${nm(p.sends)} paylaşım · Insights paylaşımı ${esc(nm(p.shares_insights))}${cards}</p>
+    <div class="an-dist">
+      ${distribution("İzleyiciler", {"Takipçiler": p.views_followers, "Takipçi olmayanlar": p.views_nonfollower})}
+      ${distribution("Yaş", p.age)}${distribution("Ülke", p.country)}
+      ${distribution("Cinsiyet", p.gender)}${distribution("Görüntüleme kaynakları", p.sources)}
+    </div>
+    <p class="meta">${esc(p.note || "")}</p>
+    <div class="rets">${p.views_graphs.map(g => `<figure><a href="${esc(g.file)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(g.file)}" alt="${esc(g.label)}"></a><figcaption>${esc(g.label)} · ${esc(g.time)}</figcaption></figure>`).join("")}</div>
+  </details>`;
+}
 function analyticsView() {
   const ps = AN.posts.slice().sort((a, b) => b.date.localeCompare(a.date));
   const views = ps.map(p => p.views).sort((a, b) => a - b);
@@ -572,7 +605,10 @@ function analyticsView() {
     <div class="tw"><table><thead><tr><th>post</th><th>Türkiye</th><th>Lüksemburg</th><th>Almanya</th><th>İtalya</th><th>İngiltere</th><th>25–34 yaş</th><th>35–44 yaş</th><th>erkek</th></tr></thead><tbody>
     ${ps.filter(p => p.country).map(p => `<tr${row(p)}><td>${name(p)}</td><td>${pc(p.country["Türkiye"])}</td><td>${pc(p.country.Luxembourg)}</td><td>${pc(p.country.Germany)}</td><td>${pc(p.country.Italy)}</td><td>${pc(p.country["United Kingdom"])}</td><td>${pc(p.age && p.age["25–34"])}</td><td>${pc(p.age && p.age["35–44"])}</td><td>${pc(p.gender && p.gender.Men)}</td></tr>`).join("")}
     </tbody></table></div>
-    <div class="meta">${ps.filter(p => p.note).map(p => `<div><b>${esc(p.title)}:</b> ${esc(p.note)}</div>`).join("")}</div>
+    <h3>1 Aralık telefon kaydı</h3>
+    <div class="meta">Insights’ta “--” sayı gösterilmediğini belirtir. Gönderi üstündeki paylaşım sayacı ayrıca gösterilir.</div>
+    ${ps.filter(p => p.views_graphs).map(phoneDetail).join("")}
+    <div class="meta">${ps.filter(p => p.note && !p.views_graphs).map(p => `<div><b>${esc(p.title)}:</b> ${esc(p.note)}</div>`).join("")}</div>
   </div>`;
   $("#grid").className = "";
   $("#grid").innerHTML = h;
@@ -707,8 +743,7 @@ if (location.hash) { const it = DATA.find(d => d.id === location.hash.slice(1));
 """
 
 
-def main():
-    data = collect()
+def render_page(data):
     an = analytics()
     an.setdefault("sources", [])
     page = PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False)) \
@@ -718,7 +753,12 @@ def main():
                .replace("__GROUPS__", json.dumps(GROUPS, ensure_ascii=False)) \
                .replace("__MEDIA__", json.dumps(MEDIA_BASE)) \
                .replace("__LFS__", json.dumps(LFS_BASE))
-    open(os.path.join(REPO, "index.html"), "w", encoding="utf-8").write(page)
+    return page
+
+
+def main():
+    data = collect()
+    open(os.path.join(REPO, "index.html"), "w", encoding="utf-8").write(render_page(data))
     print(f"index.html: {len(data)} items")
 
 
