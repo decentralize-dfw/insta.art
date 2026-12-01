@@ -67,7 +67,7 @@ def item(folder, rel, group):
     caption = read(os.path.join(folder, "caption.txt"))
     title = caption.splitlines()[0] if caption else os.path.basename(folder)
     slides = [f for f in files if re.fullmatch(r"\d+\.jpg", f)]
-    videos = [f for f in files if f.endswith(".mp4")]
+    videos = list(dict.fromkeys([*spec.get("videos", []), *(f for f in files if f.endswith(".mp4"))]))
     if videos:
         kind = "süreç" if spec.get("camera") == "static" else "reel"
     elif slides:
@@ -81,6 +81,7 @@ def item(folder, rel, group):
         "title": title,
         "kind": kind,
         "videos": videos,
+        **({"lfs": True} if spec.get("lfs") else {}),
         "cover": "cover.jpg" if "cover.jpg" in files else (slides[0] if slides else ""),
         # a video can have its own cover: cover-<video name>.jpg (e.g. test versions)
         "covers": {v: f"cover-{v[:-4]}.jpg" for v in videos if f"cover-{v[:-4]}.jpg" in files},

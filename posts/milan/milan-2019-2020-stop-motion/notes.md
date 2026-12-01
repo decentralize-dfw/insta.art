@@ -1,0 +1,4 @@
+- Dikey Reel · 1080 × 1920 · 29,97 fps · 28,53 sn.
+- İnvert maske ve siyah logo sürümleri. Her sürümün ayrı dikey kapağı var.
+- Kaynak: Milano 2019–2020 arşivinden resim detayları.
+- Kurgu sesi: Laurie Anderson — O Superman (For Massenet).
