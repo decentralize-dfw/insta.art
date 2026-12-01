@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Convert song or speech markers into frame-aligned cues relative to an edit.
+
+Measured transients, times in the source file:
+  python cue-sheet.py --start 10.921 --duration 6.5 --events 11.266 11.526 11.931
+
+Steady track guide, beats and subdivisions in the source file:
+  python cue-sheet.py --start 12 --duration 6 --bpm 125 --first-hit 12.24 --split 2
+"""
+import argparse
+import csv
+import math
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--start', type=float, required=True, help='source start in seconds')
+    parser.add_argument('--duration', type=float, required=True, help='edit duration in seconds')
+    parser.add_argument('--fps', type=float, default=60)
+    parser.add_argument('--split', type=int, default=1, help='subdivisions per beat')
+    parser.add_argument('--first-hit', type=float, help='source time of one confirmed beat')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--events', type=float, nargs='+', help='measured source times')
+    mode.add_argument('--bpm', type=float, help='estimated tempo')
+    a = parser.parse_args()
+    numbers = [a.start, a.duration, a.fps]
+    numbers.extend(a.events or [n for n in (a.bpm, a.first_hit) if n is not None])
+    if not all(math.isfinite(n) for n in numbers) or a.start < 0 or min(a.duration, a.fps, a.split) <= 0:
+        parser.error('enter finite times, positive duration, FPS and subdivision count')
+    end = a.start + a.duration
+    if a.events is not None:
+        events = sorted(set(a.events))
+    else:
+        if a.bpm <= 0 or a.first_hit is None:
+            parser.error('tempo must be positive and needs a confirmed --first-hit')
+        step = 60 / (a.bpm * a.split)
+        first = math.ceil((a.start - a.first_hit) / step)
+        last = math.ceil((end - a.first_hit) / step)
+        events = [a.first_hit + n * step for n in range(first, last)]
+
+    writer = csv.writer(sys.stdout, lineterminator='\n')
+    writer.writerow(('source_seconds', 'edit_seconds', 'output_frame', 'quantized_seconds', 'delta_ms'))
+    output_frames = math.floor(a.duration * a.fps + .5)
+    for source in events:
+        if a.start <= source < end:
+            t = source - a.start
+            frame = math.floor(t * a.fps + .5)
+            if frame < output_frames:
+                q = frame / a.fps
+                writer.writerow((f'{source:.3f}', f'{t:.3f}', frame, f'{q:.6f}', f'{(q-t)*1000:.2f}'))
+
+
+if __name__ == '__main__':
+    main()

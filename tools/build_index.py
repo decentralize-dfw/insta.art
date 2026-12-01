@@ -37,6 +37,7 @@ GROUPS = [
     ("analytics", "Analytics"),
     ("analiz", "Analytics analiz"),
     ("playbook", "Playbook"),
+    ("playbook-v2", "Playbook V2"),
 ]
 NESTED = ("kopstal", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage",
           "playbook")
@@ -94,6 +95,7 @@ CALENDAR = os.path.join(REPO, ".claude", "instagram", "calendar.json")
 ANALYTICS = os.path.join(REPO, ".claude", "instagram", "analytics.json")
 ANALIZ = os.path.join(REPO, ".claude", "instagram", "analiz.md")
 PLAYBOOK = os.path.join(REPO, ".claude", "instagram", "playbook.md")
+PLAYBOOK_V2 = os.path.join(REPO, ".claude", "instagram", "playbook-v2.html")
 
 
 def analytics():
@@ -463,6 +465,7 @@ details summary { cursor:pointer; font-size:12px; text-transform:uppercase; lett
   padding:8px 14px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
 .toast.on { opacity:1; }
 </style>
+<link rel="stylesheet" href="playbook-v2/layout.css">
 </head>
 <body>
 <header>
@@ -480,8 +483,10 @@ const TASKS = __TASKS__;
 const AN = __ANALYTICS__;
 const ANALIZ = __ANALIZ__;
 const PLAYBOOK = __PLAYBOOK__;
-const SPECIAL = ["takvim", "feed", "analytics", "analiz", "playbook"];
-let group = DATA.some(d => d.date) ? "takvim" : "all";
+const PLAYBOOK_V2 = __PLAYBOOK_V2__;
+const SPECIAL = ["takvim", "feed", "analytics", "analiz", "playbook", "playbook-v2"];
+const UNCOUNTED = ["analiz", "playbook", "playbook-v2"];
+let group = location.hash === "#playbook-v2" ? "playbook-v2" : DATA.some(d => d.date) ? "takvim" : "all";
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MEDIA = __MEDIA__;
@@ -500,11 +505,18 @@ const longDate = iso => { const [y, m, g] = iso.split("-"); return `${+g} ${MONT
 const ICON_OK = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1a9b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function tabs() {
-  const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || k === "analiz" || k === "playbook" || DATA.some(d => inGroup(d, k)))];
-  const count = k => k === "all" ? DATA.filter(d => inGroup(d, "all")).length : k === "analytics" ? AN.posts.length : k === "analiz" || k === "playbook" ? "" : DATA.filter(d => inGroup(d, k)).length;
+  const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || UNCOUNTED.includes(k) || DATA.some(d => inGroup(d, k)))];
+  const count = k => UNCOUNTED.includes(k) ? "" : k === "analytics" ? AN.posts.length : DATA.filter(d => inGroup(d, k)).length;
   $("#tabs").innerHTML = all.map(([k, n]) =>
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
-  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { group = b.dataset.g; tabs(); grid(); });
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    group = b.dataset.g;
+    if (group === "playbook-v2" || location.hash === "#playbook-v2") {
+      const url = location.pathname + location.search + (group === "playbook-v2" ? "#playbook-v2" : "");
+      history.replaceState(null, "", url);
+    }
+    tabs(); grid();
+  });
 }
 
 // Current Paris time from the internet; device clock as fallback.
@@ -739,12 +751,30 @@ function playbookView() {
   });
 }
 
+function playbookV2View() {
+  const container = $("#grid");
+  container.className = "";
+  container.innerHTML = PLAYBOOK_V2;
+  $("#empty").hidden = true;
+  container.querySelectorAll("[data-format]").forEach(button => button.onclick = () => {
+    document.getElementById(button.dataset.format).scrollIntoView({block: "start"});
+  });
+  container.querySelectorAll("video").forEach(video => video.onplay = () => {
+    container.querySelectorAll("video").forEach(other => { if (other !== video) other.pause(); });
+  });
+  container.querySelectorAll("[data-seek]").forEach(button => button.onclick = () => {
+    const video = button.closest("article").querySelector("video");
+    video.currentTime = Number(button.dataset.seek);
+  });
+}
+
 function grid() {
   $("#q").style.display = SPECIAL.includes(group) ? "none" : "";
   if (group === "takvim") return calendar();
   if (group === "feed") return feed();
   if (group === "analytics") return analyticsView();
   if (group === "playbook") return playbookView();
+  if (group === "playbook-v2") return playbookV2View();
   if (group === "analiz") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${ANALIZ}</div>`; $("#empty").hidden = true; return; }
   $("#grid").className = "grid";
   const q = $("#q").value.trim().toLowerCase();
@@ -875,6 +905,7 @@ def render_page(data):
                .replace("__ANALYTICS__", json.dumps(an, ensure_ascii=False)) \
                .replace("__ANALIZ__", json.dumps(md(read(ANALIZ)), ensure_ascii=False)) \
                .replace("__PLAYBOOK__", json.dumps(playbook(), ensure_ascii=False)) \
+               .replace("__PLAYBOOK_V2__", json.dumps(read(PLAYBOOK_V2), ensure_ascii=False)) \
                .replace("__GROUPS__", json.dumps(GROUPS, ensure_ascii=False)) \
                .replace("__MEDIA__", json.dumps(MEDIA_BASE)) \
                .replace("__LFS__", json.dumps(LFS_BASE))
