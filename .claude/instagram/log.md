@@ -56,3 +56,15 @@ de %79,4: hızlı açılış ne kurtarıyor ne batırıyor. Story günlerinde g�
 ## 23 Kasım 2026 · hazır post güncellemesi
 
 Virgil on Virtual Cage (final_final-finalV9), sesli V4 stüdyo montajı 23 Kasım slotuna atandı. Kapak mevcut şablonda; caption, 5 hashtag, alt metin ve teknik/ses notları eklendi. Gary süreç videosu yedekte. Instagram yayını yapılmadı veya doğrulanmadı; durum hazır / paylaşım bekliyor. Dosya SHA-256: `3810875e2efb6a558822ad5e378b53d18705be6999a6862cd1479eb8fe2adb46`.
+
+## 1 Aralık: yeni dört post (telefon kaydı)
+
+| tarih | post | format | süre | görüntülenme / kişi | takipçi olmayan | atlama | ort. izleme | paylaşım | profil ziyareti | takip | Story |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 23.11 | Virgil V4 | müzikli montaj (Barricade) | 15 sn | 306 / 190 | %83,8 | %76,9 tipik | 6 sn | 8 (%4,6 ↑) | 13 | 2 | repost evet, Story hayır |
+| 25.11 | sept neuf | tek resim, 2 sayfa | – | 455 / 172 | %39,1 | – | – | 7 | 9 | 1 | repost + Story |
+| 27.11 | Angora | 3D model | 13 sn | 454 / 285 | %75,7 | %78,7 ↑ | 5 sn | 4 (%1,1 ↓) | 7 | 1 | repost + Story |
+| 30.11 | Gxd | süreç döngüsü (11 sn yayımlandı) | 11 sn | 507 / 359 (20 saat) | %78,4 | %75,2 ↓ | 4 sn | 5 (%1,5 ↓) | 12 | 0 | repost + Story |
+
+Hesap: 736 takipçi (+6, 9 günde), 113 takip. Okuma: analiz.md, "1 Aralık güncellemesi".
+

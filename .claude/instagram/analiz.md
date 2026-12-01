@@ -4,6 +4,46 @@
 
 Örneklem küçük (5 reel, 4 gönderi). Aşağıdakiler kesin kural değil, şimdilik en güçlü yön. Her yeni post log'a eklendikçe güncellenir.
 
+## 1 Aralık güncellemesi: 13 post, yeni dört post
+
+Veri: 1 Aralık telefon kaydı. Hesap 736 takipçi (22 Kasım'da 730), 113 takip, 13 post. Gxd süreç reel'i ölçüldüğünde 20 saatlikti.
+
+| tarih | post | format | süre | görüntülenme | keşif (Reels + Explore) | Story'den | atlama | izlenen pay | paylaşım oranı | profil ziyareti | takip |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 23.11 | Virgil (Story yok) | müzikli montaj | 15 sn | 306 | **131 (%43)** | 28 | %76,9 tipik | **%40** | **%4,6 ↑** | 13 | **2** |
+| 25.11 | sept neuf | tek resim, 2 sayfa | – | **455** | – | 213 | – | – | – | 9 | 1 |
+| 27.11 | Angora | 3D model | 13 sn | 454 | 161 | 181 | %78,7 ↑ kötü | %38 | %1,1 ↓ | 7 | 1 |
+| 30.11 | Gxd | süreç döngüsü | 11 sn | **507** (20 saatte) | **197** | 196 | %75,2 ↓ iyi | %36 | %1,5 ↓ | 12 | 0 |
+
+### Rakamlar
+
+1. **Erişim arttı.** Yeni dört postun medyanı 455 görüntülenme (ilk dokuzun medyanı 322). Instagram dördünü de "tipik postunun üstünde" gösteriyor. Reel başına keşif görüntülenmesi ortalama 86'dan 163'e çıktı (yaklaşık 1,9 kat).
+2. **Takip artmadı, düştü.** Dört postta 4 takip, post başına 1 (önce 1,7). Takipçi olmayan 1.175 görüntülenmeden 4 takip: %0,34 (önce %0,93). Hesap 9 günde net +6. Profil ziyaretinden takibe dönüş %10 (41 ziyaret, 4 takip); Angora'da %23'tü. Darboğaz artık profil ve dönüşüm.
+3. **Kısa reel izlenme payını iki katına çıkardı.** 11–15 sn'lik reel'lerde izlenen pay %36–40 (önce %11–25). Ortalama izleme yine 4–6 sn; süre kısalınca bu, reel'in yarısına yakın demek.
+4. **İlk 3 saniye çözülmedi.** Atlama %75–79, öncekiyle aynı. Hiçbir format bunu değiştirmedi; hesabın en iyisi hâlâ viperella (%69).
+5. **Story hâlâ erişimin yarısına yakın.** Story günlerinde görüntülemenin %39–47'si Story'den. Virgil Story'siz 306 aldı; görüntülemesinin %43'ü keşiften, bu oran hesabın en yükseği.
+6. **Keşfin getirdiği kitle farklı.** Reels sekmesinden ağırlıklı görülen reel'lerde 18–24 yaş %16–21, kadın %45–49 (gxd süreç, 8 Kasım articulo). Story ağırlıklı postlarda 25–34 yaş, erkek, Türkiye. Gxd süreç'te ilk kez ABD %8,4.
+7. **Postlar bir günde biter.** Görüntülenme eğrileri ilk 24 saatte yükselip düzleşiyor, ikinci dalga yok.
+
+### Format
+
+- **Müzikli montaj (Virgil V4): oran olarak en iyi reel.** Paylaşım %4,6 ve beğeni %11,6, ikisi de "tipiğin üstünde". Story'siz en çok takip (2) ve en yüksek keşif payı. Ana reel formatı olmalı.
+- **Süreç döngüsü (gxd, 11 sn): erişimde en iyisi, dönüşümde zayıf.** 20 saatte 507, en çok keşif, en yeni kitle. Ama paylaşım ve beğeni oranı tipiğin altında, takip 0.
+- **3D model (Angora): bırakılmalı.** Atlama tipiğin üstünde; paylaşım, beğeni, kayıt, yorum, yeniden paylaşım oranlarının hepsi tipiğin altında.
+- **Tek resim, 2 sayfa (kapak + resmin tamamı): en iyi gönderi formatı.** Sept neuf 455 görüntülenme, 31 beğeni, 7 paylaşım, 2 bio tıklaması; penguin (36 beğeni) ile birlikte gönderilerin en iyisi. Çok sayfalı carousel'lerde (birds 14, kreatine 19 sayfa) beğeni kapakta birikiyor ve erişim daha düşük.
+- **25 sn'den uzun reel: bitti.** Hepsi %11–21 izlenen payda kaldı.
+
+### Simülasyonla karşılaştırma
+
+S1'in görüntülenme tahmini tuttu (reel başına ~433; gerçekte 454–507). Takip tahmini tutmadı: model, tutma arttıkça keşiften takibin de artacağını varsayıyordu; gerçekte tutma artmadı (atlama %75–79) ve keşiften takip düştü. Bir sonraki kalibrasyonda keşif dönüşümü %0,2'den düşük alınacak.
+
+### Ne yapalım
+
+1. **Reel:** müzikli montaj ana format, 11–15 sn. Süreç döngüsü erişim için haftada en fazla bir. 3D model yok.
+2. **Gönderi:** haftada bir 2 sayfalık tek resim (kapak + resmin tamamı).
+3. **İlk saniye için tek değişkenli test:** bir sonraki montajda yalnız ilk plan değişsin, gerisi aynı kalsın.
+4. **Dönüşüm:** profil ziyaretçisinin %90'ı takip etmeden çıkıyor. Profilin ekran görüntüsüyle bio, öne çıkanlar ve sabitlenmiş 3 post gözden geçirilmeli (öneri: Virgil, sept neuf, gxd süreç).
+
 ## Özet
 
 - Kalite sorunu yok. Kaydeden, paylaşan, yorum yapan var; profil gelen yabancının bir kısmını takipçiye çeviriyor.
