@@ -465,7 +465,7 @@ details summary { cursor:pointer; font-size:12px; text-transform:uppercase; lett
   padding:8px 14px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
 .toast.on { opacity:1; }
 </style>
-<link rel="stylesheet" href="playbook-v2/layout.css">
+<link rel="stylesheet" href="playbook-v2/layout.css?v=2">
 </head>
 <body>
 <header>
