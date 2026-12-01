@@ -1,30 +1,31 @@
-.pbv2 { max-width: 1180px; margin: 0 auto; color: #171714; }
-.pbv2-intro, .pbv2-sync { padding: clamp(18px, 3vw, 34px); background: #f5f3ed; }
+.pbv2 { max-width: 1180px; margin: 0 auto; color: #171714; background: #fff; }
+.pbv2-intro, .pbv2-sync { padding: clamp(18px, 3vw, 34px) 0; background: #fff; }
 .pbv2 h2, .pbv2 h3 { line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; }
 .pbv2 h2 { font-size: clamp(34px, 5vw, 56px); }
 .pbv2 h3 { font-size: clamp(22px, 3vw, 32px); }
 .pbv2 p { margin: 0 0 14px; line-height: 1.56; }
 .pbv2 nav, .pbv2-marks { display: flex; flex-wrap: wrap; gap: 7px; }
 .pbv2 button { font: inherit; color: inherit; background: transparent; border: 1px solid #a8a59c; padding: 7px 10px; min-height: 36px; cursor: pointer; }
-.pbv2 button:hover, .pbv2 button:focus-visible { border-color: #171714; background: #eae7de; }
+.pbv2 button:hover, .pbv2 button:focus-visible { border-color: #171714; background: #fff; outline: 1px solid #171714; }
 .pbv2-format { display: grid; grid-template-columns: minmax(160px, 265px) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding: clamp(20px, 3vw, 34px) 0; border-bottom: 1px solid #d8d5ce; scroll-margin-top: 155px; }
-.pbv2-media { align-self: start; background: #171714; color: white; }
-.pbv2-media video { display: block; width: 100%; aspect-ratio: 9/16; background: #171714; }
-.pbv2-media p { margin: 0; padding: 7px 10px; font-size: 12px; }
+.pbv2-media { align-self: start; background: #fff; }
+.pbv2-media video { display: block; width: 100%; aspect-ratio: 9/16; background: #fff; border: 1px solid #e8e8e8; }
+.pbv2-media p { margin: 0; padding: 7px 0; font-size: 12px; }
 .pbv2-source { font-size: 13px; color: #4d4b44; }
 .pbv2 a { color: #292821; text-underline-offset: .2em; }
-.pbv2-strip { display: block; width: min(100%, 460px); height: auto; aspect-ratio: 27/16; object-fit: contain; background: #f5f3ed; margin-bottom: 8px; }
+.pbv2-strip { display: block; width: min(100%, 460px); height: auto; aspect-ratio: 27/16; object-fit: contain; background: #fff; margin-bottom: 8px; }
+.pbv2-process-proof { display: grid; grid-template-columns: minmax(145px, 220px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.pbv2-process-proof figure { margin: 0; }
+.pbv2-process-proof img { display: block; width: 100%; height: auto; }
+.pbv2-process-proof figcaption { padding: 6px 0; font-size: 12px; }
 .pbv2-marks { font-size: 12px; margin-bottom: 16px; }
 .pbv2-marks b { font-variant-numeric: tabular-nums; }
 .pbv2 details, .pbv2-sync { margin-top: 15px; }
 .pbv2 summary { font-weight: 600; cursor: pointer; margin-bottom: 7px; }
-.pbv2 pre { margin: 8px 0 14px; background: #f5f3ed; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.55; }
-.pbv2-sync pre { background: #fff; }
-.pbv2 table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 13px; }
-.pbv2 th, .pbv2 td { padding: 7px 8px; border-bottom: 1px solid #d8d5ce; text-align: left; vertical-align: top; }
-.pbv2 td:first-child { font-variant-numeric: tabular-nums; }
+.pbv2 pre { margin: 8px 0 14px; background: #fff; border: 1px solid #e8e8e8; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.55; }
 @media (max-width: 660px) {
   .pbv2-format { grid-template-columns: 1fr; gap: 18px; scroll-margin-top: 170px; }
   .pbv2-media { max-width: min(72vw, 250px); margin: 0 auto; }
-  .pbv2 th, .pbv2 td { font-size: 11px; padding: 5px 4px; }
+  .pbv2-process-proof { grid-template-columns: 1fr; }
+  .pbv2-process-proof figure:first-child { max-width: 220px; }
 }
