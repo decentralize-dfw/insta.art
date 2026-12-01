@@ -1,0 +1,91 @@
+{
+ "code": "M2",
+ "fps": 60,
+ "segments": [
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-02.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-03.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-04.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-05.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-06.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-07.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-08.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-09.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-10.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-11.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/process/gary-grills-cooper-12.jpg"
+   }
+  },
+  {
+   "n": 150,
+   "shot": {
+    "kind": "fit",
+    "src": "yigit:img/full/gary-grills-cooper.jpg"
+   }
+  }
+ ],
+ "note": "stage 01 is a reference photo (a person at a grill), not the painting: left out"
+}

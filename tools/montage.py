@@ -361,7 +361,21 @@ def recipe_general():
             "assembly": {"kind": "mosaic", "tiles": mosaic}}
 
 
-RECIPES = {"sept-neuf": recipe_sept_neuf, "kopstal": recipe_kopstal, "genel": recipe_general}
+def recipe_m3_virgil():
+    """Playbook M3: the fast part from the stage photos, in painting order, then the finished painting builds."""
+    # stages 1-3 are mostly the bare white ground: start where the figures are
+    stages = [f"yigit:img/full/process/virgil-on-virtual-cage-final-final-finalv9-{i:02d}.jpg" for i in range(4, 14)]
+    n = len(FAST_CUTS)
+    pos = [None, 0.0, 1.0, 0.5]
+    fast = [{"kind": "detail", "src": stages[min(len(stages) - 1, i * len(stages) // n)], "pos": pos[i % 4]}
+            for i in range(n)]
+    master = details_of("virgil-on-virtual-cage-final-final-finalv9")[0]
+    return {"title": "Virgil, stages", "works": ["virgil-on-virtual-cage-final-final-finalv9"], "fast": fast,
+            "assembly": {"kind": "painting", "src": master}}
+
+
+RECIPES = {"sept-neuf": recipe_sept_neuf, "kopstal": recipe_kopstal, "genel": recipe_general,
+           "m3-virgil": recipe_m3_virgil}
 
 
 def build(recipe, folder):

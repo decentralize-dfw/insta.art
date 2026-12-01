@@ -1,0 +1,18 @@
+{
+ "code": "M5",
+ "fps": 60,
+ "segments": [
+  {
+   "n": 180,
+   "video": "../insta-art-archive/posts/kopstal/angora-mergvs-model/source.mp4",
+   "ss": 1.0
+  },
+  {
+   "n": 120,
+   "shot": {
+    "kind": "fit",
+    "src": "details:angora-mergvs/angora-mergvs-10mb.jpg"
+   }
+  }
+ ]
+}

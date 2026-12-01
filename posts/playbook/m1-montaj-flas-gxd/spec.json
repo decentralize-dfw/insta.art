@@ -1,0 +1,179 @@
+{
+ "code": "M1",
+ "fps": 60,
+ "segments": [
+  {
+   "n": 12,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6743.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6720.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6728.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6729.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6730.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6731.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6733.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6734.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6736.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6737.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6738.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6741.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6743.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6744.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6748.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6749.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6756.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6720.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6728.jpg"
+   }
+  },
+  {
+   "n": 7,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6729.jpg"
+   }
+  },
+  {
+   "n": 10,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6730.jpg"
+   }
+  },
+  {
+   "n": 11,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6731.jpg"
+   }
+  },
+  {
+   "n": 14,
+   "shot": {
+    "kind": "detail",
+    "src": "details:gxdisbanned/IMG_6733.jpg"
+   }
+  },
+  {
+   "n": 150,
+   "shot": {
+    "kind": "fit",
+    "src": "details:gxdisbanned/gxd-is-banned2.png"
+   }
+  }
+ ],
+ "audio": {
+  "src": "posts/montage/virgil-barricade-studio/reel.mp4",
+  "ss": 2.8,
+  "fade": 0.4
+ }
+}

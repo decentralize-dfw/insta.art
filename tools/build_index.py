@@ -38,7 +38,8 @@ GROUPS = [
     ("analiz", "Analytics analiz"),
     ("playbook", "Playbook"),
 ]
-NESTED = ("kopstal", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage")
+NESTED = ("kopstal", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage",
+          "playbook")
 
 # Videos are served from the insta-art-archive repo (same paths under posts/),
 # so this site stays under the 1 GB Pages limit. Full quality, nothing re-encoded.
@@ -169,6 +170,53 @@ def md(text):
         para.append(st)
     flush()
     return "\n".join(out)
+
+
+PB_SECTIONS = ("Reel formatları", "Carousel ve gönderi formatları", "Melez formatlar", "Duranlar")
+
+
+def playbook():
+    """playbook.md -> intro html, sections of format cards (with their example posts), outro html."""
+    text = read(PLAYBOOK)
+    if not text:
+        return {"intro": "", "sections": [], "outro": ""}
+    parts = re.split(r"(?m)^## ", text)
+    intro, sections, outro = [parts[0]], [], []
+    for part in parts[1:]:
+        title, _, body = part.partition("\n")
+        if title.strip() in PB_SECTIONS:
+            blocks = re.split(r"(?m)^### ", body)
+            cards = []
+            for b in blocks[1:]:
+                head, _, rest = b.partition("\n")
+                bits = [x.strip() for x in head.split("·")]
+                code, name = bits[0], bits[1] if len(bits) > 1 else ""
+                status = next((x for x in bits[2:] if x in ("kesin", "koşullu", "test", "durdu")), "")
+                role = next((x[4:].strip() for x in bits[2:] if x.startswith("rol:")), "")
+                fields, examples = [], []
+                for line in rest.splitlines():
+                    m = re.match(r"- \*\*(.+?):\*\* (.*)", line.strip())
+                    if not m:
+                        continue
+                    if m.group(1) == "Örnek":
+                        for ex in m.group(2).split(" + "):
+                            pm = re.search(r"`([^`]+)`", ex)
+                            note = re.search(r"\((.*)\)\s*$", ex)
+                            if pm:
+                                examples.append({"path": pm.group(1), "note": note.group(1) if note else ""})
+                    else:
+                        fields.append([m.group(1), inline(m.group(2))])
+                for ex in examples:                         # a named video in the note: open that one
+                    vm = re.search(r"([\w-]+\.mp4)", ex["note"])
+                    ex["video"] = vm.group(1) if vm else ""
+                cards.append({"code": code, "name": name, "status": status, "role": role,
+                              "fields": fields, "examples": examples})
+            sections.append({"title": title.strip(), "intro": md(blocks[0]), "cards": cards})
+        elif sections:
+            outro.append("## " + part)
+        else:
+            intro.append("## " + part)
+    return {"intro": md("".join(intro)), "sections": sections, "outro": md("".join(outro))}
 
 
 def calendar():
@@ -325,6 +373,28 @@ main { padding:16px; max-width:1200px; margin:0 auto; }
 .md ul, .md ol { padding-left:20px; }
 .md .tw td { white-space:normal; text-align:left; }
 .md code { background:var(--soft); padding:0 3px; font-size:12px; }
+.pb { max-width:1100px; }
+.pgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin:8px 0 18px; max-width:1100px; }
+.pcard { cursor:pointer; border:1px solid var(--line); padding:6px; background:#fff; }
+.pcard.on { border-color:#000; outline:1px solid #000; }
+.pthumb { position:relative; aspect-ratio:4/5; background:var(--soft); overflow:hidden; }
+.pthumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.pthumb img.p2nd { position:absolute; right:4px; bottom:4px; width:40%; height:auto; aspect-ratio:4/5; border:2px solid #fff; }
+.pcode { margin-top:6px; font-size:13px; display:flex; gap:6px; align-items:center; }
+.pname { font-size:13px; margin-top:2px; }
+.prole { font-size:11px; color:var(--muted); margin-top:2px; }
+.st { font-size:10px; text-transform:uppercase; letter-spacing:.05em; padding:1px 5px; border:1px solid #000; }
+.st.kesin { background:#000; color:#fff; }
+.st.test { border-style:dashed; }
+.st.durdu { border-color:#aaa; color:#888; text-decoration:line-through; }
+.ppanel { grid-column:1 / -1; border:1px solid #000; padding:12px 14px; background:#fff; font-size:13px; line-height:1.5; }
+.ppanel dl { display:grid; grid-template-columns:110px 1fr; gap:4px 12px; margin:10px 0; }
+.ppanel dt { font-weight:600; }
+.ppanel dd { margin:0; }
+.pex { display:flex; flex-wrap:wrap; gap:12px; }
+.pexi { display:flex; gap:10px; align-items:flex-start; max-width:440px; }
+.pexi img { width:72px; aspect-ratio:4/5; object-fit:cover; background:var(--soft); }
+@media (max-width:520px) { .pgrid { grid-template-columns:repeat(2, minmax(0,1fr)); } .ppanel dl { grid-template-columns:1fr; } .ppanel dt { margin-top:6px; } }
 .card .thumb { aspect-ratio:4/5; background:var(--soft); overflow:hidden; }
 .card img { width:100%; height:100%; object-fit:contain; display:block; }
 .fbar { display:flex; gap:12px; align-items:center; margin:0 0 12px; font-size:13px; }
@@ -418,7 +488,7 @@ const url = (it, f) => f.endsWith(".mp4") && (MEDIA || it.vpath)
 
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
 
-const inGroup = (d, k) => k === "all" || (k === "takvim" || k === "feed" ? !!d.date : d.group === k);
+const inGroup = (d, k) => (k === "all" && d.group !== "playbook") || (k === "takvim" || k === "feed" ? !!d.date : d.group === k);
 const today = new Date().toISOString().slice(0, 10);
 const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const short = d => { const [y, m, g] = d.date.split("-"); return `${+g} ${MONTHS[+m - 1]} ${d.when.split(" ")[1] || ""}`; };
@@ -427,7 +497,7 @@ const ICON_OK = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.
 
 function tabs() {
   const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || k === "analiz" || k === "playbook" || DATA.some(d => inGroup(d, k)))];
-  const count = k => k === "all" ? DATA.length : k === "analytics" ? AN.posts.length : k === "analiz" || k === "playbook" ? "" : DATA.filter(d => inGroup(d, k)).length;
+  const count = k => k === "all" ? DATA.filter(d => inGroup(d, "all")).length : k === "analytics" ? AN.posts.length : k === "analiz" || k === "playbook" ? "" : DATA.filter(d => inGroup(d, k)).length;
   $("#tabs").innerHTML = all.map(([k, n]) =>
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { group = b.dataset.g; tabs(); grid(); });
@@ -619,12 +689,55 @@ function analyticsView() {
   $("#grid").querySelectorAll("tr[data-id]").forEach(r => r.onclick = () => open(DATA.find(d => d.id === r.dataset.id)));
 }
 
+// Playbook: every format as a card with an example; a tap opens its description under the row.
+const STATUS = { "kesin": "kesin", "koşullu": "koşullu", "test": "test", "durdu": "durdu" };
+function playbookView() {
+  const byPath = p => DATA.find(d => d.path === p && d.group !== "recordings");
+  const card = (c, si, ci) => {
+    const ex = c.examples.map(e => byPath(e.path)).filter(Boolean);
+    const th = ex.length && ex[0].thumb ? `<img loading="lazy" src="${esc(ex[0].thumb)}" alt="">` : "";
+    return `<div class="pcard" data-s="${si}" data-c="${ci}">
+      <div class="pthumb">${th}${ex.length > 1 && ex[1].thumb ? `<img class="p2nd" loading="lazy" src="${esc(ex[1].thumb)}" alt="">` : ""}</div>
+      <div class="pcode"><b>${esc(c.code)}</b> <span class="st ${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span></div>
+      <div class="pname">${esc(c.name)}</div>
+      ${c.role ? `<div class="prole">${esc(c.role)}</div>` : ""}</div>`;
+  };
+  const panel = c => `<div class="ppanel">
+      <div class="phead"><b>${esc(c.code)} · ${esc(c.name)}</b> <span class="st ${esc(c.status)}">${esc(c.status)}</span>${c.role ? ` · rol: ${esc(c.role)}` : ""}</div>
+      <dl>${c.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
+      <div class="pex">${c.examples.map(e => { const it = byPath(e.path);
+        return `<div class="pexi">${it && it.thumb ? `<img src="${esc(it.thumb)}" alt="">` : ""}<div><div class="path">${esc(e.path)}</div>
+          ${e.note ? `<div>${esc(e.note)}</div>` : ""}${it ? `<button class="btn dark" data-open="${esc(it.id)}">Örneği aç</button>` : ""}</div></div>`; }).join("")}</div>
+    </div>`;
+  let h = `<div class="md pb">${PLAYBOOK.intro}</div>`;
+  PLAYBOOK.sections.forEach((s, si) => {
+    h += `<div class="md pb"><h3>${esc(s.title)}</h3>${s.intro}</div><div class="pgrid" data-s="${si}">${s.cards.map((c, ci) => card(c, si, ci)).join("")}</div>`;
+  });
+  h += `<div class="md pb">${PLAYBOOK.outro}</div>`;
+  $("#grid").className = "";
+  $("#grid").innerHTML = h;
+  $("#empty").hidden = true;
+  $("#grid").querySelectorAll(".pcard").forEach(el => el.onclick = () => {
+    const prev = $("#grid").querySelector(".ppanel"), was = el.classList.contains("on");
+    if (prev) prev.remove();
+    $("#grid").querySelectorAll(".pcard.on").forEach(x => x.classList.remove("on"));
+    if (was) return;
+    el.classList.add("on");
+    const c = PLAYBOOK.sections[+el.dataset.s].cards[+el.dataset.c];
+    const row = [...el.parentNode.children].filter(x => x.classList.contains("pcard") && x.offsetTop === el.offsetTop);
+    row[row.length - 1].insertAdjacentHTML("afterend", panel(c));
+    const p = $("#grid").querySelector(".ppanel");
+    p.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { e.stopPropagation(); open(DATA.find(d => d.id === b.dataset.open)); });
+    p.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+}
+
 function grid() {
   $("#q").style.display = SPECIAL.includes(group) ? "none" : "";
   if (group === "takvim") return calendar();
   if (group === "feed") return feed();
   if (group === "analytics") return analyticsView();
-  if (group === "playbook") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${PLAYBOOK}</div>`; $("#empty").hidden = true; return; }
+  if (group === "playbook") return playbookView();
   if (group === "analiz") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${ANALIZ}</div>`; $("#empty").hidden = true; return; }
   $("#grid").className = "grid";
   const q = $("#q").value.trim().toLowerCase();
@@ -754,7 +867,7 @@ def render_page(data):
                .replace("__TASKS__", json.dumps(tasks(), ensure_ascii=False)) \
                .replace("__ANALYTICS__", json.dumps(an, ensure_ascii=False)) \
                .replace("__ANALIZ__", json.dumps(md(read(ANALIZ)), ensure_ascii=False)) \
-               .replace("__PLAYBOOK__", json.dumps(md(read(PLAYBOOK)), ensure_ascii=False)) \
+               .replace("__PLAYBOOK__", json.dumps(playbook(), ensure_ascii=False)) \
                .replace("__GROUPS__", json.dumps(GROUPS, ensure_ascii=False)) \
                .replace("__MEDIA__", json.dumps(MEDIA_BASE)) \
                .replace("__LFS__", json.dumps(LFS_BASE))

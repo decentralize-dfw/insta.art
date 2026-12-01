@@ -1,0 +1,12 @@
+{
+ "type": "carousel",
+ "code": "M6",
+ "work": "virgil-on-virtual-cage-final-final-finalv9",
+ "layout": "cover = the whole painting; 2 details as a strip over ~4 slides; last slide the whole painting, full bleed",
+ "cover": "details:masters/virgil-on-virtual-cage-RESOLUTION.png",
+ "details": [
+  "details:virgilonvirtualcage/virgilonvirtualcage_detail_3.png",
+  "details:virgilonvirtualcage/virgilonvirtualcage_detail_7.png"
+ ],
+ "end": "full"
+}
