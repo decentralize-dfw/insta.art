@@ -201,64 +201,83 @@ def src(slug, name=None):
     return m if name is None else M.by_name(d, name)
 
 
-EYES = [  # (detail, cx, cy, crop width share, painting it belongs to)
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.47, 0.40, 0.24, "kreatine-klaude-kettlebell"),
-    (src("gxd-is-afk-we-banned-it", "IMG_6743"), 0.47, 0.38, 0.26, "gxd-is-afk-we-banned-it"),
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-08"), 0.37, 0.60, 0.24, "kreatine-klaude-kettlebell"),
-    (src("cellular-spleens", "cellular-spleens-detail-04"), 0.38, 0.50, 0.32, "cellular-spleens"),
-    (src("virgil-on-virtual-cage-final-final-finalv9", "virgilonvirtualcage_detail_1"), 0.43, 0.43, 0.36, "virgil-on-virtual-cage-final-final-finalv9"),
-    (src("gxd-is-afk-we-banned-it", "IMG_6734"), 0.45, 0.62, 0.26, "gxd-is-afk-we-banned-it"),
-    (src("gary-grills-cooper", "garlgrillscooper_detail_2"), 0.50, 0.36, 0.36, "gary-grills-cooper"),
-    (src("virgil-on-virtual-cage-final-final-finalv9", "virgilonvirtualcage_detail_3"), 0.50, 0.40, 0.36, "virgil-on-virtual-cage-final-final-finalv9"),
-    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-01"), 0.45, 0.30, 0.24, "kreatine-klaude-kettlebell"),
-    (src("sept-neuf", "IMG_6643"), 0.37, 0.40, 0.24, "sept-neuf"),
+def aligned(src, cx, cy, d, D, w=W, h=H):
+    """Crop so the form at (cx, cy) (fractions) with size d (source px) lands at the frame centre with size D (px).
+    Returns the image and how far (screen px) the form had to move off centre to stay inside the picture."""
+    im = load(src)
+    ww = w / D * d
+    wh = ww * h / w
+    x0, y0 = cx * im.width - ww / 2, cy * im.height - wh / 2
+    sx = min(max(x0, 0), im.width - ww) - x0
+    sy = min(max(y0, 0), im.height - wh) - y0
+    x0, y0 = x0 + sx, y0 + sy
+    img = im.resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + ww, y0 + wh))
+    return img, (round(-sx * w / ww), round(-sy * w / ww)), round(ww)
+
+
+# measured on gridded views (1 Dec): centre (fraction of the photo) and size of the eye in photo pixels
+EYES2 = [   # photo, centre x, centre y (fractions), eye size (photo px), size on screen (px), painting
+    (src("duality-of-the-angelic-summarization", "duality-of-the-angelic-summarization-detail-11"), 0.334, 0.554, 933, 600,
+     "duality-of-the-angelic-summarization"),
+    (src("gxd-is-afk-we-banned-it", "IMG_6743"), 0.545, 0.367, 414, 520, "gxd-is-afk-we-banned-it"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.44, 0.43, 778, 520, "kreatine-klaude-kettlebell"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-08"), 0.415, 0.645, 667, 520, "kreatine-klaude-kettlebell"),
 ]
+# circles for the form chain: centre (fractions), diameter (photo px); the colours walk round and come back
+CIRCLES = [
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-08"), 0.4075, 0.645, 667, "yellow eye in a black square"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-11"), 0.44, 0.43, 778, "dark ring"),
+    (src("cellular-spleens", "cellular-spleens-detail-02"), 0.65, 0.686, 747, "green ring"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-10"), 0.481, 0.365, 1106, "red sun"),
+    (src("kreatine-klaude-kettlebell", "kreatine-klaude-kettlebell-detail-09"), 0.33, 0.58, 1400, "pink face circle"),
+]
+CIRCLE_D = 900
 
 
-def n1_eyes():
-    """N1 · Göz turu: an eye on every eighth note, then the painting the last eye belongs to."""
+def eye_loop():
+    """Göz döngüsü (one-off): six eyes, each at the same place and size, one per beat; the reel loops."""
     r = Reel("posts/playbook/n1-goz-turu")
-    eighth = round(BEAT / 2 * FPS)
-    for i, (s, cx, cy, bw, _) in enumerate(EYES):
-        r.sound("tick", 1.6, 0.0)
-        r.hold(crop_at(s, cx, cy, bw, W, H), eighth * (2 if i == 0 else 1))
-    r.sound("impact", 0.9, 0.0)
-    r.hold(fit(src(EYES[-1][4])), round(2.2 * FPS))
+    beat = round(BEAT * FPS)
+    for cycle in range(3):
+        for s, cx, cy, d, D, _ in EYES2:
+            img, off, ww = aligned(s, cx, cy, d, D)
+            if cycle == 0:
+                print("eye", os.path.basename(s), "offset", off, "window", ww)
+            r.sound("tick", 1.4, 0.0)
+            r.hold(img, beat)
     r.close()
 
 
-def features(img):
-    a = np.asarray(img.resize((24, 42))).reshape(-1, 3).astype(float) / 255
-    mx, mn = a.max(1), a.min(1)
-    sat = (mx - mn).mean()
-    return np.concatenate([a.mean(0), [sat]])
-
-
-def n2_colour_chain():
-    """N2 · Renk zinciri: each cut lands on the same colour in another painting."""
-    works = ["kreatine-klaude-kettlebell", "gxd-is-afk-we-banned-it", "sept-neuf", "angora-mergvs", "cellular-spleens",
-             "virgil-on-virtual-cage-final-final-finalv9", "painstaking", "gary-grills-cooper", "walls-of-perception"]
-    pool = []
-    for w in works:
-        for f in M.details_of(w)[1][:8]:
-            img = cover(f, W, H)
-            pool.append((w, f, img, features(img)))
-    start = max(pool, key=lambda p: p[3][0] - p[3][2] + p[3][3])      # the reddest, most saturated
-    chain, used = [start], {start[1]}
-    while len(chain) < 14:
-        last = chain[-1]
-        cand = [p for p in pool if p[1] not in used and p[0] != last[0]]
-        nxt = min(cand, key=lambda p: np.abs(p[3] - last[3]).sum())
-        chain.append(nxt)
-        used.add(nxt[1])
+def circle_chain():
+    """N2 · Form zinciri: the same circle stays in place and size; the painting and colour change on each beat."""
     r = Reel("posts/playbook/n2-renk-zinciri")
-    eighth = round(BEAT / 2 * FPS)
-    for i, p in enumerate(chain):
-        r.sound("whoosh", 0.35 if i else 0.0, 0.08)
-        r.hold(p[2], eighth * (2 if i == 0 else 1))
-    r.sound("shimmer", 0.6, 0.0)
-    r.hold(fit(src(chain[-1][0])), round(1.8 * FPS))
+    beat = round(BEAT * FPS)
+    D = CIRCLE_D
+    for cycle in range(2):
+        for s, cx, cy, d, name in CIRCLES:
+            img, off, ww = aligned(s, cx, cy, d, D)
+            if cycle == 0:
+                print("circle", name, "offset", off, "window", ww)
+            r.sound("whoosh", 0.45, 0.08)
+            r.hold(img, beat)
     r.close()
+
+
+def eyes_carousel():
+    """Göz carousel (one-off): four eyes on the cover (2 x 2, full bleed), then each eye's detail, full bleed."""
+    cw, ch = CW // 2, CH // 2
+    cov = Image.new("RGB", (CW, CH), "white")
+    for i, (s, cx, cy, d, D, _) in enumerate(EYES2):
+        img, off, ww = aligned(s, cx, cy, d, D * cw / W, cw, ch)
+        cov.paste(img, ((i % 2) * cw, (i // 2) * ch))
+    pages = [cov]
+    for s, cx, cy, d, D, _ in EYES2:                       # the detail around the eye, as large as the photo allows
+        im = load(s)
+        wh = im.height * 0.92
+        img, off, ww = aligned(s, cx, cy, d, d * CH / wh, CW, CH)
+        pages.append(img)
+    save_pages("posts/playbook/n8-gozler-3x3", pages)
+    swipe_preview("posts/playbook/n8-gozler-3x3", pages)
 
 
 def n3_dive():
@@ -352,21 +371,6 @@ def n7_near_far():
     swipe_preview("posts/playbook/n7-yakindan-uzaga", pages)
 
 
-def n8_eyes_grid():
-    """N8 · Gözler 3 x 3 (carousel): nine eyes full bleed on the cover, then each eye's painting."""
-    cw, ch = CW // 3, CH // 3
-    cov = Image.new("RGB", (CW, CH), "white")
-    for i, (s, cx, cy, bw, _) in enumerate(EYES[:9]):
-        cov.paste(crop_at(s, cx, cy, bw, cw + (1 if i % 3 == 2 else 0), ch), ((i % 3) * cw, (i // 3) * ch))
-    seen, pages = [], [cov]
-    for _, _, _, _, w in EYES[:9]:
-        if w not in seen:
-            seen.append(w)
-            pages.append(fit(src(w), CW, CH))
-    save_pages("posts/playbook/n8-gozler-3x3", pages)
-    swipe_preview("posts/playbook/n8-gozler-3x3", pages[:5])
-
-
 def n10_colour_family():
     """N10 · Renk ailesi (carousel): details in one colour (reds) from different paintings."""
     works = ["kreatine-klaude-kettlebell", "gxd-is-afk-we-banned-it", "sept-neuf", "angora-mergvs", "cellular-spleens",
@@ -406,8 +410,8 @@ def a5_then_now():
     swipe_preview("posts/playbook/a5-dun-ve-bugun", pages)
 
 
-EXAMPLES = {"n1": n1_eyes, "n2": n2_colour_chain, "n3": n3_dive, "n4": n4_pulse, "n5": n5_split,
-            "n7": n7_near_far, "n8": n8_eyes_grid, "n10": n10_colour_family, "a5": a5_then_now}
+EXAMPLES = {"n1": eye_loop, "n2": circle_chain, "n8": eyes_carousel, "n3": n3_dive, "n4": n4_pulse, "n5": n5_split,
+            "n7": n7_near_far, "n10": n10_colour_family, "a5": a5_then_now}
 
 if __name__ == "__main__":
     names = list(EXAMPLES) if sys.argv[1:] == ["all"] else sys.argv[1:]

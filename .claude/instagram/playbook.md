@@ -273,19 +273,19 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 
 Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öneri**. Hazır malzemeyle yapılabilenlerin örneği var: reel örneklerinde müzik yok, yalnız geçişi anlatan efekt sesleri (tık, whoosh, glitch, kick, darbe); müziği Yiğit ekler. Carousel örneklerinde sayfalar ve kaydırma sesli bir önizleme videosu var.
 
-### N1 · Göz turu (reel) · öneri · rol: keşif
+### N1 · Göz döngüsü (reel, tek seferlik) · öneri · rol: keşif
 
-- **Yapı:** yalnız gözler: farklı resimlerden göz detayları, her vuruşta bir göz (1/8 nota); son vurguda son gözün ait olduğu resmin tamamı. 5–7 sn, müziğe oturur.
-- **Neden:** ilk saniyede en iyi tutan kareler yüzlerdi (gxd); göz teması kaydırmayı durduran en eski işaret.
-- **Malzeme:** hazır (detay fotoğraflarından göz kesitleri).
-- **Örnek:** `posts/playbook/n1-goz-turu` (örnek, 4,8 sn: 10 göz, her biri bir tık; son vurguda sept neuf, darbe sesi)
+- **Yapı:** dört resimden dört göz; her biri ekranın tam ortasında ve aynı boyutta, her vuruşta bir göz. Sonda resim yok: son gözden ilk göze dönülür, reel kesintisiz döner.
+- **Neden tek seferlik:** göz bir konu, format değil. Bir ya da iki kez kullanılır.
+- **Kural:** gözler ölçülerek hizalanır (merkez ve boyut her karede aynı). Hizalanamayan ya da büyütünce yumuşayan göz kullanılmaz.
+- **Örnek:** `posts/playbook/n1-goz-turu` (5,6 sn: duality 2020, gxd, kreatine, kreatine; her göz bir vuruş, bir tık; 3 tur)
 
-### N2 · Renk zinciri (reel) · öneri · rol: keşif
+### N2 · Form zinciri (reel) · öneri · rol: keşif
 
-- **Yapı:** her kesme, bir öncekiyle aynı renk ya da biçimde başka bir resme geçer (kırmızı daire → kırmızı daire). Akan, dikişsiz bir zincir; sonda bir resim. 6–8 sn, döngü.
-- **Neden:** göz kesmeyi fark etmeden akar; döngü tekrar izlenmeyi artırır.
-- **Malzeme:** hazır (renk eşleşmesi otomatik seçilebilir).
-- **Örnek:** `posts/playbook/n2-renk-zinciri` (örnek, 5,3 sn: 14 kesme, her biri bir öncekinin rengine en yakın detay; whoosh; sonda cellular spleens)
+- **Yapı:** aynı biçim (daire, halka, göz) ekranda aynı yerde ve aynı boyutta kalır; her vuruşta biçimin ait olduğu resim ve renk değişir. Sıra renkleri dolaşıp başa döner, reel kesintisiz döner.
+- **Neden:** göz kesmeyi biçim üzerinden takip eder; kesme "eşleşir". Döngü tekrar izlenmeyi artırır.
+- **Kural:** her biçim ölçülür (merkez ve çap) ve aynı ekran boyutuna getirilir. Fotoğrafın kenarına taşan ya da büyütünce yumuşayan biçim kullanılmaz. Başka biçim aileleri: dikey çizgiler, üçgenler, eller.
+- **Örnek:** `posts/playbook/n2-renk-zinciri` (4,7 sn: sarı göz → koyu halka → yeşil halka → kırmızı güneş → pembe yüz, tekrar; her vuruşta hafif whoosh)
 
 ### N3 · İçeri dalış (reel) · öneri · rol: keşif
 
@@ -320,11 +320,11 @@ Henüz denenmemiş, taze formatlar. Her biri bir veriye dayanıyor; hepsi **öne
 - **Malzeme:** hazır.
 - **Örnek:** `posts/playbook/n7-yakindan-uzaga` (örnek: 3 sayfa ve kaydırma sesli önizleme; gxd)
 
-### N8 · Gözler 3 × 3 (carousel) · öneri · rol: tepki
+### N8 · Gözler (carousel, tek seferlik) · öneri · rol: tepki
 
-- **Yapı:** kapak 9 resimden 9 gözün 3 × 3 kolajı; sonraki sayfalar her gözün ait olduğu resim. Editoryel temanın (P4) yüz odaklı hali.
-- **Malzeme:** hazır.
-- **Örnek:** `posts/playbook/n8-gozler-3x3` (örnek: dokuz göz kapak ve 6 resim; kaydırma sesli önizleme)
+- **Yapı:** kapak dört gözün 2 × 2 tam ekran kolajı (gözler aynı boyutta, ortada); sonraki her sayfa o gözün çevresindeki detay, kenardan kenara. Resmin tamamı ve beyaz zemin yok.
+- **Neden tek seferlik:** göz döngüsüyle aynı konu; bir kez kullanılır.
+- **Örnek:** `posts/playbook/n8-gozler-3x3` (kapak ve 4 detay sayfası; kaydırma sesli önizleme)
 
 ### N9 · Duvarda + yakın (carousel) · öneri · rol: dönüşüm
 
