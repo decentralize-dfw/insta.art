@@ -1,0 +1,139 @@
+<div class="pbv2">
+  <div class="pbv2-intro">
+    <h2>Playbook V2</h2>
+    <p>Dört Reel kurgusu, orijinal referans sesleri ve atölye arşivindeki eserlerle. Örneklerin sesi oynat düğmesine basınca başlar.</p>
+    <nav aria-label="Playbook V2 formatları">
+      <button type="button" data-format="pbv2-zoom">Zoom out</button>
+      <button type="button" data-format="pbv2-process">Parça parça stop motion</button>
+      <button type="button" data-format="pbv2-speech">Konuşma ve altyazı</button>
+      <button type="button" data-format="pbv2-layers">FRAGMENTS katmanları</button>
+    </nav>
+  </div>
+
+  <article id="pbv2-zoom" class="pbv2-format">
+    <div class="pbv2-media">
+      <video controls playsinline preload="metadata" poster="playbook-v2/zoom.jpg" aria-label="Kreatine, klaude, kettlebell zoom out örneği"><source src="playbook-v2/zoom.webm" type="video/webm"></video>
+      <p>kreatine, klaude, kettlebell · 11,200 sn</p>
+    </div>
+    <div class="pbv2-content">
+      <h3>Yüksek çözünürlüklü tek taramadan zoom out</h3>
+      <p>Merkez figürün yakınından başla. Aynı taramadan kesintisiz geri çekil, tuvalin dört kenarı görünene kadar kadrajı aç ve bütünü müzik üzerinde tut.</p>
+      <p class="pbv2-source">Referans 12,000 sn ve 30 fps. Görsel ölçeği başlangıca göre 3,000 sn’de 0,779, 6,000 sn’de 0,607, 9,000 sn’de 0,473 ve 11,500 sn’de 0,384. 11,500–12,000 sn arasında ölçek sabit. Örneğin sesinde 9,911 sn’deki belirgin bas atağına tam görünümü oturttum. Kaydın müzik adı doğrulanamadı. <a href="https://www.instagram.com/reels/DgRj9kIhIqp/" rel="noopener" target="_blank">Orijinal Reel</a></p>
+      <img class="pbv2-strip" loading="lazy" src="playbook-v2/zoom-frames.jpg" alt="Kreatine tablosunun merkez detayı, yarı açılmış kadrajı ve tamamı">
+      <div class="pbv2-marks" aria-label="Örnek video zamanları">
+        <button type="button" data-seek="0"><b>0,000</b> Merkez</button>
+        <button type="button" data-seek="4"><b>4,000</b> Kadraj açılıyor</button>
+        <button type="button" data-seek="9.917"><b>9,917</b> Tam eser</button>
+      </div>
+      <details open><summary>Kurgu formülü</summary>
+        <pre><code># t saniye, s çıktı pikseli / tarama pikseli
+s_full = min(available_w / art_w, available_h / art_h)
+s_start = s_full / 0.384
+t_reveal = frame(9.911) / fps
+u = min(1, t / t_reveal)
+s = s_start * (s_full / s_start) ** u
+center = lerp(detail_center, canvas_center, u)</code></pre>
+        <p>Görüntünün tamamı görüneceği anda sesin bir vurgusunu seç. Yeni parçada uzun swell’in sonunda gelen bas ya da akor değişimi aynı görevi görür. Önce o andan geriye çalış. Sonrasında yaklaşık 1–1,5 sn boyunca tuvali göster.</p>
+      </details>
+    </div>
+  </article>
+
+  <article id="pbv2-process" class="pbv2-format">
+    <div class="pbv2-media">
+      <video controls playsinline preload="metadata" poster="playbook-v2/process.jpg" aria-label="Gxd is AFK, We banned it gerçek süreç fotoğrafları"><source src="playbook-v2/process.webm" type="video/webm"></video>
+      <p>Gxd is AFK, We banned it · 8,200 sn</p>
+    </div>
+    <div class="pbv2-content">
+      <h3>Parça parça stop motion</h3>
+      <p>Tuvalin kadrajı sabit. Eskizden başla. Elindeki süreç fotoğraflarının sırasıyla zemini, vücut bloklarını, yüzleri ve gölgeleri getir. Her fotoğraf bir önceki gerçek durumu ileri taşır.</p>
+      <p class="pbv2-source">Referans 9,635 sn ve yaklaşık 23,976 fps. Kırmızı ip yaklaşık 0,250–2,461 sn’de sahneye giriyor. Gövde 2,628–4,713 sn’de büyüyor, 4,922–6,757 sn’de bacaklar tamamlanıyor. Yaklaşık 6,965 sn’den itibaren tamamlanmış at poz değiştiriyor. Görsel değişimler bazı yerlerde 83 ms aralıklı. Örnekte sesin seçili ataklarını gerçek süreç fotoğraflarına bağladım. <a href="https://www.instagram.com/reels/Df2m5AEoBmA/" rel="noopener" target="_blank">Orijinal Reel</a></p>
+      <img class="pbv2-strip" loading="lazy" src="playbook-v2/process-frames.jpg" alt="Gxd is AFK, We banned it eserinin eskizi, ara boyama aşaması ve tamamı">
+      <div class="pbv2-marks" aria-label="Örnek video zamanları">
+        <button type="button" data-seek="0"><b>0,000</b> Eskiz</button>
+        <button type="button" data-seek="2.8"><b>2,800</b> Renk blokları</button>
+        <button type="button" data-seek="7.017"><b>7,017</b> Tam eser</button>
+      </div>
+      <details open><summary>Ses ve görsel sırası</summary>
+        <table><thead><tr><th>Örnek süresi</th><th>Görüntü</th><th>Ses</th></tr></thead><tbody>
+          <tr><td>0,000–1,401</td><td>Eskiz → ilk renk → arka plan</td><td>İlk belirgin atak 0,331 sn</td></tr>
+          <tr><td>1,401–3,681</td><td>Zemin oturur, kıyafet ve ana renk alanları belirir</td><td>2,781 ve 3,126 sn’deki kısa ataklar</td></tr>
+          <tr><td>3,681–7,001</td><td>Yüzler, kıyafet gölgeleri ve son ayrıntılar</td><td>3,681 · 4,321 · 4,946 · 5,631 · 6,526 sn</td></tr>
+          <tr><td>7,001–8,200</td><td>Tam eser bekler</td><td>7,001 sn bitiş vurgusu</td></tr>
+        </tbody></table>
+        <pre><code>hits = [0, .331, 1.401, 2.781, 3.126, 3.681,
+        4.321, 4.946, 5.631, 6.526, 7.001]
+i = bisect_right([frame(t) for t in hits], output_frame) - 1
+image = registered_process_photos[i]</code></pre>
+        <p>Başka bir parçada hızlı bölge değişimleri için hi-hat, tık veya rimshot gibi kısa atakları seç. Büyük değişimleri kick ya da snare’e ayır. Bölge bölge kurgu için önceki ve sonraki fotoğrafı köşelerden hizala. Yüz, vücut veya gölgeyi yalnızca o aşamanın fotoğrafında gerçekten değiştiği anda getir.</p>
+      </details>
+    </div>
+  </article>
+
+  <article id="pbv2-speech" class="pbv2-format">
+    <div class="pbv2-media">
+      <video controls playsinline preload="metadata" poster="playbook-v2/speech.jpg" aria-label="Virgil on a virtual cage, Neil deGrasse Tyson konuşmasıyla"><source src="playbook-v2/speech.webm" type="video/webm"></video>
+      <p>Virgil on a virtual cage · 9,450 sn</p>
+    </div>
+    <div class="pbv2-content">
+      <h3>Konuşmanın vurgularıyla eser montajı</h3>
+      <p>Bir eserin yüz ve kompozisyon detaylarını konuşmacının cümlelerine bağla. Örnekte ilk bölüm figürün yakınında uzun kalıyor. Konuşmanın ikinci fikri geldiğinde kadraj tam eseri açıyor.</p>
+      <p class="pbv2-source">Moonshots LIVE · Neil deGrasse Tyson, özgün ses. Kaynak 81,492 sn. Örnek kaynakta 3,150–12,600 sn arasındaki yanıtın başlangıcını kullanıyor. Kaynak altyazısı yaklaşık 3,200, 4,400, 8,533 ve 9,967 sn’de yeni söz grubuna geçiyor. Konuşmadaki duraklama da kesim noktası. <a href="https://www.instagram.com/reels/DdxVHjFifUg/" rel="noopener" target="_blank">Orijinal Reel</a></p>
+      <img class="pbv2-strip" loading="lazy" src="playbook-v2/speech-frames.jpg" alt="Virgil tablosunun konuşma altyazısıyla gösterilen orta planı, yüz detayı ve tam hali">
+      <div class="pbv2-marks" aria-label="Örnek video zamanları">
+        <button type="button" data-seek="0"><b>0,000</b> Giriş</button>
+        <button type="button" data-seek="1.250"><b>1,250</b> Yüz detayı</button>
+        <button type="button" data-seek="5.117"><b>5,117</b> Nefes arası</button>
+        <button type="button" data-seek="6.817"><b>6,817</b> Tam eser</button>
+      </div>
+      <details open><summary>Konuşmayı farklı eserlere uygulama</summary>
+        <pre><code># Sözcük ve duraklama işaretleri konuşmanın kaynak zamanında.
+t0 = 3.150
+subtitle_marks = [3.150, 4.400, 8.267, 8.533, 9.967, 12.600]
+image_marks = [3.150, 4.400, 8.267, 9.967]
+edit_frame = [frame(t - t0) for t in image_marks]</code></pre>
+        <p>Yeni bir ses seçersen önce cümleyi anlamlı parçalara böl. Sözcük grubunun girişini altyazıya, vurgulu sözcüğü veya aradaki nefesi görsel değişimine bağla. Tek eser versiyonunda aynı eserin detaylarını kullan. Çok eserli versiyonda ikinci fikrin başladığı anda yeni bir esere geç. Altyazı 1–2 satır kalsın ve tanınması gereken yüzü örtmesin.</p>
+      </details>
+    </div>
+  </article>
+
+  <article id="pbv2-layers" class="pbv2-format">
+    <div class="pbv2-media">
+      <video controls playsinline preload="metadata" poster="playbook-v2/layers.jpg" aria-label="Sept neuf üzerinde Kreatine detayları, Airmow FRAGMENTS ile"><source src="playbook-v2/layers.webm" type="video/webm"></video>
+      <p>sept neuf + kreatine detayları · 6,500 sn</p>
+    </div>
+    <div class="pbv2-content">
+      <h3>FRAGMENTS ile biriken katmanlar</h3>
+      <p>Arkadaki eseri sabit tut. Her seçili vuruşta yeni detay dikdörtgeni üstten ekle. Önceki kartlar kısmen görünür kalsın. Örnekte sept neuf üzerinde 13 farklı detay birikiyor.</p>
+      <p class="pbv2-source">Lindsay Kastuk’un 14,441 sn’lik Reel’inde fon portre sabit, farklı ölçekli dikdörtgenler üst üste geliyor. Örnek, aynı Airmow kaydının resmî önizlemesinden 10,921–17,421 sn bölümünü kullanıyor. Bu zaman kodları Instagram Reel’inin ses girişini değil, örnek için kullanılan ses kesitini gösteriyor. Kesitte ölçülen baskın ritim yaklaşık 127 BPM. Örneğin kesimleri yerel ataklardan alındı. <a href="https://www.instagram.com/reels/DgJIl3tu7dB/" rel="noopener" target="_blank">Orijinal Reel</a> · <a href="https://music.apple.com/us/album/fragments-single/1847658957" rel="noopener" target="_blank">Airmow · FRAGMENTS</a></p>
+      <img class="pbv2-strip" loading="lazy" src="playbook-v2/layers-frames.jpg" alt="Sept neuf tablosu, üstünde ilk Kreatine detayları ve tamamlanmış katman dizilimi">
+      <div class="pbv2-marks" aria-label="Örnek video zamanları">
+        <button type="button" data-seek="0"><b>0,000</b> Fon</button>
+        <button type="button" data-seek="0.35"><b>0,350</b> İlk kart</button>
+        <button type="button" data-seek="1.95"><b>1,950</b> Katmanlar</button>
+        <button type="button" data-seek="4.8"><b>4,800</b> Son kart</button>
+      </div>
+      <details open><summary>Katman ve ses formülü</summary>
+        <pre><code>slice_start = 10.921
+attacks = [11.266, 11.526, 11.931, 12.081, 12.381,
+           12.541, 12.851, 13.146, 13.321, 14.211,
+           14.651, 15.251, 15.716]
+n = bisect_right([frame(t - slice_start) for t in attacks], output_frame)
+image = composite(base, layers[:n])</code></pre>
+        <p>Önce geniş kartlar, sonra yüz veya fırça dokusu gibi daha küçük kartlar. Sağ-sol ve yükseklik değişsin. Süreç sürümünde kartlar aynı tablonun gerçek aşamalarından gelir. Seri sürümünde arka plan bir tam eser, kartlar ise birden fazla eserin detayları olabilir. Başka parçada başlangıç kesitini sabitle, düşük vuruşlarla büyük kartları, tiz ataklarla küçük kartları ekle.</p>
+      </details>
+    </div>
+  </article>
+
+  <section class="pbv2-sync">
+    <h3>Yeni bir ses kesitini zaman çizelgesine aktarma</h3>
+    <p>Önce kullanacağın ses bölümünün giriş ve çıkışını seç. Dalga biçiminde kick için yaklaşık 30–120 Hz, snare için daha geniş orta frekanslar, hi-hat için yüksek frekanslara bak. İlk belirgin sesi referans noktası al. Düzenli parçada BPM kaba bir kılavuz sağlar. Kesimleri tek tek sesin gerçek atağına kaydır. Değişken temponun veya konuşmanın zaman kodlarını doğrudan işaretle.</p>
+    <pre><code>fps = 60
+frame = lambda t: int(t * fps + 0.5)
+beat = 60 / bpm
+estimated_hit = first_beat + subdivision_index * beat / subdivisions_per_beat
+edit_frame = frame(measured_hit - slice_start)
+# 60 fps’te yuvarlama payı en fazla 8,33 ms.</code></pre>
+    <p>Hareketli arşiv klibinde temas anı da bir vuruşa oturacaksa klibin kaynak girişini <code>temas_kaynak − (vuruş_süreç − klip_girişi_süreç)</code> olarak hesapla. Kesimi, hareketin başlangıcı ve sonu ayrılan süreye sığıyorsa kullan. Her örnek 720 × 1280, 60 fps ve özgün fotoğraflardan işlendi.</p>
+    <p><a href="playbook-v2/cue-sheet.py.txt" download="cue-sheet.py">Zaman kodu hesaplayıcısını indir (.py)</a></p>
+  </section>
+</div>
