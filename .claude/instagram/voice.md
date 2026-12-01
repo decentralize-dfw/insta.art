@@ -241,6 +241,9 @@ Reel tipleri:
   düşük kaliteli, takvime konmaz. Her video takvime girmeden önce karelerine bakılır: bulanıklık,
   kayma, siyah köşe varsa önerilmez.
 - Tarihli takvim: `.claude/instagram/calendar.json`, gerekçesi `plan.md`.
+- **Formatlar ve haftalık karışım: `.claude/instagram/playbook.md`** (1 Aralık 2026, 13 postun verisiyle). Reel'de
+  üst sınır 15 sn, hedef 5–11 sn; reel'in hızlı kısmında ekranda küçük beyaz yok. Bu dosyadaki eski uzunluk ve
+  format kuralları playbook'la çelişirse playbook geçerli.
 - Arşiv (2019-2023 işleri, etütler) haftada en az bir kez yer alır. Arşiv dolgu değildir.
 - Başlangıç saati 19:00 Europe/Paris. İlk dört hafta sabit tutulur. Saat, hook kadar önemli
   değil.

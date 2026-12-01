@@ -36,6 +36,7 @@ GROUPS = [
     ("dated", "İlk hafta"),
     ("analytics", "Analytics"),
     ("analiz", "Analytics analiz"),
+    ("playbook", "Playbook"),
 ]
 NESTED = ("kopstal", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage")
 
@@ -91,6 +92,7 @@ def item(folder, rel, group):
 CALENDAR = os.path.join(REPO, ".claude", "instagram", "calendar.json")
 ANALYTICS = os.path.join(REPO, ".claude", "instagram", "analytics.json")
 ANALIZ = os.path.join(REPO, ".claude", "instagram", "analiz.md")
+PLAYBOOK = os.path.join(REPO, ".claude", "instagram", "playbook.md")
 
 
 def analytics():
@@ -403,7 +405,8 @@ const GROUPS = __GROUPS__;
 const TASKS = __TASKS__;
 const AN = __ANALYTICS__;
 const ANALIZ = __ANALIZ__;
-const SPECIAL = ["takvim", "feed", "analytics", "analiz"];
+const PLAYBOOK = __PLAYBOOK__;
+const SPECIAL = ["takvim", "feed", "analytics", "analiz", "playbook"];
 let group = DATA.some(d => d.date) ? "takvim" : "all";
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -423,8 +426,8 @@ const longDate = iso => { const [y, m, g] = iso.split("-"); return `${+g} ${MONT
 const ICON_OK = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#1a9b3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function tabs() {
-  const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || k === "analiz" || DATA.some(d => inGroup(d, k)))];
-  const count = k => k === "all" ? DATA.length : k === "analytics" ? AN.posts.length : k === "analiz" ? "" : DATA.filter(d => inGroup(d, k)).length;
+  const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || k === "analiz" || k === "playbook" || DATA.some(d => inGroup(d, k)))];
+  const count = k => k === "all" ? DATA.length : k === "analytics" ? AN.posts.length : k === "analiz" || k === "playbook" ? "" : DATA.filter(d => inGroup(d, k)).length;
   $("#tabs").innerHTML = all.map(([k, n]) =>
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { group = b.dataset.g; tabs(); grid(); });
@@ -621,6 +624,7 @@ function grid() {
   if (group === "takvim") return calendar();
   if (group === "feed") return feed();
   if (group === "analytics") return analyticsView();
+  if (group === "playbook") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${PLAYBOOK}</div>`; $("#empty").hidden = true; return; }
   if (group === "analiz") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${ANALIZ}</div>`; $("#empty").hidden = true; return; }
   $("#grid").className = "grid";
   const q = $("#q").value.trim().toLowerCase();
@@ -750,6 +754,7 @@ def render_page(data):
                .replace("__TASKS__", json.dumps(tasks(), ensure_ascii=False)) \
                .replace("__ANALYTICS__", json.dumps(an, ensure_ascii=False)) \
                .replace("__ANALIZ__", json.dumps(md(read(ANALIZ)), ensure_ascii=False)) \
+               .replace("__PLAYBOOK__", json.dumps(md(read(PLAYBOOK)), ensure_ascii=False)) \
                .replace("__GROUPS__", json.dumps(GROUPS, ensure_ascii=False)) \
                .replace("__MEDIA__", json.dumps(MEDIA_BASE)) \
                .replace("__LFS__", json.dumps(LFS_BASE))
