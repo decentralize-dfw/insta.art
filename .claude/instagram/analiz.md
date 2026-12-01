@@ -4,6 +4,31 @@
 
 Örneklem küçük (5 reel, 4 gönderi). Aşağıdakiler kesin kural değil, şimdilik en güçlü yön. Her yeni post log'a eklendikçe güncellenir.
 
+## Süre ve keşif: 8 reel (1 Aralık)
+
+Yiğit'in okuması: "30–50 saniye çok uzun; olayı kompakt 5 saniyede vermek bu tüketim hızına uyuyor." Veri bunu destekliyor:
+
+| reel | süre | keşif görüntülenmesi (Reels sekmesi + Explore) | ort. izleme | atlama |
+| --- | --- | --- | --- | --- |
+| gxd süreç (30.11, 20 saatte) | 11 sn | **197** | 4 sn | %75,2 |
+| Angora 3D (27.11) | 13 sn | 161 | 5 sn | %78,7 |
+| Virgil montaj (23.11) | 15 sn | 131 | 6 sn | %76,9 |
+| articulo (8.11) | 16 sn | 120 | 4 sn | %79,4 |
+| gxd B (16.11) | 26 sn | 103 | 4 sn | %79,8 |
+| Angora detay (11.11) | 33 sn | 91 | 7 sn | %75,6 |
+| details kitap (19.11) | 45 sn | 73 | 5 sn | %77,4 |
+| viperella (12.11) | 63 sn | 43 | 9 sn | %69,2 |
+
+- Sıralama kusursuz: reel kısaldıkça keşif artıyor (Spearman −1,0, n = 8). Kabaca keşif ∝ süre^−0,73.
+- Ortalama izleme süreden bağımsız 4–9 sn. Bütün tutma grafiklerinde 5. saniyede izleyicinin ~%20'si kalıyor.
+- 5 sn için eğrinin uzantısı ~320 keşif görüntülenmesi; bu veri aralığının dışında, test edilmeli.
+
+**Süreklilik mi, süre mi?** 8 Kasım articulo reel'i takvimden önce, tek başına yayımlandı ve 16 sn'lik süresine tam uyan keşfi aldı (120). Reel dışı gönderilerin Story'siz görüntülenmesi zamanla artmadı (312, 290, 184, 188, 242). Artışı süre tek başına açıklıyor; süreklilik etkisi varsa bu veride görünmüyor.
+
+**Takip:** ana hesaptan gelebilecek takip doldu (13 postta 19 takip, hepsi Story ya da repost olan postlarda). Keşiften ağırlıklı görülen reel'ler (articulo, viperella, kitap, gxd süreç) 0 takip. Virgil'in 2 takibi repost'tan gelmiş olabilir; Virgil ile gxd'yi takiple kıyaslamak anlamlı değil.
+
+**Gxd ve Virgil:** gxd ilk saniyede daha iyi tutuyor (atlama %75,2, Instagram'a göre tipikten iyi; 1. saniyede ~%65 kalıyor, Virgil'de ~%40) ve yeni kitleye gitti (18–24 yaş %16, kadın %45, ABD %8). Virgil'i görenler daha çok tepki veriyor (beğeni %11,6 ve paylaşım %4,6; gxd %6,4 ve %1,5), ama bunun bir kısmı repost'tan gelen çevre olabilir.
+
 ## 1 Aralık güncellemesi: 13 post, yeni dört post
 
 Veri: 1 Aralık telefon kaydı. Hesap 736 takipçi (22 Kasım'da 730), 113 takip, 13 post. Gxd süreç reel'i ölçüldüğünde 20 saatlikti.
