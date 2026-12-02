@@ -20,6 +20,10 @@
    "date": "2026-12-01",
    "what": "Telefon ekran kaydı (13:46–13:47) ve Yiğit’in ana hesap repost ve Story doğrulaması",
    "file": "analytics/2026-12-01-instagram.xlsx"
+  },
+  {
+   "date": "2026-12-02",
+   "what": "Telefon ekran kaydı · Gary Grills Cooper Reel istatistikleri"
   }
  ],
  "posts": [
@@ -1103,6 +1107,112 @@
     }
    ],
    "retention_img": "analytics/2026-12-01/gxd-retention.jpg"
+  },
+  {
+   "slug": "gary-grills-cooper-process-2026-12-01",
+   "title": "gary grills cooper",
+   "date": "2026-12-01",
+   "type": "reel",
+   "kind": "reel-süreç",
+   "work": "gary-grills-cooper",
+   "source_date": "2026-12-02",
+   "views": 218,
+   "viewers": 149,
+   "duration": 18,
+   "avg_watch": 5,
+   "follows": 2,
+   "likes": 15,
+   "comments": 0,
+   "reposts": 4,
+   "saves": 4,
+   "sends": null,
+   "shares_insights": "--",
+   "profile_visits": 1,
+   "views_followers": 0.189,
+   "views_nonfollower": 0.811,
+   "rates": {
+    "skip": {
+     "v": 0.77,
+     "vs": "yüksek"
+    },
+    "share": {
+     "v": 0.062,
+     "vs": "yüksek"
+    },
+    "like": {
+     "v": 0.093,
+     "vs": "düşük"
+    },
+    "save": {
+     "v": 0.025,
+     "vs": "yüksek"
+    },
+    "comment": {
+     "v": 0.0,
+     "vs": "düşük"
+    },
+    "repost": {
+     "v": 0.025,
+     "vs": "yüksek"
+    }
+   },
+   "sources": {
+    "Reels tab": 0.505,
+    "Feed": 0.264,
+    "Stories": 0.102,
+    "Explore": 0.042,
+    "Profile": 0.023
+   },
+   "age": {
+    "13–17": 0,
+    "18–24": 0.249,
+    "25–34": 0.535,
+    "35–44": 0.092,
+    "45–54": 0.041,
+    "55–64": 0.065,
+    "65+": 0.018
+   },
+   "note": "2 Aralık telefon ekran kaydı. Reel süresi grafikte 18 sn. Ülke ve cinsiyet sekmeleri kayıtta açılmadı.",
+   "frames": {
+    "summary": "00:02.75",
+    "all": "00:02.75",
+    "followers": "00:03.75",
+    "nonfollowers": "00:04.25",
+    "rates": "00:05.75",
+    "retention": "00:06.75",
+    "sources": "00:07.50",
+    "likes": "00:11.25",
+    "actions": "00:11.75",
+    "age": "00:14.00"
+   },
+   "views_graphs": [
+    {
+     "label": "Görüntülemeler — tümü",
+     "time": "00:02.75",
+     "file": "analytics/2026-12-02/gary-all.jpg"
+    },
+    {
+     "label": "Görüntülemeler — takipçiler",
+     "time": "00:03.75",
+     "file": "analytics/2026-12-02/gary-followers.jpg"
+    },
+    {
+     "label": "Görüntülemeler — takipçi olmayanlar",
+     "time": "00:04.25",
+     "file": "analytics/2026-12-02/gary-nonfollowers.jpg"
+    },
+    {
+     "label": "İzleyici tutma",
+     "time": "00:06.75",
+     "file": "analytics/2026-12-02/gary-retention.jpg"
+    },
+    {
+     "label": "Zamana göre beğenmeler",
+     "time": "00:11.25",
+     "file": "analytics/2026-12-02/gary-likes.jpg"
+    }
+   ],
+   "retention_img": "analytics/2026-12-02/gary-retention.jpg"
   }
  ]
 }
