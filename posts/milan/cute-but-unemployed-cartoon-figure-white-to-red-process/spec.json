@@ -1,0 +1,10 @@
+{
+ "type": "reel",
+ "work": "cute-but-unemployed-cartoon-figure",
+ "format": "white to red · painting process",
+ "videos": ["reel.mp4"],
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 48
+}
