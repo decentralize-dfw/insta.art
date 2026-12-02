@@ -23,7 +23,7 @@
   },
   {
    "date": "2026-12-02",
-   "what": "Telefon ekran kaydı · Gary Grills Cooper Reel istatistikleri"
+   "what": "Telefon ekran kaydı ve ülke ile cinsiyet ekran görüntüleri · Gary Grills Cooper Reel istatistikleri"
   }
  ],
  "posts": [
@@ -1172,7 +1172,18 @@
     "55–64": 0.065,
     "65+": 0.018
    },
-   "note": "2 Aralık telefon ekran kaydı. Reel süresi grafikte 18 sn. Ülke ve cinsiyet sekmeleri kayıtta açılmadı.",
+   "country": {
+    "Türkiye": 0.355,
+    "Luxembourg": 0.157,
+    "India": 0.147,
+    "United Kingdom": 0.032,
+    "Germany": 0.032
+   },
+   "gender": {
+    "Men": 0.815,
+    "Women": 0.185
+   },
+   "note": "2 Aralık telefon ekran kaydı. Reel süresi grafikte 18 sn. Ülke ve cinsiyet verileri aynı gün paylaşılan Insights ekran görüntülerinden.",
    "frames": {
     "summary": "00:02.75",
     "all": "00:02.75",
