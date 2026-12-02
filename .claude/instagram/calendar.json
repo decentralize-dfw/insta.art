@@ -145,6 +145,18 @@
   {
    "date": "2026-12-01",
    "day": "Sal",
+   "time": "",
+   "week": 4,
+   "kind": "reel-süreç",
+   "folder": "posts/kopstal/gary-grills-cooper-stop-motion",
+   "work": "gary-grills-cooper",
+   "note": "Paylaşıldı · 13 bölgenin oluşumunu gösteren stop motion Reel.",
+   "video": "reel.mp4",
+   "status": "posted"
+  },
+  {
+   "date": "2026-12-02",
+   "day": "Çrş",
    "time": "19:00",
    "week": 4,
    "kind": "reel-detay",
@@ -558,7 +570,7 @@
    "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."
   },
   {
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "short": "cellular spleens hazır",
    "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."
   },

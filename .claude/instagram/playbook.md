@@ -64,7 +64,8 @@ Postlar arasında en az bir gün. Aynı eser iki hafta içinde ikinci kez gelirs
 
 | gün | rol | post | format |
 | --- | --- | --- | --- |
-| Sal 1 | arşiv + keşif | cellular spleens (2020) | A1 = R1 kısa, 5,5 sn, Story yok (R1 kısanın ilk testi) |
+| Sal 1 | süreç | gary grills cooper (2026) | Bölge bölge stop motion · paylaşıldı |
+| Çrş 2 | arşiv + keşif | cellular spleens (2020) | A1 = R1 kısa, 5,5 sn, Story yok (R1 kısanın ilk testi) |
 | Per 3 | keşif | walls of perception | R2 süreç kısa, 11 sn |
 | Cmt 5 | dönüşüm | gary grills cooper | P1 tek resim, 2 sayfa (duvar fotoğrafı varsa P2) |
 | Pzt 7 | tepki | Kopstal seçkisi (8 eser) | R1 uzun, 12,4 sn, ana hesaptan Story |
@@ -233,7 +234,7 @@ Arşiv eserleri için formatlar. Milano dönemi detay fotoğrafları çoğu eser
 - **Güç:** R1 puanı (6,9); arşivde ilk kez
 - **Yapı:** R1'in kısa hali: detaylar müziğin yükselişinde, resim aradan sonraki ilk vurguda.
 - **Eser:** okunur arşiv figürleri: cellular spleens, cute but unemployed cartoon figure, viperella, baby rights 101.
-- **Örnek:** `posts/milan/cellular-spleens-r1-kisa` (1 Aralık için hazır)
+- **Örnek:** `posts/milan/cellular-spleens-r1-kisa` (2 Aralık için hazır)
 
 ### A2 · Arşiv detay turu · koşullu · rol: beğeni ve takip
 

@@ -1,0 +1,1 @@
+1 Aralık 2026’da paylaşılan bölge bölge stop motion. Ters giriş, 13 bölgenin kademeli oluşumu, ritimle ilerleyen arka plan ve kapanışta kuşlu koltuk logosu. Kapakta eskizden son resme altı dikey şerit.
