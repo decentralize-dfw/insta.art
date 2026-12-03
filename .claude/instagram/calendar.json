@@ -155,8 +155,21 @@
    "status": "posted"
   },
   {
-   "date": "2026-12-02",
-   "day": "Çrş",
+   "date": "2026-12-03",
+   "day": "Per",
+   "time": "18:35",
+   "week": 4,
+   "kind": "carousel-detay",
+   "folder": "posts/single/7-fam-board-game",
+   "work": "7-fam-board-game",
+   "note": "Instagram’da doğrulandı. Paylaşılan carousel bu klasördeki iki karelik hazırlıktan farklı.",
+   "status": "posted",
+   "url": "https://www.instagram.com/p/DgfrbOyEbT7/",
+   "same_file": false
+  },
+  {
+   "date": "2026-12-04",
+   "day": "Cum",
    "time": "19:00",
    "week": 4,
    "kind": "reel-detay",
@@ -167,8 +180,8 @@
    "status": "ready"
   },
   {
-   "date": "2026-12-03",
-   "day": "Per",
+   "date": "2026-12-05",
+   "day": "Cmt",
    "time": "19:00",
    "week": 4,
    "kind": "reel-süreç",
@@ -177,8 +190,8 @@
    "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"
   },
   {
-   "date": "2026-12-05",
-   "day": "Cmt",
+   "date": "2026-12-06",
+   "day": "Paz",
    "time": "19:00",
    "week": 4,
    "kind": "tek",
@@ -198,8 +211,8 @@
    "video": "reel.mp4"
   },
   {
-   "date": "2026-12-09",
-   "day": "Çrş",
+   "date": "2026-12-08",
+   "day": "Sal",
    "time": "19:00",
    "week": 5,
    "kind": "carousel-detay",
@@ -208,8 +221,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2026-12-10",
-   "day": "Per",
+   "date": "2026-12-09",
+   "day": "Çrş",
    "time": "19:00",
    "week": 5,
    "kind": "reel-süreç",
@@ -218,8 +231,8 @@
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-12",
-   "day": "Cmt",
+   "date": "2026-12-11",
+   "day": "Cum",
    "time": "19:00",
    "week": 5,
    "kind": "reel-süreç",
@@ -228,18 +241,18 @@
    "note": "2026 süreç reel’i (19 sn). 27 Kasım’da yayımlanan 3D model Reel’inden ayrı kurgu."
   },
   {
-   "date": "2026-12-14",
-   "day": "Pzt",
+   "date": "2026-12-13",
+   "day": "Paz",
    "time": "19:00",
-   "week": 6,
+   "week": 5,
    "kind": "reel-detay",
    "folder": "posts/kopstal/painstaking-details",
    "work": "painstaking",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-16",
-   "day": "Çrş",
+   "date": "2026-12-15",
+   "day": "Sal",
    "time": "19:00",
    "week": 6,
    "kind": "carousel-editorial",
@@ -248,8 +261,8 @@
    "note": "editoryel"
   },
   {
-   "date": "2026-12-17",
-   "day": "Per",
+   "date": "2026-12-16",
+   "day": "Çrş",
    "time": "19:00",
    "week": 6,
    "kind": "reel-süreç",
@@ -258,8 +271,8 @@
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-19",
-   "day": "Cmt",
+   "date": "2026-12-18",
+   "day": "Cum",
    "time": "19:00",
    "week": 6,
    "kind": "reel-süreç",
@@ -268,18 +281,18 @@
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-21",
-   "day": "Pzt",
+   "date": "2026-12-20",
+   "day": "Paz",
    "time": "19:00",
-   "week": 7,
+   "week": 6,
    "kind": "reel-detay",
    "folder": "posts/kopstal/gary-grills-cooper-details",
    "work": "gary-grills-cooper",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-23",
-   "day": "Çrş",
+   "date": "2026-12-22",
+   "day": "Sal",
    "time": "19:00",
    "week": 7,
    "kind": "carousel-detay",
@@ -288,8 +301,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2026-12-24",
-   "day": "Per",
+   "date": "2026-12-23",
+   "day": "Çrş",
    "time": "19:00",
    "week": 7,
    "kind": "reel-detay",
@@ -298,8 +311,8 @@
    "note": "2026 detay reel'i."
   },
   {
-   "date": "2026-12-26",
-   "day": "Cmt",
+   "date": "2026-12-25",
+   "day": "Cum",
    "time": "19:00",
    "week": 7,
    "kind": "reel-detay",
@@ -308,18 +321,18 @@
    "note": "2026 detay reel'i."
   },
   {
-   "date": "2026-12-28",
-   "day": "Pzt",
+   "date": "2026-12-27",
+   "day": "Paz",
    "time": "19:00",
-   "week": 8,
+   "week": 7,
    "kind": "reel-detay",
    "folder": "posts/kopstal/sept-neuf-details",
    "work": "sept-neuf",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-30",
-   "day": "Çrş",
+   "date": "2026-12-29",
+   "day": "Sal",
    "time": "19:00",
    "week": 8,
    "kind": "carousel-editorial",
@@ -338,8 +351,8 @@
    "note": "2026 detay reel'i. Son 2026 reel'i; Ocak'ta Pzt ve Per için yeni içerik gerekir."
   },
   {
-   "date": "2027-01-02",
-   "day": "Cmt",
+   "date": "2027-01-01",
+   "day": "Cum",
    "time": "19:00",
    "week": 8,
    "kind": "reel-detay",
@@ -348,8 +361,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-06",
-   "day": "Çrş",
+   "date": "2027-01-05",
+   "day": "Sal",
    "time": "19:00",
    "week": 9,
    "kind": "carousel-detay",
@@ -358,8 +371,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-09",
-   "day": "Cmt",
+   "date": "2027-01-08",
+   "day": "Cum",
    "time": "19:00",
    "week": 9,
    "kind": "reel-detay",
@@ -368,8 +381,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-13",
-   "day": "Çrş",
+   "date": "2027-01-12",
+   "day": "Sal",
    "time": "19:00",
    "week": 10,
    "kind": "carousel-editorial",
@@ -378,8 +391,8 @@
    "note": "editoryel"
   },
   {
-   "date": "2027-01-16",
-   "day": "Cmt",
+   "date": "2027-01-15",
+   "day": "Cum",
    "time": "19:00",
    "week": 10,
    "kind": "reel-detay",
@@ -388,8 +401,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-20",
-   "day": "Çrş",
+   "date": "2027-01-19",
+   "day": "Sal",
    "time": "19:00",
    "week": 11,
    "kind": "carousel-detay",
@@ -398,8 +411,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-23",
-   "day": "Cmt",
+   "date": "2027-01-22",
+   "day": "Cum",
    "time": "19:00",
    "week": 11,
    "kind": "reel-detay",
@@ -408,8 +421,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-27",
-   "day": "Çrş",
+   "date": "2027-01-26",
+   "day": "Sal",
    "time": "19:00",
    "week": 12,
    "kind": "carousel-detay",
@@ -418,8 +431,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-30",
-   "day": "Cmt",
+   "date": "2027-01-29",
+   "day": "Cum",
    "time": "19:00",
    "week": 12,
    "kind": "reel-detay",
@@ -428,8 +441,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-03",
-   "day": "Çrş",
+   "date": "2027-02-02",
+   "day": "Sal",
    "time": "19:00",
    "week": 13,
    "kind": "carousel-detay",
@@ -438,8 +451,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-02-06",
-   "day": "Cmt",
+   "date": "2027-02-05",
+   "day": "Cum",
    "time": "19:00",
    "week": 13,
    "kind": "reel-detay",
@@ -448,8 +461,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-13",
-   "day": "Cmt",
+   "date": "2027-02-12",
+   "day": "Cum",
    "time": "19:00",
    "week": 14,
    "kind": "reel-detay",
@@ -458,8 +471,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-20",
-   "day": "Cmt",
+   "date": "2027-02-19",
+   "day": "Cum",
    "time": "19:00",
    "week": 15,
    "kind": "reel-detay",
@@ -468,8 +481,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-27",
-   "day": "Cmt",
+   "date": "2027-02-26",
+   "day": "Cum",
    "time": "19:00",
    "week": 16,
    "kind": "reel-detay",
@@ -478,8 +491,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-06",
-   "day": "Cmt",
+   "date": "2027-03-05",
+   "day": "Cum",
    "time": "19:00",
    "week": 17,
    "kind": "reel-detay",
@@ -488,8 +501,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-13",
-   "day": "Cmt",
+   "date": "2027-03-12",
+   "day": "Cum",
    "time": "19:00",
    "week": 18,
    "kind": "reel-detay",
@@ -498,8 +511,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-20",
-   "day": "Cmt",
+   "date": "2027-03-19",
+   "day": "Cum",
    "time": "19:00",
    "week": 19,
    "kind": "reel-detay",
@@ -508,8 +521,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-27",
-   "day": "Cmt",
+   "date": "2027-03-26",
+   "day": "Cum",
    "time": "19:00",
    "week": 20,
    "kind": "reel-detay",
@@ -518,8 +531,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-04-03",
-   "day": "Cmt",
+   "date": "2027-04-02",
+   "day": "Cum",
    "time": "19:00",
    "week": 21,
    "kind": "reel-detay",
@@ -528,8 +541,8 @@
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-04-10",
-   "day": "Cmt",
+   "date": "2027-04-09",
+   "day": "Cum",
    "time": "19:00",
    "week": 22,
    "kind": "reel-kayıt",
@@ -538,8 +551,8 @@
    "note": "arşiv günü (2019–2020), haftada bir · boyama kaydı: paylaşmadan önce kaliteye bakılmalı"
   },
   {
-   "date": "2027-04-17",
-   "day": "Cmt",
+   "date": "2027-04-16",
+   "day": "Cum",
    "time": "19:00",
    "week": 23,
    "kind": "reel-detay",
@@ -570,14 +583,14 @@
    "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-04",
    "short": "cellular spleens hazır",
    "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-08",
    "short": "haftalık ölçüm",
-   "text": "Bu haftanın 4 postunun 24/72. saat rakamları: R1 kısa (cellular spleens) ile R2 (walls) keşfini karşılaştır."
+   "text": "Paylaşıldıktan 24 ve 72 saat sonra Cellular Spleens (R1 kısa) ile Walls of Perception (R2) keşif verilerini karşılaştır."
   },
   {
    "date": "2027-01-04",

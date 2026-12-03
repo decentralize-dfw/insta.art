@@ -297,6 +297,8 @@ def apply_publication(it, cal, posted):
     it["cvideo"] = c.get("video", "") if c else ""
     it["publishStatus"] = c.get("status", "") if c else ""
     p = posted.get(it["path"]) if it["group"] != "recordings" else None
+    if c and c.get("status") == "posted" and c.get("url"):
+        p = c
     it["posted"] = {"date": p["date"], "url": p.get("url") or "", "video": p.get("video") or "",
                     "other": p.get("same_file") is False} if p else None
 
