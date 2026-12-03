@@ -16,6 +16,8 @@ import html
 import json
 import os
 import re
+import subprocess
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -299,6 +301,33 @@ def apply_publication(it, cal, posted):
                     "other": p.get("same_file") is False} if p else None
 
 
+def upload_times():
+    """First addition of each post folder to the repo, in Unix seconds."""
+    # Keep the timestamps already exported to the dashboard when generating from a shallow clone.
+    page = read(os.path.join(REPO, "index.html"))
+    match = re.search(r"^const DATA = (\[.*\]);$", page, re.MULTILINE)
+    known = {}
+    if match:
+        known = {item["path"]: item["uploadedAt"] for item in json.loads(match.group(1))
+                 if "uploadedAt" in item}
+
+    try:
+        history = subprocess.run(
+            ["git", "-c", "core.quotePath=false", "log", "--first-parent", "--reverse",
+             "--no-renames", "--diff-filter=A", "--name-only", "--format=@%ct", "--", "posts"],
+            cwd=REPO, check=True, capture_output=True, encoding="utf-8",
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return known
+
+    for line in history.splitlines():
+        if line.startswith("@"):
+            timestamp = int(line[1:])
+        elif line.startswith("posts/"):
+            known.setdefault(line.rsplit("/", 1)[0], timestamp)
+    return known
+
+
 def collect():
     cal = calendar()
     posted = {p["folder"]: p for p in analytics()["posts"] if p.get("folder")}
@@ -320,9 +349,12 @@ def collect():
             it = item(top, f"posts/{name}", "dated")
             if it:
                 out.append(it)
+    uploaded = upload_times()
+    build_time = int(time.time())
     for it in out:
         apply_publication(it, cal, posted)
         it["thumb"] = thumb(it)
+        it["uploadedAt"] = uploaded.get(it["path"], build_time)
     return out
 
 
@@ -789,9 +821,9 @@ function grid() {
   if (group === "analiz") { $("#grid").className = ""; $("#grid").innerHTML = `<div class="md">${ANALIZ}</div>`; $("#empty").hidden = true; return; }
   $("#grid").className = "grid";
   const q = $("#q").value.trim().toLowerCase();
-  let items = DATA.filter(d => inGroup(d, group) &&
+  const items = DATA.filter(d => inGroup(d, group) &&
     (!q || (d.title + " " + d.kind + " " + d.path + " " + d.date).toLowerCase().includes(q)));
-  if (group === "takvim") items = items.slice().sort((a, b) => a.date.localeCompare(b.date));
+  if (group === "all") items.sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
   $("#grid").innerHTML = items.map(d => `
     <div class="card" data-id="${d.id}">
       ${d.posted ? (t => `<span class="ok" data-tip="${esc(t)}" title="${esc(t)}">${ICON_OK}</span>`)(`paylaşıldı ${longDate(d.posted.date)}${d.posted.other ? " (bu eser, başka bir dosya)" : ""}`) : ""}
