@@ -1,0 +1,14 @@
+{
+  "type": "carousel",
+  "work": "morbid-forebodings-triggered-by-childish-landscape",
+  "width": 1086,
+  "height": 1448,
+  "slides": [
+    {
+      "src": "posts/milan/morbid-forebodings-triggered-by-childish-landscape/01.jpg"
+    },
+    {
+      "src": "posts/milan/morbid-forebodings-triggered-by-childish-landscape/02.jpg"
+    }
+  ]
+}
