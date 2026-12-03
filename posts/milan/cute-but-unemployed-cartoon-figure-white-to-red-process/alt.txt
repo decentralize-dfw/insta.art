@@ -1,1 +1,1 @@
-A fixed, front-facing view of a canvas. White strokes rewind to reveal the earlier painting. Two painting images crossfade, then the artist paints over the canvas in white and red. The reel ends on the red surface.
+A canvas is centered in a white vertical frame. White paint rewinds to reveal the earlier painting. Two paintings crossfade, then the artist paints in white and red. The red surface rewinds to the image at the beginning.

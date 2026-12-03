@@ -1,1 +1,3 @@
-48 saniyelik beyazdan kırmızıya boyama kurgusu. 0–3 sn ters açılış, 3–8 sn aynı tuval kadrajında iki resim, 8–38 sn 1,5× boyama, 38–48 sn hızlandırılmış kırmızı kat. Son on saniyede hafif perde düzeltmesi, kısa reverb ve baloncuk etkisi.
+47 saniyelik, 1080 × 1920 dikey WHITE kurgusu. Eser beyaz kadrajda ortalanır. Tersine açılışın ve iki tablonun geçişinin ardından beyaz ve kırmızı boyama görünür. Son kareler açılıştaki tabloya geri sarar. Fırça sesi hafif tutuldu.
+
+Hook 04’te Bill Anders’ın Apollo 8 kaydındaki “Oh, my God! Look at that picture over there!” repliği 0:01,10’da girer. Replik arşiv kaydından kesildi ve miks yapıldı. Courtesy NASA. https://svs.gsfc.nasa.gov/4129/
