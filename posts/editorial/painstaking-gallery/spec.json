@@ -1,0 +1,29 @@
+{
+  "type": "carousel",
+  "work": "painstaking",
+  "width": 1440,
+  "height": 1920,
+  "slides": [
+    {
+      "src": "posts/editorial/painstaking-gallery/00.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/01.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/02.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/03.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/04.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/05.jpg"
+    },
+    {
+      "src": "posts/editorial/painstaking-gallery/06.jpg"
+    }
+  ]
+}
