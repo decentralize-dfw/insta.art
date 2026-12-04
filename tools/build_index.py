@@ -28,6 +28,7 @@ GROUPS = [
     ("feed", "Feed"),
     ("kopstal", "Kopstal reels"),
     ("milan", "Milano reels"),
+    ("editoryel", "Editöryel"),
     ("single", "Tekli post"),
     ("details", "Detay carousel"),
     ("process-carousel", "Süreç carousel"),
@@ -81,6 +82,9 @@ def item(folder, rel, group):
     return {
         "id": rel.replace("/", "-"),
         "group": group,
+        **({"collections": spec["collections"]} if spec.get("collections") else {}),
+        **({"assetAlt": spec["assetAlt"]} if spec.get("assetAlt") else {}),
+        **({"attachments": spec["attachments"]} if spec.get("attachments") else {}),
         "path": rel,
         "title": title,
         "kind": kind,
@@ -88,7 +92,8 @@ def item(folder, rel, group):
         **({"lfs": True} if spec.get("lfs") else {}),
         "cover": next((name for name in ("cover.png", "cover.jpg") if name in files), slides[0] if slides else ""),
         # a video can have its own cover: cover-<video name>.jpg (e.g. test versions)
-        "covers": {v: f"cover-{v[:-4]}.jpg" for v in videos if f"cover-{v[:-4]}.jpg" in files},
+        "covers": {v: next(f"cover-{v[:-4]}.{ext}" for ext in ("png", "jpg") if f"cover-{v[:-4]}.{ext}" in files)
+                   for v in videos if any(f"cover-{v[:-4]}.{ext}" in files for ext in ("png", "jpg"))},
         "slides": slides,
         "caption": caption,
         "alt": read(os.path.join(folder, "alt.txt")),
@@ -533,7 +538,7 @@ const PLAYBOOK = __PLAYBOOK__;
 const PLAYBOOK_V2 = __PLAYBOOK_V2__;
 const SPECIAL = ["takvim", "feed", "analytics", "analiz", "playbook", "playbook-v2"];
 const UNCOUNTED = ["analiz", "playbook", "playbook-v2"];
-let group = location.hash === "#playbook-v2" ? "playbook-v2" : DATA.some(d => d.date) ? "takvim" : "all";
+let group = GROUPS.some(([key]) => location.hash === "#" + key) ? location.hash.slice(1) : DATA.some(d => d.date) ? "takvim" : "all";
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MEDIA = __MEDIA__;
@@ -544,7 +549,7 @@ const url = (it, f) => f.endsWith(".mp4") && (MEDIA || it.vpath)
 
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
 
-const inGroup = (d, k) => (k === "all" && d.group !== "playbook") || (k === "takvim" || k === "feed" ? !!d.date : d.group === k);
+const inGroup = (d, k) => (k === "all" && d.group !== "playbook") || (k === "takvim" || k === "feed" ? !!d.date : d.group === k || (d.collections || []).includes(k));
 const today = new Date().toISOString().slice(0, 10);
 const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const short = d => { const [y, m, g] = d.date.split("-"); return `${+g} ${MONTHS[+m - 1]} ${d.when.split(" ")[1] || ""}`; };
@@ -558,10 +563,7 @@ function tabs() {
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
     group = b.dataset.g;
-    if (group === "playbook-v2" || location.hash === "#playbook-v2") {
-      const url = location.pathname + location.search + (group === "playbook-v2" ? "#playbook-v2" : "");
-      history.replaceState(null, "", url);
-    }
+    history.replaceState(null, "", location.pathname + location.search + (group === "takvim" ? "" : "#" + group));
     tabs(); grid();
   });
 }
@@ -827,11 +829,11 @@ function grid() {
   const q = $("#q").value.trim().toLowerCase();
   const items = DATA.filter(d => inGroup(d, group) &&
     (!q || (d.title + " " + d.kind + " " + d.path + " " + d.date).toLowerCase().includes(q)));
-  if (group === "all") items.sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
+  if (group === "all" || group === "editoryel") items.sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
   $("#grid").innerHTML = items.map(d => `
     <div class="card" data-id="${d.id}">
       ${d.posted ? (t => `<span class="ok" data-tip="${esc(t)}" title="${esc(t)}">${ICON_OK}</span>`)(`paylaşıldı ${longDate(d.posted.date)}${d.posted.other ? " (bu eser, başka bir dosya)" : ""}`) : ""}
-      <div class="thumb">${d.thumb ? `<img loading="lazy" src="${esc(d.thumb)}" alt="">` : ""}</div>
+      <div class="thumb">${d.thumb ? `<img loading="lazy" src="${esc(d.thumb)}" alt="${esc(d.assetAlt?.[d.cover] || d.title)}">` : ""}</div>
       ${d.date ? `<div class="d${d.date < today ? " past" : d.date === today ? " now" : ""}">${esc(short(d))}</div>` : ""}
       <div class="t">${esc(d.title)}</div>
       <div class="k">${esc(d.kind)}${d.slides.length > 1 ? " · " + d.slides.length : ""}</div>
@@ -892,7 +894,7 @@ function open(it) {
   const vids = it.cvideo && it.videos.includes(it.cvideo) ? [it.cvideo, ...it.videos.filter(f => f !== it.cvideo)] : it.videos;
   const v = vids.map(f => `
     ${vids.length > 1 ? `<div class="path" style="margin-top:12px"><b>${esc(f)}</b>${f === it.cvideo ? " · takvimde bu paylaşılır" : ""}${it.posted && f === it.posted.video ? " · paylaşılan" : ""}</div>` : ""}
-    <video controls playsinline preload="none" poster="${cov(f) ? esc(url(it, cov(f))) : ""}" data-file="${esc(f)}"></video>
+    <video controls playsinline preload="none" aria-label="${esc(it.assetAlt?.[f] || it.title)}" poster="${cov(f) ? esc(url(it, cov(f))) : ""}" data-file="${esc(f)}"></video>
     <div class="btns">
       ${cov(f) ? `<button class="btn dark" data-share='${esc(JSON.stringify([f, cov(f)]))}'>Fotoğraflara kaydet (video + kapak)</button>` : ""}
       <button class="btn${cov(f) ? "" : " dark"}" data-share='${esc(JSON.stringify([f]))}'>Fotoğraflara kaydet (video)</button>
@@ -905,7 +907,7 @@ function open(it) {
   const s = it.slides.length ? `
     ${mixed ? "" : it.slides.length > 1 ? `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet (${it.slides.length} sayfa)</button></div>` : `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet</button></div>`}
     <div class="slides">${it.slides.map((f, i) => `
-      <div class="slide"><a href="${esc(url(it, f))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(url(it, f))}" alt=""></a>
+      <div class="slide"><a href="${esc(url(it, f))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(url(it, f))}" alt="${esc(it.assetAlt?.[f] || it.title)}"></a>
         <div class="n"><span>${i + 1 + (mixed ? vids.length : 0)}</span><span><a href="${esc(url(it, f))}" download="${esc(f)}">indir</a> · <a href="#" data-share='${esc(JSON.stringify([f]))}'>paylaş</a></span></div>
       </div>`).join("")}</div>` : "";
   $("#view").innerHTML = `
@@ -914,6 +916,7 @@ function open(it) {
       ${it.posted ? `<div class="path" style="color:#1a9b3c">✓ paylaşıldı ${esc(longDate(it.posted.date))}${it.posted.other ? " (bu eser; paylaşılan dosya bu klasördeki değil)" : ""}${it.posted.url ? ` · <a href="${esc(it.posted.url)}" target="_blank" rel="noopener">Instagram'da aç</a>` : ""}</div>` : ""}</div>
       <button class="close" id="x">Kapat</button></div>
     ${bundle}${v}${s}
+    ${(it.attachments || []).length ? `<div class="btns">${it.attachments.map(a => `<a class="btn" href="${esc(url(it, a.file))}" download="${esc(a.file)}">${esc(a.label)}</a>`).join("")}</div>` : ""}
     ${textBlock("Caption", it.caption, "t-cap")}
     ${textBlock("Alt text", it.alt, "t-alt")}
     ${it.notes ? `<details class="text"><summary>Notlar</summary><pre>${esc(it.notes)}</pre></details>` : ""}`;
@@ -934,7 +937,7 @@ function open(it) {
   history.replaceState(null, "", "#" + it.id);
 }
 
-$("#dlg").addEventListener("close", () => { $("#view").querySelectorAll("video").forEach(v => v.pause()); history.replaceState(null, "", location.pathname); });
+$("#dlg").addEventListener("close", () => { $("#view").querySelectorAll("video").forEach(v => v.pause()); history.replaceState(null, "", location.pathname + location.search + (group === "takvim" ? "" : "#" + group)); });
 $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") $("#dlg").close(); });
 $("#q").oninput = grid;
 tabs(); grid();
