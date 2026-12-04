@@ -86,7 +86,7 @@ def item(folder, rel, group):
         "kind": kind,
         "videos": videos,
         **({"lfs": True} if spec.get("lfs") else {}),
-        "cover": "cover.jpg" if "cover.jpg" in files else (slides[0] if slides else ""),
+        "cover": next((name for name in ("cover.png", "cover.jpg") if name in files), slides[0] if slides else ""),
         # a video can have its own cover: cover-<video name>.jpg (e.g. test versions)
         "covers": {v: f"cover-{v[:-4]}.jpg" for v in videos if f"cover-{v[:-4]}.jpg" in files},
         "slides": slides,
