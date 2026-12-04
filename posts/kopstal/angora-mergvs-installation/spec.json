@@ -9,11 +9,21 @@
   "attachments": [
     {
       "file": "cover.png",
-      "label": "Kapak · 1080 × 1350 PNG"
+      "label": "Profil kapağı · 2160 × 2880 PNG"
     }
   ],
   "assetAlt": {
     "01.png": "A blue painting of houses and a winged figure leans against a raw concrete column. Behind it, a pink floor and a pair of black shoes are visible.",
-    "cover.png": "Closer view of the canvas and concrete column."
+    "cover.png": "White profile cover with the complete installation photograph in the upper left."
+  },
+  "coverLayout": {
+    "background": "white",
+    "placement": "top-left",
+    "margin": 0.1,
+    "imageWidthFraction": 0.6,
+    "visibleProfilePixels": [
+      2160,
+      2880
+    ]
   }
 }
