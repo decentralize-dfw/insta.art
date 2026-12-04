@@ -68,7 +68,7 @@ def item(folder, rel, group):
         return None
     caption = read(os.path.join(folder, "caption.txt"))
     title = caption.splitlines()[0] if caption else os.path.basename(folder)
-    slides = [f for f in files if re.fullmatch(r"\d+\.jpg", f)]
+    slides = [f for f in files if re.fullmatch(r"\d+\.(?:jpg|png)", f)]
     videos = list(dict.fromkeys([*spec.get("videos", []), *(f for f in files if f.endswith(".mp4"))]))
     if videos:
         kind = "süreç" if spec.get("camera") == "static" else "reel"
@@ -846,7 +846,7 @@ function prep(it, f) {
   const u = url(it, f);
   if (!cache[u]) {
     cache[u] = fetch(u).then(r => r.blob()).then(b => {
-      const type = f.endsWith(".mp4") ? "video/mp4" : (b.type || "image/jpeg");
+      const type = f.endsWith(".mp4") ? "video/mp4" : (b.type || (f.endsWith(".png") ? "image/png" : "image/jpeg"));
       const file = new File([b], f, { type });
       cache[u].file = file; return file;
     });
