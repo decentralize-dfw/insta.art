@@ -2,7 +2,7 @@
  "timezone": "Europe/Paris",
  "start": "2026-11-11",
  "week1_monday": "2026-11-09",
- "rhythm": "haftada 4, rol karışımı (playbook.md): tepki (R1 uzun ya da R5, ana hesaptan Story), dönüşüm (P1/P2), keşif (R2 ya da R1 kısa), ve her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok.",
+ "rhythm": "haftada 4, rol karışımı (playbook.md): tepki (R1 uzun ya da R5, ana hesaptan Story), dönüşüm (P1/P2), keşif (R2 ya da R1 kısa), ve her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar günleri paylaşım yok.",
  "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md",
  "spare": [
   "posts/milan/portal-ticino-details",
@@ -172,18 +172,6 @@
    "day": "Cum",
    "time": "19:00",
    "week": 4,
-   "kind": "reel-detay",
-   "folder": "posts/milan/cellular-spleens-r1-kisa",
-   "work": "cellular-spleens",
-   "note": "Haftanın arşiv eseri (2020). Playbook R1 kısa: 5,5 sn, Barricade gömülü, resim müzikteki aradan sonraki ilk vurguda (3,00 sn). Story yok: R1 kısanın keşfini temiz ölçmek için (ilk test). Alternatif: posts/single/cellular-spleens (P1).",
-   "video": "reel.mp4",
-   "status": "ready"
-  },
-  {
-   "date": "2026-12-05",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 4,
    "kind": "carousel-editorial",
    "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape",
    "work": "morbid-forebodings-triggered-by-childish-landscape",
@@ -192,18 +180,30 @@
    "video": "video.mp4"
   },
   {
-   "date": "2026-12-06",
-   "day": "Paz",
+   "date": "2026-12-07",
+   "day": "Pzt",
    "time": "19:00",
-   "week": 4,
+   "week": 5,
+   "kind": "reel-detay",
+   "folder": "posts/milan/cellular-spleens-r1-kisa",
+   "work": "cellular-spleens",
+   "note": "Haftanın arşiv eseri (2020). Playbook R1 kısa: 5,5 sn, Barricade gömülü, resim müzikteki aradan sonraki ilk vurguda (3,00 sn). Story yok: R1 kısanın keşfini temiz ölçmek için (ilk test). Alternatif: posts/single/cellular-spleens (P1).",
+   "video": "reel.mp4",
+   "status": "ready"
+  },
+  {
+   "date": "2026-12-08",
+   "day": "Sal",
+   "time": "19:00",
+   "week": 5,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/walls-of-perception-process",
    "work": "walls-of-perception",
    "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"
   },
   {
-   "date": "2026-12-07",
-   "day": "Pzt",
+   "date": "2026-12-09",
+   "day": "Çrş",
    "time": "19:00",
    "week": 5,
    "kind": "tek",
@@ -212,8 +212,8 @@
    "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."
   },
   {
-   "date": "2026-12-08",
-   "day": "Sal",
+   "date": "2026-12-10",
+   "day": "Per",
    "time": "19:00",
    "week": 5,
    "kind": "reel-detay",
@@ -223,8 +223,8 @@
    "video": "reel.mp4"
   },
   {
-   "date": "2026-12-09",
-   "day": "Çrş",
+   "date": "2026-12-11",
+   "day": "Cum",
    "time": "19:00",
    "week": 5,
    "kind": "carousel-detay",
@@ -233,8 +233,8 @@
    "note": "2026 detay carousel"
   },
   {
-   "date": "2026-12-10",
-   "day": "Per",
+   "date": "2026-12-12",
+   "day": "Cmt",
    "time": "19:00",
    "week": 5,
    "kind": "reel-süreç",
@@ -243,18 +243,18 @@
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-12",
-   "day": "Cmt",
+   "date": "2026-12-14",
+   "day": "Pzt",
    "time": "19:00",
-   "week": 5,
+   "week": 6,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/angora-mergvs-process",
    "work": "angora-mergvs",
    "note": "2026 süreç reel’i (19 sn). 27 Kasım’da yayımlanan 3D model Reel’inden ayrı kurgu."
   },
   {
-   "date": "2026-12-14",
-   "day": "Pzt",
+   "date": "2026-12-15",
+   "day": "Sal",
    "time": "19:00",
    "week": 6,
    "kind": "reel-detay",
@@ -595,12 +595,12 @@
    "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."
   },
   {
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "short": "cellular spleens hazır",
    "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-11",
    "short": "haftalık ölçüm",
    "text": "Paylaşıldıktan 24 ve 72 saat sonra Cellular Spleens (R1 kısa) ile Walls of Perception (R2) keşif verilerini karşılaştır."
   },
