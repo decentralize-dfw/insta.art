@@ -5,5 +5,15 @@
     "editoryel"
   ],
   "width": 2049,
-  "height": 2560
+  "height": 2560,
+  "attachments": [
+    {
+      "file": "cover.png",
+      "label": "Kapak · 1080 × 1350 PNG"
+    }
+  ],
+  "assetAlt": {
+    "01.png": "A blue painting of houses and a winged figure leans against a raw concrete column. Behind it, a pink floor and a pair of black shoes are visible.",
+    "cover.png": "Closer view of the canvas and concrete column."
+  }
 }
