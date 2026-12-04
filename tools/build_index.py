@@ -70,7 +70,9 @@ def item(folder, rel, group):
     title = caption.splitlines()[0] if caption else os.path.basename(folder)
     slides = [f for f in files if re.fullmatch(r"\d+\.(?:jpg|png)", f)]
     videos = list(dict.fromkeys([*spec.get("videos", []), *(f for f in files if f.endswith(".mp4"))]))
-    if videos:
+    if spec.get("type") == "carousel" and videos and slides:
+        kind = "carousel"
+    elif videos:
         kind = "süreç" if spec.get("camera") == "static" else "reel"
     elif slides:
         kind = "carousel" if len(slides) > 1 else "post"
@@ -897,18 +899,21 @@ function open(it) {
       <a class="btn" href="${esc(url(it, f))}" download="${esc(f)}">İndir (${esc(f)})</a>
       ${cov(f) ? `<a class="btn" href="${esc(url(it, cov(f)))}" download="${esc(cov(f))}">Kapak</a>` : ""}
     </div>`).join("");
+  const mixed = it.kind === "carousel" && vids.length > 0 && it.slides.length > 0;
+  const ordered = mixed ? [...vids, ...it.slides] : [];
+  const bundle = mixed ? `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(ordered))}'>Fotoğraflara kaydet (${ordered.length} medya)</button></div>` : "";
   const s = it.slides.length ? `
-    ${it.slides.length > 1 ? `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet (${it.slides.length} sayfa)</button></div>` : `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet</button></div>`}
+    ${mixed ? "" : it.slides.length > 1 ? `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet (${it.slides.length} sayfa)</button></div>` : `<div class="btns"><button class="btn dark" data-share='${esc(JSON.stringify(it.slides))}'>Fotoğraflara kaydet</button></div>`}
     <div class="slides">${it.slides.map((f, i) => `
       <div class="slide"><a href="${esc(url(it, f))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(url(it, f))}" alt=""></a>
-        <div class="n"><span>${i + 1}</span><span><a href="${esc(url(it, f))}" download="${esc(f)}">indir</a> · <a href="#" data-share='${esc(JSON.stringify([f]))}'>paylaş</a></span></div>
+        <div class="n"><span>${i + 1 + (mixed ? vids.length : 0)}</span><span><a href="${esc(url(it, f))}" download="${esc(f)}">indir</a> · <a href="#" data-share='${esc(JSON.stringify([f]))}'>paylaş</a></span></div>
       </div>`).join("")}</div>` : "";
   $("#view").innerHTML = `
     <div class="top"><div><h2>${esc(it.title)}</h2><div class="path">${it.when ? esc(it.when) + " · " : ""}${esc(it.kind)} · ${esc(it.path)}</div>
       ${it.note ? `<div class="path">${esc(it.note)}</div>` : ""}
       ${it.posted ? `<div class="path" style="color:#1a9b3c">✓ paylaşıldı ${esc(longDate(it.posted.date))}${it.posted.other ? " (bu eser; paylaşılan dosya bu klasördeki değil)" : ""}${it.posted.url ? ` · <a href="${esc(it.posted.url)}" target="_blank" rel="noopener">Instagram'da aç</a>` : ""}</div>` : ""}</div>
       <button class="close" id="x">Kapat</button></div>
-    ${v}${s}
+    ${bundle}${v}${s}
     ${textBlock("Caption", it.caption, "t-cap")}
     ${textBlock("Alt text", it.alt, "t-alt")}
     ${it.notes ? `<details class="text"><summary>Notlar</summary><pre>${esc(it.notes)}</pre></details>` : ""}`;

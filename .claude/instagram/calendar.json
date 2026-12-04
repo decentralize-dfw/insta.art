@@ -187,8 +187,9 @@
    "kind": "carousel-editorial",
    "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape",
    "work": "morbid-forebodings-triggered-by-childish-landscape",
-   "note": "Milano arşivi · 2019 · İki kare. 01 bantlı görünüm, 02 beyaz fonda eser.",
-   "status": "ready"
+   "note": "Milano arşivi · 2019 · 1. Video, 2. bantlı görünüm, 3. beyaz fonda eser.",
+   "status": "ready",
+   "video": "video.mp4"
   },
   {
    "date": "2026-12-06",
