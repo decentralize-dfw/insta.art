@@ -2,8 +2,14 @@
  "timezone": "Europe/Paris",
  "start": "2026-11-11",
  "week1_monday": "2026-11-09",
- "rhythm": "haftada 4, rol karışımı (playbook.md): tepki (R1 uzun ya da R5, ana hesaptan Story), dönüşüm (P1/P2), keşif (R2 ya da R1 kısa), ve her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar günleri paylaşım yok.",
- "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md",
+ "days": [
+  "Pzt",
+  "Çrş",
+  "Cum",
+  "Cmt"
+ ],
+ "rhythm": "haftada 4: Pazartesi, Çarşamba, Cuma, Cumartesi (Yiğit, 5 Aralık 2026). Rol karışımı playbook.md; her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar paylaşım yok.",
+ "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. Yalnızca önümüzdeki 7 gün tarihlidir (posts); geri kalanlar tarihsiz, sırasıyla queue'dadır (Yiğit, 5 Aralık 2026). Yiğit takvimi sitede sürükleyerek düzenleyip kaydedebilir: dosyayı değiştirmeden önce her zaman çek.",
  "spare": [
   "posts/milan/portal-ticino-details",
   "posts/milan/good-people-helping-bad-ones-thats-why-theyre-bad-too-details",
@@ -33,7 +39,8 @@
    "kind": "reel-detay",
    "folder": "posts/kopstal/angora-mergvs-details",
    "work": "angora-mergvs",
-   "note": "paylaşıldı · ana hesaptan Story"
+   "note": "paylaşıldı · ana hesaptan Story",
+   "status": "posted"
   },
   {
    "date": "2026-11-12",
@@ -43,7 +50,8 @@
    "kind": "reel-kayıt",
    "folder": "posts/milan/viperella-footage",
    "work": "viperella",
-   "note": "paylaşıldı"
+   "note": "paylaşıldı",
+   "status": "posted"
   },
   {
    "date": "2026-11-13",
@@ -53,7 +61,8 @@
    "kind": "tek",
    "folder": "posts/single/penguin-is-not-a-friend-only-a-sinner",
    "work": "penguin-is-not-a-friend-only-a-sinner",
-   "note": "paylaşıldı (iki sayfa: kapak + resim)"
+   "note": "paylaşıldı (iki sayfa: kapak + resim)",
+   "status": "posted"
   },
   {
    "date": "2026-11-16",
@@ -63,7 +72,8 @@
    "kind": "reel-detay",
    "folder": "posts/kopstal/gxd-is-afk-we-banned-it-details",
    "work": "gxd-is-afk-we-banned-it",
-   "note": "paylaşıldı: gxd B (reel-B-baslik.mp4, büyük başlık + Laura sesi) · ana hesaptan Story · 431 görüntülenme, atlama %79,8"
+   "note": "paylaşıldı: gxd B (reel-B-baslik.mp4, büyük başlık + Laura sesi) · ana hesaptan Story · 431 görüntülenme, atlama %79,8",
+   "status": "posted"
   },
   {
    "date": "2026-11-18",
@@ -73,7 +83,8 @@
    "kind": "carousel-editorial",
    "folder": "posts/editorial/birds",
    "work": "birds",
-   "note": "paylaşıldı · editoryel · 247 görüntülenme"
+   "note": "paylaşıldı · editoryel · 247 görüntülenme",
+   "status": "posted"
   },
   {
    "date": "2026-11-19",
@@ -83,7 +94,8 @@
    "kind": "reel-portfolyo",
    "folder": "posts/portfolio/details-book-stacked",
    "work": "details-book",
-   "note": "paylaşıldı · portfolyo: details kitabı · 182 görüntülenme, paylaşım oranı %4,5 (en yüksek)"
+   "note": "paylaşıldı · portfolyo: details kitabı · 182 görüntülenme, paylaşım oranı %4,5 (en yüksek)",
+   "status": "posted"
   },
   {
    "date": "2026-11-21",
@@ -93,7 +105,8 @@
    "kind": "carousel-detay",
    "folder": "posts/details/kreatine-klaude-kettlebell",
    "work": "kreatine-klaude-kettlebell",
-   "note": "paylaşıldı · kesintisiz detay şeridi · ana hesaptan paylaşıldı · 325 görüntülenme, 8 profil ziyareti, 1 takip"
+   "note": "paylaşıldı · kesintisiz detay şeridi · ana hesaptan paylaşıldı · 325 görüntülenme, 8 profil ziyareti, 1 takip",
+   "status": "posted"
   },
   {
    "folder": "posts/montage/virgil-barricade-studio",
@@ -170,12 +183,24 @@
   {
    "date": "2026-12-04",
    "day": "Cum",
+   "time": "",
+   "week": 4,
+   "kind": "reel-ışık",
+   "folder": "posts/milan/cellular-spleens-light-study",
+   "work": "cellular-spleens",
+   "note": "Paylaşıldı (Yiğit, 5 Aralık). Milano arşivi · 2020 · ışık etüdü. Planlanan Morbid Forebodings karuseli paylaşılmadı, sıraya döndü.",
+   "video": "reel.mp4",
+   "status": "posted"
+  },
+  {
+   "date": "2026-12-05",
+   "day": "Cmt",
    "time": "19:00",
    "week": 4,
    "kind": "carousel-editorial",
    "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape",
    "work": "morbid-forebodings-triggered-by-childish-landscape",
-   "note": "Milano arşivi · 2019 · 1. Video, 2. bantlı görünüm, 3. beyaz fonda eser.",
+   "note": "Milano arşivi · 2019 · 1. Video, 2. bantlı görünüm, 3. beyaz fonda eser. 4 Aralık'ta paylaşılmadı (yerine cellular spleens light study çıktı), sıradaki ilk güne kaydı.",
    "status": "ready",
    "video": "video.mp4"
   },
@@ -192,8 +217,8 @@
    "status": "ready"
   },
   {
-   "date": "2026-12-08",
-   "day": "Sal",
+   "date": "2026-12-09",
+   "day": "Çrş",
    "time": "19:00",
    "week": 5,
    "kind": "reel-süreç",
@@ -202,20 +227,18 @@
    "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"
   },
   {
-   "date": "2026-12-09",
-   "day": "Çrş",
+   "date": "2026-12-11",
+   "day": "Cum",
    "time": "19:00",
    "week": 5,
    "kind": "tek",
    "folder": "posts/single/gary-grills-cooper",
    "work": "gary-grills-cooper",
    "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."
-  },
+  }
+ ],
+ "queue": [
   {
-   "date": "2026-12-10",
-   "day": "Per",
-   "time": "19:00",
-   "week": 5,
    "kind": "reel-detay",
    "folder": "posts/montage/kopstal",
    "work": "kopstal",
@@ -223,350 +246,210 @@
    "video": "reel.mp4"
   },
   {
-   "date": "2026-12-11",
-   "day": "Cum",
-   "time": "19:00",
-   "week": 5,
    "kind": "carousel-detay",
    "folder": "posts/details/walls-of-perception",
    "work": "walls-of-perception",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2026-12-12",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 5,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/articulo-attack-on-mandarin-process",
    "work": "articulo-attack-on-mandarin",
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-14",
-   "day": "Pzt",
-   "time": "19:00",
-   "week": 6,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/angora-mergvs-process",
    "work": "angora-mergvs",
    "note": "2026 süreç reel’i (19 sn). 27 Kasım’da yayımlanan 3D model Reel’inden ayrı kurgu."
   },
   {
-   "date": "2026-12-15",
-   "day": "Sal",
-   "time": "19:00",
-   "week": 6,
    "kind": "reel-detay",
    "folder": "posts/kopstal/painstaking-details",
    "work": "painstaking",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-16",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 6,
    "kind": "carousel-editorial",
    "folder": "posts/editorial/crossed-eyes",
    "work": "crossed-eyes",
    "note": "editoryel"
   },
   {
-   "date": "2026-12-17",
-   "day": "Per",
-   "time": "19:00",
-   "week": 6,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/sept-neuf-process",
    "work": "sept-neuf",
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-19",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 6,
    "kind": "reel-süreç",
    "folder": "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-process",
    "work": "virgil-on-virtual-cage-final-final-finalv9",
    "note": "2026 süreç reel'i."
   },
   {
-   "date": "2026-12-21",
-   "day": "Pzt",
-   "time": "19:00",
-   "week": 7,
    "kind": "reel-detay",
    "folder": "posts/kopstal/gary-grills-cooper-details",
    "work": "gary-grills-cooper",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-23",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 7,
    "kind": "carousel-detay",
    "folder": "posts/details/s-t-lop",
    "work": "s-t-lop",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2026-12-24",
-   "day": "Per",
-   "time": "19:00",
-   "week": 7,
    "kind": "reel-detay",
    "folder": "posts/kopstal/walls-of-perception-details",
    "work": "walls-of-perception",
    "note": "2026 detay reel'i."
   },
   {
-   "date": "2026-12-26",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 7,
    "kind": "reel-detay",
    "folder": "posts/kopstal/7-fam-board-game-details",
    "work": "7-fam-board-game",
    "note": "2026 detay reel'i."
   },
   {
-   "date": "2026-12-28",
-   "day": "Pzt",
-   "time": "19:00",
-   "week": 8,
    "kind": "reel-detay",
    "folder": "posts/kopstal/sept-neuf-details",
    "work": "sept-neuf",
    "note": "Ana hesaptan Story (postu paylaş + bahsetme)."
   },
   {
-   "date": "2026-12-30",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 8,
    "kind": "carousel-editorial",
    "folder": "posts/editorial/shoes",
    "work": "shoes",
    "note": "editoryel"
   },
   {
-   "date": "2026-12-31",
-   "day": "Per",
-   "time": "19:00",
-   "week": 8,
    "kind": "reel-detay",
    "folder": "posts/kopstal/articulo-attack-on-mandarin-details",
    "work": "articulo-attack-on-mandarin",
    "note": "2026 detay reel'i. Son 2026 reel'i; Ocak'ta Pzt ve Per için yeni içerik gerekir."
   },
   {
-   "date": "2027-01-02",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 8,
    "kind": "reel-detay",
    "folder": "posts/milan/cute-but-unemployed-cartoon-figure-details",
    "work": "cute-but-unemployed-cartoon-figure",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-06",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 9,
    "kind": "carousel-detay",
    "folder": "posts/details/virgil-on-virtual-cage-final-final-finalv9",
    "work": "virgil-on-virtual-cage-final-final-finalv9",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-09",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 9,
    "kind": "reel-detay",
    "folder": "posts/milan/baby-rights-101-details",
    "work": "baby-rights-101",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-13",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 10,
    "kind": "carousel-editorial",
    "folder": "posts/editorial/platforms",
    "work": "platforms",
    "note": "editoryel"
   },
   {
-   "date": "2027-01-16",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 10,
    "kind": "reel-detay",
    "folder": "posts/milan/ciao-capo-sono-squalo-details",
    "work": "ciao-capo-sono-squalo",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-20",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 11,
    "kind": "carousel-detay",
    "folder": "posts/details/articulo-attack-on-mandarin",
    "work": "articulo-attack-on-mandarin",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-23",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 11,
    "kind": "reel-detay",
    "folder": "posts/milan/cellular-spleens-details",
    "work": "cellular-spleens",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-01-27",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 12,
    "kind": "carousel-detay",
    "folder": "posts/details/gary-grills-cooper",
    "work": "gary-grills-cooper",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-01-30",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 12,
    "kind": "reel-detay",
    "folder": "posts/milan/guarding-holy-mountains-from-malice-details",
    "work": "guarding-holy-mountains-from-malice",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-03",
-   "day": "Çrş",
-   "time": "19:00",
-   "week": 13,
    "kind": "carousel-detay",
    "folder": "posts/details/7-fam-board-game",
    "work": "7-fam-board-game",
    "note": "2026 detay carousel"
   },
   {
-   "date": "2027-02-06",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 13,
    "kind": "reel-detay",
    "folder": "posts/milan/the-family-dinner-after-a-night-in-jail-details",
    "work": "the-family-dinner-after-a-night-in-jail",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-13",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 14,
    "kind": "reel-detay",
    "folder": "posts/milan/duality-of-the-angelic-summarization-details",
    "work": "duality-of-the-angelic-summarization",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-20",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 15,
    "kind": "reel-detay",
    "folder": "posts/milan/when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire-details",
    "work": "when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-02-27",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 16,
    "kind": "reel-detay",
    "folder": "posts/milan/sin-over-black-matter-details",
    "work": "sin-over-black-matter",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-06",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 17,
    "kind": "reel-detay",
    "folder": "posts/milan/amor-cathedra-details",
    "work": "amor-cathedra",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-13",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 18,
    "kind": "reel-detay",
    "folder": "posts/milan/victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair-details",
    "work": "victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-20",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 19,
    "kind": "reel-detay",
    "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape-details",
    "work": "morbid-forebodings-triggered-by-childish-landscape",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-03-27",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 20,
    "kind": "reel-detay",
    "folder": "posts/milan/wings-of-abyss-details",
    "work": "wings-of-abyss",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-04-03",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 21,
    "kind": "reel-detay",
    "folder": "posts/milan/how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic-details",
    "work": "how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic",
    "note": "arşiv günü (2019–2020), haftada bir"
   },
   {
-   "date": "2027-04-10",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 22,
    "kind": "reel-kayıt",
    "folder": "posts/milan/caprocorn-sister-war-plague-earthquake-footage",
    "work": "caprocorn-sister-war-plague-earthquake",
    "note": "arşiv günü (2019–2020), haftada bir · boyama kaydı: paylaşmadan önce kaliteye bakılmalı"
   },
   {
-   "date": "2027-04-17",
-   "day": "Cmt",
-   "time": "19:00",
-   "week": 23,
    "kind": "reel-detay",
    "folder": "posts/milan/the-assassination-of-the-crow-details",
    "work": "the-assassination-of-the-crow",

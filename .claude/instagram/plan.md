@@ -4,6 +4,15 @@ Hedef: takipçi az, o yüzden ilk iş **takipçi olmayanlara ulaşmak** (Reels s
 öneriler). Kurallar `voice.md`, tarihli liste `calendar.json` (finder'daki Takvim ve Feed
 sekmeleri buradan okur). Saat her gün **19:00 Europe/Paris**. Reklam yok (voice.md).
 
+## Güncel takvim kuralı (Yiğit, 5 Aralık 2026)
+
+- Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00.
+- `calendar.json` → `posts` içinde yalnızca paylaşılanlar ve **önümüzdeki 7 gün** tarihlidir. Geri kalan her şey
+  tarihsiz, sırasıyla `queue`'da; yedekler `spare`'de. Aşağıdaki haftalık tablolar eski plandır, sıra için `calendar.json` esastır.
+- Yiğit takvimi finder'daki Takvim sekmesinde sürükleyerek (ya da "taşı…" menüsüyle) düzenleyip **Kaydet**'le doğrudan
+  GitHub'a yazabilir. Bu yüzden `calendar.json`'u değiştirmeden önce her zaman en son hali çek; üstüne yazma.
+- Paylaşılan her kayıt `"status": "posted"` taşır.
+
 ## Ritim: haftada 4 post, 2026 önde (Yiğit, 16 Kasım 2026)
 
 | gün | 19:00 | ne |

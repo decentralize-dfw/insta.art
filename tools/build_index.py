@@ -115,6 +115,13 @@ def analytics():
         return {"posts": []}
 
 
+def cal_json():
+    try:
+        return json.load(open(CALENDAR, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"posts": [], "queue": [], "spare": []}
+
+
 def tasks():
     try:
         return json.load(open(CALENDAR, encoding="utf-8")).get("tasks", [])
@@ -513,6 +520,72 @@ video { width:100%; max-height:70dvh; background:#000; display:block; margin:12p
 pre { white-space:pre-wrap; word-wrap:break-word; background:var(--soft); padding:10px; margin:6px 0 0;
   font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 details summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.lastp { font-size:13px; margin:0 0 4px; cursor:pointer; }
+.lastp .okc { color:#1a9b3c; font-weight:700; }
+.qh { display:flex; gap:10px; align-items:baseline; font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin:20px 0 8px; font-weight:600; }
+.qh span { text-transform:none; letter-spacing:0; font-weight:400; color:var(--muted); font-size:12px; }
+.wkx { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.day { border:1px solid var(--line); padding:6px; display:flex; gap:8px; background:#fff; min-height:78px; }
+.day .dh { width:64px; flex:none; font-size:12px; line-height:1.3; }
+.day .dh b { display:block; font-size:13px; }
+.day .dh span { color:var(--muted); }
+.day .db { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.day.off { background:var(--soft); border-color:var(--soft); }
+.day.off .dh { color:#999; }
+.day.next { border:2px solid #000; }
+.day.over, .spare.over { outline:2px dashed #000; outline-offset:-3px; background:#f2f2f2; }
+.slot0 { flex:1; display:flex; align-items:center; min-height:44px; padding:6px 8px; border:1px dashed #ccc; color:var(--muted); font-size:12px; }
+.day.off .slot0 { border-color:transparent; }
+.dtk { font-size:11px; color:#333; border-top:1px dashed #bbb; padding-top:3px; }
+.dg { display:flex; gap:8px; align-items:center; min-width:0; background:#fff; }
+.dg .no { width:22px; flex:none; text-align:right; font-size:11px; color:var(--muted); }
+.dg .th { width:52px; height:65px; flex:none; background:var(--soft); cursor:pointer; overflow:hidden; }
+.dg .th img { width:100%; height:100%; object-fit:cover; display:block; }
+.dg .tx { flex:1; min-width:0; font-size:12px; line-height:1.3; cursor:pointer; }
+.dg .tx b { display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dg .tx .m { display:block; color:var(--muted); }
+.dg .tx .bd { display:inline-block; margin-top:2px; background:#000; color:#fff; font-size:11px; padding:0 4px; }
+.dg.locked .tx .bd { background:#1a9b3c; }
+.dg .ct { display:flex; gap:6px; align-items:center; flex:none; }
+.dg select.mv { font:inherit; font-size:12px; padding:5px 4px; border:1px solid var(--line); background:#fff; width:84px; min-width:0; }
+.dg .hand { width:36px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line);
+  font-size:18px; color:#444; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.dg.dragging { opacity:.3; }
+.dg.ghost { position:fixed; z-index:50; pointer-events:none; border:1px solid #000; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+.qlist { display:flex; flex-direction:column; gap:4px; max-width:760px; padding-bottom:3px; }
+.qlist .dg { border:1px solid var(--line); padding:4px 6px; }
+.qlist .dg.ins { box-shadow:0 -3px 0 #000; }
+.qlist.ins-end { box-shadow:0 3px 0 #000; }
+.spare { margin:18px 0 0; max-width:760px; }
+.spare summary { padding:8px 0; }
+.slist { display:flex; flex-direction:column; gap:4px; }
+.slist .dg { border:1px solid var(--line); padding:4px 6px; }
+@media (max-width:700px) {           /* phone: tabs in one scrolling row, so the fixed header stays small */
+  #tabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -16px; padding:0 16px; }
+  #tabs::-webkit-scrollbar { display:none; }
+  #tabs .tab { flex:none; }
+}
+.calhelp { font-size:12px; color:var(--muted); margin:16px 0 0; max-width:760px; }
+.calhelp a { color:inherit; }
+.savebar { position:sticky; bottom:0; z-index:6; display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center;
+  background:#000; color:#fff; padding:10px 12px; margin:14px -16px 0; font-size:13px; }
+.savebar .btn { border-color:#fff; background:#000; color:#fff; }
+.savebar .btn.dark { background:#fff; color:#000; }
+.savebar .err { color:#ff8a8a; flex-basis:100%; }
+.steps { padding-left:20px; font-size:14px; }
+.steps li { margin:4px 0; }
+.tokin { width:100%; border:1px solid var(--fg); padding:9px 10px; font:inherit; margin:6px 0; }
+@media (min-width:900px) {
+  .wkx { grid-template-columns:repeat(7, minmax(0,1fr)); }
+  .day { flex-direction:column; min-height:260px; }
+  .day .dh { width:auto; }
+  .day .db .dg { flex-direction:column; align-items:stretch; }
+  .day .db .dg .th { width:100%; height:auto; aspect-ratio:4/5; }
+  .day .db .dg .ct { min-width:0; }
+  .day .db .dg select.mv { width:0; flex:1; }
+  .day .db .dg .hand { width:30px; height:34px; }
+  .day .slot0 { flex:1; }
+}
 .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg);
   padding:8px 14px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
 .toast.on { opacity:1; }
@@ -558,7 +631,9 @@ const ICON_OK = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.
 
 function tabs() {
   const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || UNCOUNTED.includes(k) || DATA.some(d => inGroup(d, k)))];
-  const count = k => UNCOUNTED.includes(k) ? "" : k === "analytics" ? AN.posts.length : DATA.filter(d => inGroup(d, k)).length;
+  const count = k => UNCOUNTED.includes(k) ? "" : k === "analytics" ? AN.posts.length
+    : k === "takvim" ? (CAL.posts || []).filter(p => p.status !== "posted" && p.date >= today).length
+    : DATA.filter(d => inGroup(d, k)).length;
   $("#tabs").innerHTML = all.map(([k, n]) =>
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
   $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {
@@ -566,6 +641,7 @@ function tabs() {
     history.replaceState(null, "", location.pathname + location.search + (group === "takvim" ? "" : "#" + group));
     tabs(); grid();
   });
+  const on = $("#tabs .tab.on"); if (on && $("#tabs").scrollWidth > $("#tabs").clientWidth) on.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
 // Current Paris time from the internet; device clock as fallback.
@@ -590,7 +666,7 @@ async function netTime() {
 const DAYN = ["Pzt", "Sal", "Çrş", "Per", "Cum", "Cmt", "Paz"];
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const dayDiff = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
-const KIND = { "reel-detay": "Reel detay", "reel-süreç": "Reel süreç", "reel-kayıt": "Reel kayıt", "reel-model": "Reel 3D", "reel-portfolyo": "Reel portf.", "tek": "Tek resim", "carousel-detay": "Car. detay", "carousel-editorial": "Car. edit.", "carousel-süreç": "Car. süreç" };
+const KIND = { "reel-detay": "Reel detay", "reel-süreç": "Reel süreç", "reel-kayıt": "Reel kayıt", "reel-model": "Reel 3D", "reel-portfolyo": "Reel portf.", "reel-ışık": "Reel ışık", "tek": "Tek resim", "carousel-detay": "Car. detay", "carousel-editorial": "Car. edit.", "carousel-süreç": "Car. süreç" };
 function status(d) {
   if (d.publishStatus === "posted" || (d.posted && !d.posted.other && d.date === d.posted.date))
     return ["past", "✓ paylaşıldı"];
@@ -604,46 +680,266 @@ function status(d) {
   if (diff === 1) return ["", "yarın"];
   return ["", diff + " gün"];
 }
-function calendar() {
-  const posts = DATA.filter(d => d.date).sort((a, b) => a.date.localeCompare(b.date));
-  const byDate = Object.fromEntries(posts.map(p => [p.date, p]));
-  const taskOf = Object.fromEntries(TASKS.map(t => [t.date, t]));
-  const first = posts[0].date, last = posts[posts.length - 1].date;
-  const startDow = (new Date(first + "T12:00:00Z").getUTCDay() + 6) % 7;
-  const monday = addDays(first, -startDow);
-  const now = NOW || parisParts(new Date());
-  const nextPost = posts.find(p => status(p)[0] !== "past");
-  let html = `<div class="now-line">Şimdi: ${esc(now.date)} ${esc(now.hm)} Paris saati (${NOW_SRC === "internet" ? "internetten" : "cihaz saati"}) · paylaşımlar her gün 19:00${nextPost ? ` · <b>sıradaki: ${esc(short(nextPost))}, ${esc(nextPost.title)}</b>` : ""}</div><div class="cal"><div></div>${DAYN.map(n => `<div class="hd">${n}</div>`).join("")}`;
-  for (let w = 0, m = monday; m <= last; w++, m = addDays(m, 7)) {
-    const sun = addDays(m, 6), cur = now.date >= m && now.date <= sun;
-    const [, mm, dd] = m.split("-"), [, sm, sd] = sun.split("-");
-    html += `<div class="wk${cur ? " cur" : ""}" id="${cur ? "curweek" : ""}">Hafta ${w + 1}<span>${+dd} ${MONTHS[+mm - 1]}–${+sd} ${MONTHS[+sm - 1]}</span></div>`;
-    for (let i = 0; i < 7; i++) {
-      const day = addDays(m, i), p = byDate[day], dn = +day.slice(8);
-      const tk = taskOf[day];
-      if (!p) { html += tk
-        ? `<div class="cell task${day < now.date ? " past" : ""}${day === now.date ? " today" : ""}" data-task="${day}"><div class="n"><span>${dn}</span></div><div class="k">görev</div><div class="tk">${esc(tk.short || tk.text)}</div></div>`
-        : `<div class="cell off"><div class="n"><span>${dn}</span></div>${day === now.date ? "<div>bugün</div>" : ""}</div>`; continue; }
-      let [cls, txt] = status(p);
-      if (p === nextPost) cls += " next";
-      html += `<div class="cell post ${cls}" data-id="${p.id}">
-        <div class="n"><span>${dn}</span></div>
-        <div class="im">${p.thumb ? `<img loading="lazy" src="${esc(p.thumb)}" alt="">` : ""}</div>
-        <div class="k">${esc(KIND[p.ckind] || p.kind)}</div>
-        <div class="st${p === nextPost ? " b" : ""}">${esc(txt)}</div>${tk ? `<div class="tk">${esc(tk.short || tk.text)}</div>` : ""}</div>`;
-    }
+// Takvim: the next 7 days, then the queue (undated, in order) and the spares.
+// Drag a card by its handle (mouse or finger) or use its "taşı" menu; "Kaydet" writes
+// .claude/instagram/calendar.json on GitHub with a token kept only in this browser.
+let CAL = __CAL__;
+let CAL_SRC = "sayfadaki kopya";
+const GH_FILE = "https://api.github.com/repos/decentralize-dfw/insta.art/contents/.claude/instagram/calendar.json";
+const GH_REF = "claude/friendly-feynman-0pciu5";
+const TOKEN_KEY = "insta_art_gh_token";
+let ED = null;                                   // editor state while the tab is open
+const byFolder = f => DATA.find(d => d.path === f && d.group !== "recordings");
+const dowOf = iso => (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7;
+const dayLabel = iso => `${DAYN[dowOf(iso)]} ${+iso.slice(8)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const b64enc = s => { const b = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(t); };
+const DATED = ["date", "day", "time", "week"];
+const strip = p => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith("_") && !DATED.includes(k)));
+
+// calendar.json -> the date fields of every post (as the build does), so Feed follows the live plan
+function applyCal(cal) {
+  const by = Object.fromEntries((cal.posts || []).map(p => [p.folder, p]));
+  for (const d of DATA) {
+    if (d.group === "recordings") continue;
+    const c = by[d.path];
+    d.date = c ? c.date : ""; d.when = c ? `${c.date} ${c.day} ${c.time || ""}`.trim() : "";
+    d.note = c ? c.note || "" : ""; d.week = c ? c.week || 0 : 0; d.ckind = c ? c.kind || "" : "";
+    d.cvideo = c ? c.video || "" : ""; d.publishStatus = c ? c.status || "" : "";
   }
-  html += "</div>";
-  if (TASKS.length) html += `<div class="tasks"><h3>Görevler</h3><ul>${TASKS.map(t => `<li${t.date < now.date ? ' style="color:var(--muted)"' : ""}><b>${esc(longDate(t.date))}</b> · ${esc(t.text)}</li>`).join("")}</ul></div>`;
+}
+async function fetchCal(token) {
+  const h = { Accept: "application/vnd.github+json" };
+  if (token) h.Authorization = "Bearer " + token;
+  const r = await fetch(`${GH_FILE}?ref=${encodeURIComponent(GH_REF)}`, { headers: h, cache: "no-store" });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  const j = await r.json();
+  return { sha: j.sha, cal: JSON.parse(b64dec(j.content)) };
+}
+async function refreshCal() {
+  try {
+    const { cal } = await fetchCal(getToken());
+    CAL_SRC = "GitHub'dan, canlı";
+    if (JSON.stringify(cal) !== JSON.stringify(CAL)) { CAL = cal; applyCal(CAL); if (!(ED && ED.dirty)) ED = null; }
+  } catch { CAL_SRC = "sayfadaki kopya (GitHub'a ulaşılamadı)"; }
+  if (group === "takvim") calendar(); else if (group === "feed") feed();
+}
+
+function edState() {
+  const now = NOW || parisParts(new Date());
+  const win = Array.from({ length: 7 }, (_, i) => addDays(now.date, i));
+  const days = {}, posted = {}, early = [], later = [];
+  const pend = (CAL.posts || []).filter(p => p.status !== "posted").sort((a, b) => a.date.localeCompare(b.date));
+  for (const p of (CAL.posts || [])) if (p.status === "posted" && p.date >= win[0] && p.date <= win[6]) posted[p.date] = p;
+  for (const p of pend) {
+    if (p.date >= win[0] && p.date <= win[6] && !days[p.date] && !posted[p.date]) days[p.date] = p;
+    else (p.date < win[0] ? early : later).push({ ...p, _was: p.date });   // fell behind or past the week: back into the queue
+  }
+  return { win, days, posted, queue: [...early, ...later, ...(CAL.queue || [])], spare: [...(CAL.spare || [])], spareNotes: {}, dirty: false };
+}
+function guessKind(it) {
+  const p = it ? it.path : "";
+  return p.startsWith("posts/editorial") ? "carousel-editorial" : p.startsWith("posts/details") ? "carousel-detay"
+    : p.startsWith("posts/single") ? "tek" : /process/.test(p) ? "reel-süreç" : "reel-detay";
+}
+function take(src) {
+  if (src.from === "day") { const p = ED.days[src.key]; delete ED.days[src.key]; return p; }
+  if (src.from === "queue") return ED.queue.splice(src.key, 1)[0];
+  const f = ED.spare.splice(src.key, 1)[0];
+  return { kind: guessKind(byFolder(f)), folder: f, note: (CAL.spare_notes || {})[f] || "" };
+}
+function move(src, tgt) {
+  if (!tgt || (tgt.to === "day" && (ED.posted[tgt.iso] || (src.from === "day" && src.key === tgt.iso)))) return;
+  let idx = tgt.index;
+  if (tgt.to === "queue" && src.from === "queue" && idx > src.key) idx--;
+  const p = take(src);
+  if (tgt.to === "day") {
+    const old = ED.days[tgt.iso];
+    ED.days[tgt.iso] = p;
+    if (old) {                                    // the day was taken: the two swap places
+      if (src.from === "day") ED.days[src.key] = old;
+      else if (src.from === "queue") ED.queue.splice(src.key, 0, old);
+      else ED.queue.unshift(old);
+    }
+  } else if (tgt.to === "queue") ED.queue.splice(Math.max(0, Math.min(idx, ED.queue.length)), 0, p);
+  else { ED.spare.push(p.folder); if (p.note) ED.spareNotes[p.folder] = p.note; }
+  ED.dirty = true;
+  calendar();
+}
+
+// What gets written: posted history as it is on GitHub now, the 7 days, the queue, the spares.
+// Anything added on GitHub since this page loaded is kept (new items go to the end of the queue).
+function mergeCal(latest) {
+  const out = JSON.parse(JSON.stringify(latest));
+  const posted = (out.posts || []).filter(p => p.status === "posted");
+  const done = new Set(posted.map(p => p.folder));
+  const mine = new Set([...Object.values(ED.days).map(p => p.folder), ...ED.queue.map(p => p.folder), ...ED.spare]);
+  const week = Object.entries(ED.days).filter(([, p]) => !done.has(p.folder)).map(([iso, p]) => ({
+    date: iso, day: DAYN[dowOf(iso)], time: p.time || "19:00",
+    week: Math.floor(dayDiff(out.week1_monday || iso, iso) / 7) + 1, ...strip(p) }));
+  const extraQ = [...(out.posts || []).filter(p => p.status !== "posted"), ...(out.queue || [])]
+    .filter(p => !mine.has(p.folder)).map(strip);
+  out.posts = [...posted, ...week].sort((a, b) => a.date.localeCompare(b.date));
+  out.queue = [...ED.queue.filter(p => !done.has(p.folder)).map(strip), ...extraQ];
+  out.spare = [...ED.spare.filter(f => !done.has(f)), ...(out.spare || []).filter(f => !mine.has(f))];
+  if (Object.keys(ED.spareNotes).length) out.spare_notes = { ...ED.spareNotes, ...(out.spare_notes || {}) };
+  return { out, added: extraQ.length };
+}
+async function saveCal() {
+  const token = getToken();
+  if (!token) return tokenDialog(true);
+  const b = $("#calsave"); b.disabled = true; b.textContent = "Kaydediliyor…";
+  try {
+    for (let attempt = 0; ; attempt++) {
+      const { sha, cal } = await fetchCal(token);
+      const { out, added } = mergeCal(cal);
+      const r = await fetch(GH_FILE, { method: "PUT", headers: { Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Takvim sitede düzenlendi", content: b64enc(JSON.stringify(out, null, 1) + "\n"), sha, branch: GH_REF }) });
+      if ((r.status === 409 || r.status === 422) && attempt < 2) continue;    // saved by someone else in between: merge again
+      if (r.status === 401 || r.status === 403 || r.status === 404) throw new Error("anahtar geçersiz ya da yazma izni yok (" + r.status + ")");
+      if (!r.ok) throw new Error("GitHub " + r.status);
+      CAL = out; CAL_SRC = "GitHub'dan, canlı"; applyCal(CAL); ED = null;
+      toast(added ? `Kaydedildi · GitHub'da yeni ${added} öğe sıranın sonuna eklendi` : "Kaydedildi");
+      calendar(); return;
+    }
+  } catch (e) {
+    b.disabled = false; b.textContent = "Kaydet";
+    $("#calerr").textContent = "Kaydedilemedi: " + e.message;
+  }
+}
+function tokenDialog(thenSave) {
+  const has = !!getToken();
+  $("#view").innerHTML = `<div class="top"><div><h2>GitHub anahtarı</h2></div><button class="close" id="x">Kapat</button></div>
+    <p>Takvimi kaydetmek için bir kez gerekiyor. Anahtar yalnızca bu cihazın tarayıcısında saklanır, başka yere gönderilmez; sadece GitHub'a kaydederken kullanılır.</p>
+    <ol class="steps"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> sayfasını aç.</li>
+    <li>Resource owner: <b>decentralize-dfw</b>. Repository access: <b>Only select repositories</b> → <b>insta.art</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+    <li>Generate token. Çıkan anahtarı kopyalayıp aşağıya yapıştır.</li></ol>
+    <input type="password" id="tok" class="tokin" placeholder="github_pat_…" autocomplete="off" value="">
+    <div class="btns"><button class="btn dark" id="toksave">Kaydet${thenSave ? " ve takvimi kaydet" : ""}</button>${has ? '<button class="btn" id="tokdel">Anahtarı bu cihazdan sil</button>' : ""}</div>
+    <p class="path">${has ? "Bu cihazda kayıtlı bir anahtar var." : "Bu cihazda kayıtlı anahtar yok."}</p>`;
+  $("#x").onclick = () => $("#dlg").close();
+  $("#toksave").onclick = () => { const v = $("#tok").value.trim(); if (!v) return; setToken(v); $("#dlg").close(); toast("Anahtar bu cihaza kaydedildi"); if (thenSave) saveCal(); else refreshCal(); };
+  if (has) $("#tokdel").onclick = () => { setToken(""); $("#dlg").close(); toast("Anahtar silindi"); calendar(); };
+  $("#dlg").showModal();
+}
+
+function calCard(p, src, opts = {}) {
+  const it = byFolder(p.folder);
+  const title = it ? it.title : p.folder.split("/").pop();
+  const kind = KIND[p.kind] || (it ? it.kind : "");
+  const meta = [kind, opts.meta].filter(Boolean).join(" · ");
+  const where = src.from === "day" ? "d:" + src.key : src.from === "queue" ? "q" : "s";
+  const sel = opts.locked ? "" : `<select class="mv" aria-label="taşı"><option value="">taşı…</option>
+      ${ED.win.map(iso => `<option value="d:${iso}"${where === "d:" + iso ? " disabled" : ""}${ED.posted[iso] ? " disabled" : ""}>${esc(dayLabel(iso))}${ED.days[iso] && where !== "d:" + iso ? " (yer değiştir)" : ""}</option>`).join("")}
+      <option value="q0">sıranın başına</option><option value="qe">sıranın sonuna</option>${src.from === "spare" ? "" : '<option value="s">yedeğe</option>'}</select>`;
+  return `<div class="dg${opts.locked ? " locked" : ""}" data-src="${src.from}" data-key="${esc(String(src.key))}" data-f="${esc(p.folder)}">
+    ${opts.no ? `<span class="no">${opts.no}</span>` : ""}
+    <div class="th">${it && it.thumb ? `<img loading="lazy" src="${esc(it.thumb)}" alt="">` : ""}</div>
+    <div class="tx"><b>${esc(title)}</b><span class="m">${esc(meta)}</span>${opts.badge ? `<span class="bd">${esc(opts.badge)}</span>` : ""}</div>
+    <div class="ct">${sel}${opts.locked ? "" : '<span class="hand" title="sürükle">⠿</span>'}</div></div>`;
+}
+
+function calendar() {
+  const now = NOW || parisParts(new Date());
+  if (!ED || ED.win[0] !== now.date) ED = ED && ED.dirty ? ED : edState();
+  const slots = (CAL.days || ["Pzt", "Çrş", "Cum", "Cmt"]);
+  const lastPosted = (CAL.posts || []).filter(p => p.status === "posted").sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const taskOf = {}; for (const t of (CAL.tasks || TASKS)) (taskOf[t.date] = taskOf[t.date] || []).push(t);
+  const nextIso = ED.win.find(iso => ED.days[iso]);
+  let html = `<div class="now-line">Şimdi: ${esc(now.date)} ${esc(now.hm)} Paris saati (${NOW_SRC === "internet" ? "internetten" : "cihaz saati"}) · paylaşım günleri ${esc(slots.join(", "))}, 19:00 · takvim: ${esc(CAL_SRC)}</div>`;
+  if (lastPosted) { const it = byFolder(lastPosted.folder);
+    html += `<div class="lastp" data-f="${esc(lastPosted.folder)}">Son paylaşılan: <b>${esc(dayLabel(lastPosted.date))}</b> · ${esc(it ? it.title : lastPosted.folder)} <span class="okc">✓</span></div>`; }
+  html += `<h3 class="qh">Önümüzdeki 7 gün</h3><div class="wkx">`;
+  for (const iso of ED.win) {
+    const slot = slots.includes(DAYN[dowOf(iso)]);
+    const rel = iso === now.date ? "bugün" : iso === addDays(now.date, 1) ? "yarın" : "";
+    const p = ED.days[iso], done = ED.posted[iso];
+    const tks = (taskOf[iso] || []).map(t => `<div class="dtk">görev · ${esc(t.short || t.text)}</div>`).join("");
+    let body;
+    if (done) body = calCard(done, { from: "posted", key: iso }, { locked: true, badge: "✓ paylaşıldı" });
+    else if (p) body = calCard(p, { from: "day", key: iso }, { meta: p.time || "19:00", badge: p.status === "ready" ? "hazır" : "" });
+    else body = `<div class="slot0">${slot ? "boş · sıradan buraya sürükle" : "paylaşım günü değil"}</div>`;
+    html += `<div class="day${slot ? "" : " off"}${iso === nextIso ? " next" : ""}" data-day="${iso}">
+      <div class="dh"><b>${esc(dayLabel(iso))}</b><span>${esc(rel)}</span></div><div class="db">${body}${tks}</div></div>`;
+  }
+  html += `</div>`;
+  html += `<h3 class="qh">Sıradakiler <span>${ED.queue.length} · tarihsiz, sırayla</span></h3><div class="qlist">${
+    ED.queue.map((p, i) => calCard(p, { from: "queue", key: i }, { no: i + 1, badge: p._was ? "tarihi geçti: " + dayLabel(p._was) : p.status === "ready" ? "hazır" : "" })).join("")
+    || '<div class="slot0">Sıra boş.</div>'}</div>`;
+  html += `<details class="spare"${ED.spareOpen ? " open" : ""}><summary>Yedekler (${ED.spare.length})</summary><div class="slist">${
+    ED.spare.map((f, i) => calCard({ folder: f, kind: "" }, { from: "spare", key: i })).join("")}</div></details>`;
+  html += `<p class="calhelp">Kartı ⠿ tutamağından tutup bir güne ya da sıraya sürükle; dolu güne bırakınca ikisi yer değiştirir. Telefonda "taşı…" menüsü de olur. Değişiklikler "Kaydet"e basınca GitHub'a yazılır. <a href="#" id="tokset">GitHub anahtarı</a></p>`;
+  if (ED.dirty) html += `<div class="savebar"><span>Kaydedilmemiş değişiklik var.</span><button class="btn dark" id="calsave">Kaydet</button><button class="btn" id="calundo">Vazgeç</button><span id="calerr" class="err"></span></div>`;
   $("#grid").className = "";
   $("#grid").innerHTML = html;
   $("#empty").hidden = true;
-  $("#grid").querySelectorAll(".cell.post").forEach(c => c.onclick = () => open(DATA.find(d => d.id === c.dataset.id)));
-  $("#grid").querySelectorAll(".cell.task").forEach(c => c.onclick = () => { const t = taskOf[c.dataset.task];
-    $("#view").innerHTML = `<div class="top"><div><h2>Görev · ${esc(longDate(t.date))}</h2></div><button class="close" id="x">Kapat</button></div><p>${esc(t.text)}</p>`;
-    $("#x").onclick = () => $("#dlg").close(); $("#dlg").showModal(); });
-  const cw = document.getElementById("curweek"); if (cw && !grid.scrolled) { grid.scrolled = true; cw.scrollIntoView({ block: "start" }); window.scrollBy(0, -document.querySelector("header").offsetHeight - 8); }
+  const g = $("#grid");
+  g.querySelectorAll(".dg .th, .dg .tx, .lastp").forEach(el => el.onclick = () => {
+    const f = el.closest("[data-f]").dataset.f, it = byFolder(f); if (it) open(it); });
+  g.querySelectorAll(".dg .hand").forEach(h => h.addEventListener("pointerdown", startDrag));
+  g.querySelectorAll(".dg select.mv").forEach(s => s.onchange = () => {
+    const c = s.closest(".dg"), src = { from: c.dataset.src, key: c.dataset.src === "day" ? c.dataset.key : +c.dataset.key }, v = s.value;
+    move(src, v.startsWith("d:") ? { to: "day", iso: v.slice(2) } : v === "q0" ? { to: "queue", index: 0 } : v === "qe" ? { to: "queue", index: 1e9 } : { to: "spare" });
+  });
+  const sp = g.querySelector("details.spare"); sp.ontoggle = () => { ED.spareOpen = sp.open; };
+  $("#tokset").onclick = e => { e.preventDefault(); tokenDialog(false); };
+  if (ED.dirty) { $("#calsave").onclick = saveCal; $("#calundo").onclick = () => { ED = null; calendar(); }; }
 }
+
+// Dragging with pointer events: works with a mouse and with a finger (the handle does not scroll the page).
+function dropTarget(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  const day = el.closest(".day");
+  if (day) return ED.posted[day.dataset.day] ? null : { to: "day", iso: day.dataset.day, el: day };
+  const q = el.closest(".qlist");
+  if (q) {
+    const items = [...q.querySelectorAll(".dg")];
+    let i = items.findIndex(it => { const r = it.getBoundingClientRect(); return y < r.top + r.height / 2; });
+    if (i < 0) i = items.length;
+    return { to: "queue", index: i, el: items[i] || q, end: i === items.length };
+  }
+  const s = el.closest(".spare");
+  if (s) return { to: "spare", el: s };
+  return null;
+}
+function startDrag(e) {
+  if (e.button > 0) return;
+  e.preventDefault();
+  const card = e.currentTarget.closest(".dg");
+  const src = { from: card.dataset.src, key: card.dataset.src === "day" ? card.dataset.key : +card.dataset.key };
+  const r = card.getBoundingClientRect();
+  const ghost = card.cloneNode(true);
+  ghost.classList.add("ghost");
+  Object.assign(ghost.style, { width: r.width + "px", left: r.left + "px", top: r.top + "px" });
+  document.body.appendChild(ghost);
+  card.classList.add("dragging");
+  const dx = e.clientX - r.left, dy = e.clientY - r.top;
+  let tgt = null, mark = null, px = e.clientX, py = e.clientY, raf = 0;
+  const paint = () => {
+    tgt = dropTarget(px, py);
+    if (mark) mark.classList.remove("over", "ins", "ins-end");
+    mark = tgt ? tgt.el : null;
+    if (mark) mark.classList.add(tgt.to === "queue" ? (tgt.end ? "ins-end" : "ins") : "over");
+  };
+  const onMove = ev => { px = ev.clientX; py = ev.clientY; ghost.style.left = px - dx + "px"; ghost.style.top = py - dy + "px"; paint(); };
+  const top = document.querySelector("header").getBoundingClientRect().bottom;
+  const tick = () => { const up = py < top + 60, down = py > innerHeight - 60;
+    if (up) scrollBy(0, -14); else if (down) scrollBy(0, 14); if (up || down) paint(); raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+  const onUp = ev => {
+    cancelAnimationFrame(raf);
+    removeEventListener("pointermove", onMove); removeEventListener("pointerup", onUp); removeEventListener("pointercancel", onUp);
+    ghost.remove(); card.classList.remove("dragging"); if (mark) mark.classList.remove("over", "ins", "ins-end");
+    if (ev.type === "pointerup" && tgt) move(src, tgt);
+  };
+  addEventListener("pointermove", onMove); addEventListener("pointerup", onUp); addEventListener("pointercancel", onUp);
+}
+addEventListener("beforeunload", e => { if (ED && ED.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
 // Feed: the profile grid as it will look on a chosen day, newest first,
 // 3 columns of 3:4 tiles like Instagram (covers already carry the white frame).
@@ -942,6 +1238,7 @@ $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") $("#dlg").
 $("#q").oninput = grid;
 tabs(); grid();
 netTime().then(() => { if (group === "takvim") calendar(); if (group === "feed") feed(); });
+refreshCal();
 setInterval(() => netTime().then(() => { if (group === "takvim") calendar(); }), 10 * 60 * 1000);
 if (location.hash) { const it = DATA.find(d => d.id === location.hash.slice(1)); if (it) open(it); }
 </script>
@@ -955,6 +1252,7 @@ def render_page(data):
     an.setdefault("sources", [])
     page = PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False)) \
                .replace("__TASKS__", json.dumps(tasks(), ensure_ascii=False)) \
+               .replace("__CAL__", json.dumps(cal_json(), ensure_ascii=False)) \
                .replace("__ANALYTICS__", json.dumps(an, ensure_ascii=False)) \
                .replace("__ANALIZ__", json.dumps(md(read(ANALIZ)), ensure_ascii=False)) \
                .replace("__PLAYBOOK__", json.dumps(playbook(), ensure_ascii=False)) \
