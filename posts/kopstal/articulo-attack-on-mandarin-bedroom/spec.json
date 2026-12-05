@@ -1,0 +1,38 @@
+{
+  "type": "post",
+  "work": "articulo-attack-on-mandarin",
+  "collections": [
+    "editoryel"
+  ],
+  "width": 3258,
+  "height": 5792,
+  "assetAlt": {
+    "01.png": "Vertical photomontage of articulo attack on mandarin by Yiğit Özen. A square black canvas hangs left of centre on a pale yellow plaster wall. Blue and white birds with long beaks sweep in different directions around a small orange form. A green iron bed frame and a white fringed cover enter from the lower left. A wooden rush-seat chair stands to the right on reddish-brown floor tiles.",
+    "cover.png": "White profile cover with the complete bedroom photomontage at the upper left. A blue and white bird painting hangs above a green iron bed, beside a wooden chair."
+  },
+  "attachments": [
+    {
+      "file": "cover.png",
+      "label": "Profil kapağı · 2160 × 2880 PNG"
+    }
+  ],
+  "artwork": {
+    "title": "articulo attack on mandarin",
+    "year": 2026,
+    "medium": "Acrylic on canvas",
+    "height_cm": 80,
+    "width_cm": 80
+  },
+  "coverLayout": {
+    "width": 2160,
+    "height": 2880,
+    "imageRect": [
+      216,
+      216,
+      1296,
+      2304
+    ],
+    "background": "white"
+  },
+  "sourceSha256": "8b96a4b0a8ed50349ef3fd980ddadf63d501f3bcb0e871c70f9893d52e9a1fa5"
+}
