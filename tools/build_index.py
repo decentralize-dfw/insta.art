@@ -311,8 +311,11 @@ def apply_publication(it, cal, posted):
     it["cvideo"] = c.get("video", "") if c else ""
     it["publishStatus"] = c.get("status", "") if c else ""
     p = posted.get(it["path"]) if it["group"] != "recordings" else None
-    if c and c.get("status") == "posted" and c.get("url"):
-        p = c
+    if c and c.get("status") == "posted" and it["group"] != "recordings":
+        # posted in the calendar: checked everywhere the post shows, Analytics entry or not
+        a = p or {}
+        p = {"date": c["date"], "url": c.get("url") or a.get("url") or "", "video": c.get("video") or a.get("video") or "",
+             "same_file": c.get("same_file", a.get("same_file"))}
     it["posted"] = {"date": p["date"], "url": p.get("url") or "", "video": p.get("video") or "",
                     "other": p.get("same_file") is False} if p else None
 
@@ -536,6 +539,15 @@ details summary { cursor:pointer; font-size:12px; text-transform:uppercase; lett
 .day.over, .spare.over { outline:2px dashed #000; outline-offset:-3px; background:#f2f2f2; }
 .slot0 { flex:1; display:flex; align-items:center; min-height:44px; padding:6px 8px; border:1px dashed #ccc; color:var(--muted); font-size:12px; }
 .day.off .slot0 { border-color:transparent; }
+.wkh { display:flex; gap:10px; align-items:baseline; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
+  margin:12px 0 0; padding:4px 0; border-top:2px solid #000; }
+.wkh:first-child { margin-top:0; }
+.wkh span { text-transform:none; letter-spacing:0; font-weight:400; color:var(--muted); }
+.day.thin { min-height:0; padding:4px 6px; }
+.day.thin .dh { width:auto; display:flex; gap:8px; align-items:baseline; }
+.day.thin .dh b { display:inline; font-size:12px; font-weight:500; }
+.day.thin .db { display:none; }
+.day.past { opacity:.55; }
 .dtk { font-size:11px; color:#333; border-top:1px dashed #bbb; padding-top:3px; }
 .dg { display:flex; gap:8px; align-items:center; min-width:0; background:#fff; }
 .dg .no { width:22px; flex:none; text-align:right; font-size:11px; color:var(--muted); }
@@ -577,7 +589,11 @@ details summary { cursor:pointer; font-size:12px; text-transform:uppercase; lett
 .tokin { width:100%; border:1px solid var(--fg); padding:9px 10px; font:inherit; margin:6px 0; }
 @media (min-width:900px) {
   .wkx { grid-template-columns:repeat(7, minmax(0,1fr)); }
-  .day { flex-direction:column; min-height:260px; }
+  .wkh { grid-column:1 / -1; }
+  .day { flex-direction:column; min-height:120px; }
+  .day.thin { min-height:120px; }
+  .day.thin .dh { display:block; }
+  .day.thin .dh b { display:block; font-size:13px; font-weight:600; }
   .day .dh { width:auto; }
   .day .db .dg { flex-direction:column; align-items:stretch; }
   .day .db .dg .th { width:100%; height:auto; aspect-ratio:4/5; }
@@ -708,6 +724,9 @@ function applyCal(cal) {
     d.date = c ? c.date : ""; d.when = c ? `${c.date} ${c.day} ${c.time || ""}`.trim() : "";
     d.note = c ? c.note || "" : ""; d.week = c ? c.week || 0 : 0; d.ckind = c ? c.kind || "" : "";
     d.cvideo = c ? c.video || "" : ""; d.publishStatus = c ? c.status || "" : "";
+    if (c && c.status === "posted") { const a = d.posted || {};
+      d.posted = { date: c.date, url: c.url || a.url || "", video: c.video || a.video || "",
+        other: c.same_file === false || (c.same_file === undefined && !!a.other) }; }
   }
 }
 async function fetchCal(token) {
@@ -729,15 +748,18 @@ async function refreshCal() {
 
 function edState() {
   const now = NOW || parisParts(new Date());
-  const win = Array.from({ length: 7 }, (_, i) => addDays(now.date, i));
+  const monday = addDays(now.date, -dowOf(now.date));
+  const weeks = 1 + (CAL.window_weeks ?? 4);                 // this week (from Monday) + the next weeks
+  const win = Array.from({ length: weeks * 7 }, (_, i) => addDays(monday, i));
+  const last = win[win.length - 1], today = now.date;
   const days = {}, posted = {}, early = [], later = [];
   const pend = (CAL.posts || []).filter(p => p.status !== "posted").sort((a, b) => a.date.localeCompare(b.date));
-  for (const p of (CAL.posts || [])) if (p.status === "posted" && p.date >= win[0] && p.date <= win[6]) posted[p.date] = p;
+  for (const p of (CAL.posts || [])) if (p.status === "posted" && p.date >= win[0] && p.date <= last) posted[p.date] = p;
   for (const p of pend) {
-    if (p.date >= win[0] && p.date <= win[6] && !days[p.date] && !posted[p.date]) days[p.date] = p;
-    else (p.date < win[0] ? early : later).push({ ...p, _was: p.date });   // fell behind or past the week: back into the queue
+    if (p.date >= today && p.date <= last && !days[p.date] && !posted[p.date]) days[p.date] = p;
+    else (p.date < today ? early : later).push({ ...p, _was: p.date });   // fell behind or past the window: back into the queue
   }
-  return { win, days, posted, queue: [...early, ...later, ...(CAL.queue || [])], spare: [...(CAL.spare || [])], spareNotes: {}, dirty: false };
+  return { win, today, days, posted, queue: [...early, ...later, ...(CAL.queue || [])], spare: [...(CAL.spare || [])], spareNotes: {}, dirty: false };
 }
 function guessKind(it) {
   const p = it ? it.path : "";
@@ -751,7 +773,7 @@ function take(src) {
   return { kind: guessKind(byFolder(f)), folder: f, note: (CAL.spare_notes || {})[f] || "" };
 }
 function move(src, tgt) {
-  if (!tgt || (tgt.to === "day" && (ED.posted[tgt.iso] || (src.from === "day" && src.key === tgt.iso)))) return;
+  if (!tgt || (tgt.to === "day" && (ED.posted[tgt.iso] || tgt.iso < ED.today || (src.from === "day" && src.key === tgt.iso)))) return;
   let idx = tgt.index;
   if (tgt.to === "queue" && src.from === "queue" && idx > src.key) idx--;
   const p = take(src);
@@ -827,6 +849,7 @@ function tokenDialog(thenSave) {
   $("#dlg").showModal();
 }
 
+const calSlots = () => CAL.days || ["Pzt", "Çrş", "Cum", "Cmt"];
 function calCard(p, src, opts = {}) {
   const it = byFolder(p.folder);
   const title = it ? it.title : p.folder.split("/").pop();
@@ -834,7 +857,7 @@ function calCard(p, src, opts = {}) {
   const meta = [kind, opts.meta].filter(Boolean).join(" · ");
   const where = src.from === "day" ? "d:" + src.key : src.from === "queue" ? "q" : "s";
   const sel = opts.locked ? "" : `<select class="mv" aria-label="taşı"><option value="">taşı…</option>
-      ${ED.win.map(iso => `<option value="d:${iso}"${where === "d:" + iso ? " disabled" : ""}${ED.posted[iso] ? " disabled" : ""}>${esc(dayLabel(iso))}${ED.days[iso] && where !== "d:" + iso ? " (yer değiştir)" : ""}</option>`).join("")}
+      ${ED.win.filter(iso => iso >= ED.today && (calSlots().includes(DAYN[dowOf(iso)]) || ED.days[iso])).map(iso => `<option value="d:${iso}"${where === "d:" + iso ? " disabled" : ""}${ED.posted[iso] ? " disabled" : ""}>${esc(dayLabel(iso))}${ED.days[iso] && where !== "d:" + iso ? " (yer değiştir)" : ""}</option>`).join("")}
       <option value="q0">sıranın başına</option><option value="qe">sıranın sonuna</option>${src.from === "spare" ? "" : '<option value="s">yedeğe</option>'}</select>`;
   return `<div class="dg${opts.locked ? " locked" : ""}" data-src="${src.from}" data-key="${esc(String(src.key))}" data-f="${esc(p.folder)}">
     ${opts.no ? `<span class="no">${opts.no}</span>` : ""}
@@ -845,26 +868,33 @@ function calCard(p, src, opts = {}) {
 
 function calendar() {
   const now = NOW || parisParts(new Date());
-  if (!ED || ED.win[0] !== now.date) ED = ED && ED.dirty ? ED : edState();
-  const slots = (CAL.days || ["Pzt", "Çrş", "Cum", "Cmt"]);
+  if (!ED || ED.today !== now.date) ED = ED && ED.dirty ? ED : edState();
+  const slots = calSlots();
   const lastPosted = (CAL.posts || []).filter(p => p.status === "posted").sort((a, b) => a.date.localeCompare(b.date)).pop();
   const taskOf = {}; for (const t of (CAL.tasks || TASKS)) (taskOf[t.date] = taskOf[t.date] || []).push(t);
-  const nextIso = ED.win.find(iso => ED.days[iso]);
+  const nextIso = ED.win.find(iso => iso >= ED.today && ED.days[iso]);
   let html = `<div class="now-line">Şimdi: ${esc(now.date)} ${esc(now.hm)} Paris saati (${NOW_SRC === "internet" ? "internetten" : "cihaz saati"}) · paylaşım günleri ${esc(slots.join(", "))}, 19:00 · takvim: ${esc(CAL_SRC)}</div>`;
   if (lastPosted) { const it = byFolder(lastPosted.folder);
     html += `<div class="lastp" data-f="${esc(lastPosted.folder)}">Son paylaşılan: <b>${esc(dayLabel(lastPosted.date))}</b> · ${esc(it ? it.title : lastPosted.folder)} <span class="okc">✓</span></div>`; }
-  html += `<h3 class="qh">Önümüzdeki 7 gün</h3><div class="wkx">`;
-  for (const iso of ED.win) {
-    const slot = slots.includes(DAYN[dowOf(iso)]);
-    const rel = iso === now.date ? "bugün" : iso === addDays(now.date, 1) ? "yarın" : "";
-    const p = ED.days[iso], done = ED.posted[iso];
-    const tks = (taskOf[iso] || []).map(t => `<div class="dtk">görev · ${esc(t.short || t.text)}</div>`).join("");
-    let body;
-    if (done) body = calCard(done, { from: "posted", key: iso }, { locked: true, badge: "✓ paylaşıldı" });
-    else if (p) body = calCard(p, { from: "day", key: iso }, { meta: p.time || "19:00", badge: p.status === "ready" ? "hazır" : "" });
-    else body = `<div class="slot0">${slot ? "boş · sıradan buraya sürükle" : "paylaşım günü değil"}</div>`;
-    html += `<div class="day${slot ? "" : " off"}${iso === nextIso ? " next" : ""}" data-day="${iso}">
-      <div class="dh"><b>${esc(dayLabel(iso))}</b><span>${esc(rel)}</span></div><div class="db">${body}${tks}</div></div>`;
+  const span = (a, b) => `${+a.slice(8)} ${MONTHS[+a.slice(5, 7) - 1]} – ${+b.slice(8)} ${MONTHS[+b.slice(5, 7) - 1]}`;
+  html += `<h3 class="qh">Takvim <span>${esc(span(ED.win[0], ED.win[ED.win.length - 1]))} · haftalar pazartesiden başlar</span></h3><div class="wkx">`;
+  for (let w = 0; w < ED.win.length / 7; w++) {
+    const wk = ED.win.slice(w * 7, w * 7 + 7);
+    html += `<div class="wkh${w === 0 ? " cur" : ""}">${w === 0 ? "Bu hafta" : w === 1 ? "Gelecek hafta" : w + 1 + ". hafta"}<span>${esc(span(wk[0], wk[6]))}</span></div>`;
+    for (const iso of wk) {
+      const slot = slots.includes(DAYN[dowOf(iso)]), past = iso < ED.today;
+      const rel = iso === ED.today ? "bugün" : iso === addDays(ED.today, 1) ? "yarın" : "";
+      const p = ED.days[iso], done = ED.posted[iso];
+      const tks = past ? "" : (taskOf[iso] || []).map(t => `<div class="dtk">görev · ${esc(t.short || t.text)}</div>`).join("");
+      let body = "", thin = false;
+      if (done) body = calCard(done, { from: "posted", key: iso }, { locked: true, badge: "✓ paylaşıldı" });
+      else if (p) body = calCard(p, { from: "day", key: iso }, { meta: p.time || "19:00", badge: p.status === "ready" ? "hazır" : "" });
+      else if (past) thin = true;
+      else if (slot) body = `<div class="slot0">boş · sıradan buraya sürükle</div>`;
+      else thin = true;
+      html += `<div class="day${slot ? "" : " off"}${past ? " past" : ""}${thin ? " thin" : ""}${iso === nextIso ? " next" : ""}" data-day="${iso}">
+        <div class="dh"><b>${esc(dayLabel(iso))}</b><span>${esc(rel || (thin ? (past ? "geçti" : "paylaşım günü değil") : ""))}</span></div><div class="db">${body}${tks}</div></div>`;
+    }
   }
   html += `</div>`;
   html += `<h3 class="qh">Sıradakiler <span>${ED.queue.length} · tarihsiz, sırayla</span></h3><div class="qlist">${
@@ -872,7 +902,7 @@ function calendar() {
     || '<div class="slot0">Sıra boş.</div>'}</div>`;
   html += `<details class="spare"${ED.spareOpen ? " open" : ""}><summary>Yedekler (${ED.spare.length})</summary><div class="slist">${
     ED.spare.map((f, i) => calCard({ folder: f, kind: "" }, { from: "spare", key: i })).join("")}</div></details>`;
-  html += `<p class="calhelp">Kartı ⠿ tutamağından tutup bir güne ya da sıraya sürükle; dolu güne bırakınca ikisi yer değiştirir. Telefonda "taşı…" menüsü de olur. Değişiklikler "Kaydet"e basınca GitHub'a yazılır. <a href="#" id="tokset">GitHub anahtarı</a></p>`;
+  html += `<p class="calhelp">Kartı ⠿ tutamağından tutup bir güne ya da sıraya sürükle; dolu güne bırakınca ikisi yer değiştirir. Geçmiş günlere bırakılmaz. Telefonda "taşı…" menüsü de olur. Değişiklikler "Kaydet"e basınca GitHub'a yazılır. <a href="#" id="tokset">GitHub anahtarı</a></p>`;
   if (ED.dirty) html += `<div class="savebar"><span>Kaydedilmemiş değişiklik var.</span><button class="btn dark" id="calsave">Kaydet</button><button class="btn" id="calundo">Vazgeç</button><span id="calerr" class="err"></span></div>`;
   $("#grid").className = "";
   $("#grid").innerHTML = html;
@@ -895,7 +925,7 @@ function dropTarget(x, y) {
   const el = document.elementFromPoint(x, y);
   if (!el) return null;
   const day = el.closest(".day");
-  if (day) return ED.posted[day.dataset.day] ? null : { to: "day", iso: day.dataset.day, el: day };
+  if (day) return ED.posted[day.dataset.day] || day.dataset.day < ED.today ? null : { to: "day", iso: day.dataset.day, el: day };
   const q = el.closest(".qlist");
   if (q) {
     const items = [...q.querySelectorAll(".dg")];

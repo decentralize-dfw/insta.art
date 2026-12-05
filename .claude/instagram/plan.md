@@ -7,7 +7,8 @@ sekmeleri buradan okur). Saat her gün **19:00 Europe/Paris**. Reklam yok (voice
 ## Güncel takvim kuralı (Yiğit, 5 Aralık 2026)
 
 - Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00.
-- `calendar.json` → `posts` içinde yalnızca paylaşılanlar ve **önümüzdeki 7 gün** tarihlidir. Geri kalan her şey
+- Takvim haftaları pazartesiden başlar; finder bu haftayı ve sonraki `window_weeks` (4) haftayı gösterir, yaklaşık 1 ay.
+- `calendar.json` → `posts` içinde yalnızca paylaşılanlar ve bu pencerenin günleri tarihlidir. Geri kalan her şey
   tarihsiz, sırasıyla `queue`'da; yedekler `spare`'de. Aşağıdaki haftalık tablolar eski plandır, sıra için `calendar.json` esastır.
 - Yiğit takvimi finder'daki Takvim sekmesinde sürükleyerek (ya da "taşı…" menüsüyle) düzenleyip **Kaydet**'le doğrudan
   GitHub'a yazabilir. Bu yüzden `calendar.json`'u değiştirmeden önce her zaman en son hali çek; üstüne yazma.

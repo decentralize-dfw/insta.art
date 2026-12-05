@@ -8,8 +8,9 @@
   "Cum",
   "Cmt"
  ],
+ "window_weeks": 4,
  "rhythm": "haftada 4: Pazartesi, Çarşamba, Cuma, Cumartesi (Yiğit, 5 Aralık 2026). Rol karışımı playbook.md; her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar paylaşım yok.",
- "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. Yalnızca önümüzdeki 7 gün tarihlidir (posts); geri kalanlar tarihsiz, sırasıyla queue'dadır (Yiğit, 5 Aralık 2026). Yiğit takvimi sitede sürükleyerek düzenleyip kaydedebilir: dosyayı değiştirmeden önce her zaman çek.",
+ "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. Takvim bu haftanın pazartesisinden başlar, bu hafta + window_weeks kadar hafta (yaklaşık 1 ay) gösterir; bu aralıktaki günler tarihlidir (posts), geri kalanlar tarihsiz, sırasıyla queue'dadır (Yiğit, 5 Aralık 2026). Yiğit takvimi sitede sürükleyerek düzenleyip kaydedebilir: dosyayı değiştirmeden önce her zaman çek.",
  "spare": [
   "posts/milan/portal-ticino-details",
   "posts/milan/good-people-helping-bad-ones-thats-why-theyre-bad-too-details",
