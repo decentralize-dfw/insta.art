@@ -1,5 +1,5 @@
 {
-  "type": "post",
+  "type": "reel",
   "work": "good-people-helping-bad-ones-thats-why-theyre-bad-too",
   "collections": [
     "editoryel"
@@ -8,7 +8,8 @@
   "height": 1440,
   "assetAlt": {
     "01.png": "A digitally composed installation view of good people helping bad ones (that’s why they’re bad too) by Yiğit Özen. A vertical black sheet hangs from two small pieces of crumpled beige paper tape on a worn grey-green plaster wall. Overlapping pale blue and white forms with orange lines fill the upper part of the painting; three small orange toy-like figures sit along the bottom. The lower paper corners curl away from the wall and cast soft shadows. Below is a floor mattress with pale bedding, pink cushions and a rust-coloured blanket on a patterned rug. Both side walls, peeling ceiling, a hanging bare bulb and patterned floor tiles remain visible in dim daylight.",
-    "cover.png": "White portrait profile cover with the complete installation image at the upper left, with ten-percent margins and an image width of sixty percent. A digitally composed installation view of good people helping bad ones (that’s why they’re bad too) by Yiğit Özen. A vertical black sheet hangs from two small pieces of crumpled beige paper tape on a worn grey-green plaster wall. Overlapping pale blue and white forms with orange lines fill the upper part of the painting; three small orange toy-like figures sit along the bottom. The lower paper corners curl away from the wall and cast soft shadows. Below is a floor mattress with pale bedding, pink cushions and a rust-coloured blanket on a patterned rug. Both side walls, peeling ceiling, a hanging bare bulb and patterned floor tiles remain visible in dim daylight."
+    "cover.png": "White portrait profile cover with the complete installation image at the upper left, with ten-percent margins and an image width of sixty percent. A digitally composed installation view of good people helping bad ones (that’s why they’re bad too) by Yiğit Özen. A vertical black sheet hangs from two small pieces of crumpled beige paper tape on a worn grey-green plaster wall. Overlapping pale blue and white forms with orange lines fill the upper part of the painting; three small orange toy-like figures sit along the bottom. The lower paper corners curl away from the wall and cast soft shadows. Below is a floor mattress with pale bedding, pink cushions and a rust-coloured blanket on a patterned rug. Both side walls, peeling ceiling, a hanging bare bulb and patterned floor tiles remain visible in dim daylight.",
+    "reel.mp4": "A digital installation film of good people helping bad ones (that’s why they’re bad too) by Yiğit Özen. A hooded person crosses a worn room, lies down on a floor mattress and pulls a rust-coloured blanket over themselves. The painting hangs from two small pieces of beige paper tape on the wall above. After a half-second still hold, the room dims with a switch click and the painting casts a soft glow in its own blue and orange colours for four seconds. Quiet room ambience continues."
   },
   "attachments": [
     {
@@ -40,5 +41,20 @@
     ],
     "background": "white"
   },
-  "sourceSha256": "867d8a6987bdb7fa0cd10af3dd3bdc43c1f5bc2dd1d7fc77bee3065f403a8cd7"
+  "sourceSha256": "867d8a6987bdb7fa0cd10af3dd3bdc43c1f5bc2dd1d7fc77bee3065f403a8cd7",
+  "videos": [
+    "reel.mp4"
+  ],
+  "video": {
+    "file": "reel.mp4",
+    "width": 800,
+    "height": 1088,
+    "fps": 24,
+    "frames": 349,
+    "durationSeconds": 14.541666666666666,
+    "sha256": "d399660f37377325ed98947bd21eab941de4cedf3421760d0fa1db692c51dd33",
+    "holdSeconds": 0.5,
+    "glowSeconds": 4,
+    "glowOption": 2
+  }
 }
