@@ -6,23 +6,23 @@
     "editoryel"
   ],
   "videos": [
-    "reel.mp4"
+    "reel-1080x1920.mp4"
   ],
-  "width": 800,
-  "height": 1088,
+  "width": 1080,
+  "height": 1920,
   "duration": 15.041666666666666,
   "fps": 24,
   "frames": 361,
   "audio": true,
   "cover": "cover.png",
   "covers": {
-    "reel.mp4": "cover-reel.png"
+    "reel-1080x1920.mp4": "cover-reel.png"
   },
   "assetAlt": {
-    "reel.mp4": "Two visitors in dark jackets stand before Painstaking, a triptych by Yiğit Özen, on a tall grey concrete wall. Three vertical canvases show expressive heads on muted yellow-green grounds: a sloping beak-like mouth at left, round eyes and exposed white teeth in the centre, and an elongated nose, heavy lips and red tie at right. The woman on the left turns toward the man on the right and gestures as they talk. Their voices are softly muffled with light room reverberation, as if heard from farther away. This is a digitally composed gallery study.",
     "01.png": "A frame from painstaking gallery talk. Two visitors in dark jackets face each other beneath three colourful portrait paintings on a tall concrete wall; the woman on the left raises one hand as she talks. A digitally composed gallery scene.",
     "cover.png": "White 3:4 profile cover with the full gallery-talk frame placed in the upper left at 60 percent of the cover width and ten-percent margins. A frame from painstaking gallery talk. Two visitors in dark jackets face each other beneath three colourful portrait paintings on a tall concrete wall; the woman on the left raises one hand as she talks. A digitally composed gallery scene.",
-    "cover-reel.png": "White 9:16 Reel cover with the gallery-talk frame aligned to the same upper-left position within the central 3:4 profile crop. A frame from painstaking gallery talk. Two visitors in dark jackets face each other beneath three colourful portrait paintings on a tall concrete wall; the woman on the left raises one hand as she talks. A digitally composed gallery scene."
+    "cover-reel.png": "White 9:16 Reel cover with the gallery-talk frame aligned to the same upper-left position within the central 3:4 profile crop. A frame from painstaking gallery talk. Two visitors in dark jackets face each other beneath three colourful portrait paintings on a tall concrete wall; the woman on the left raises one hand as she talks. A digitally composed gallery scene.",
+    "reel-1080x1920.mp4": "Two visitors in dark jackets stand before Painstaking, a triptych by Yiğit Özen, on a tall grey concrete wall. Three vertical canvases show expressive heads on muted yellow-green grounds: a sloping beak-like mouth at left, round eyes and exposed white teeth in the centre, and an elongated nose, heavy lips and red tie at right. The woman on the left turns toward the man on the right and gestures as they talk. Their voices are softly muffled with light room reverberation, as if heard from farther away. This is a digitally composed gallery study. Full-width 9:16 video with the concrete wall extended above the original scene."
   },
   "attachments": [
     {
@@ -37,8 +37,8 @@
   "slides": [
     {
       "src": "posts/kopstal/painstaking-gallery-talk/01.png",
-      "width": 800,
-      "height": 1088
+      "width": 1080,
+      "height": 1920
     }
   ],
   "artwork": {
@@ -64,7 +64,26 @@
     ],
     "sourceFrame": 168
   },
-  "videoSha256": "703719400c6bb248db01db42fdecce1e55577b63a4c139787c5291dcbe5908de",
-  "sourceResolutionPreserved": true,
-  "scheduled": false
+  "videoSha256": "388a8d820b24eee655b2590b0b2d5e07cbc11cced4c27c635880486a74147692",
+  "sourceResolutionPreserved": false,
+  "scheduled": false,
+  "sourceDimensions": [
+    800,
+    1088
+  ],
+  "sourceFrameFullyPreserved": true,
+  "topExtensionPixels": 451,
+  "format": "9:16",
+  "qa": {
+    "framesChecked": 361,
+    "maxMeanRGBErrorInOriginalArea": 2.457131076388889,
+    "meanRGBErrorInOriginalArea": 2.3486493887809496,
+    "maxStaticTopMeanRGBDeviation": 0.06052469135802469,
+    "audioPacketsIdentical": true,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "noSideCrop": true
+  }
 }
