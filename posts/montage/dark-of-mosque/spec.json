@@ -1,0 +1,61 @@
+{
+  "title": "dark of mosque",
+  "type": "reel",
+  "work": "dark-of-mosque",
+  "videos": [
+    "reel.mp4"
+  ],
+  "artwork": {
+    "title": "dark of mosque",
+    "width_cm": 90,
+    "height_cm": 120,
+    "medium": "Acrylic on canvas"
+  },
+  "width": 832,
+  "height": 1104,
+  "fps": 24,
+  "frames": 357,
+  "duration": 14.875,
+  "audio": true,
+  "videoSha256": "db317e235ee20d64e635d96c3c4a3d651ad87ea8ac8d10150c7cbd524b035864",
+  "cover": "cover.png",
+  "covers": {
+    "reel.mp4": "cover-reel.png"
+  },
+  "coverLayout": {
+    "background": "white",
+    "placement": "top-left",
+    "margin": 0.1,
+    "imageWidthFraction": 0.6,
+    "visibleProfilePixels": [
+      2160,
+      2880
+    ],
+    "reelPixels": [
+      2160,
+      3840
+    ],
+    "imageRect": [
+      216,
+      216,
+      1296,
+      1728
+    ],
+    "source": "left half early, right half finished"
+  },
+  "assetAlt": {
+    "reel.mp4": "A vertical painting process loop. Brown lines on a white canvas mark out rows of benches and tall wall panels. The central aisle darkens, the panels turn grey, and a seated figure in green, yellow and violet appears at the right. Sunlight falls on the finished canvas. Birds can be heard before the sequence rewinds under a fading bird-and-chair logo.",
+    "cover.png": "On a white field, a vertical painting sits at the upper left. Its left half shows the early brown drawing of the interior; the right half shows the grey finished interior and the brightly coloured seated figure.",
+    "cover-reel.png": "On a white field, a vertical painting sits at the upper left. Its left half shows the early brown drawing of the interior; the right half shows the grey finished interior and the brightly coloured seated figure."
+  },
+  "attachments": [
+    {
+      "file": "cover.png",
+      "label": "Profil kapağı · 2160 × 2880 PNG"
+    },
+    {
+      "file": "cover-reel.png",
+      "label": "Reels kapağı · 2160 × 3840 PNG"
+    }
+  ]
+}
