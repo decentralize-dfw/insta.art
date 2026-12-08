@@ -1163,7 +1163,8 @@ function grid() {
   const planned = d => { const w = where(d.path); return w && (w.at === "day" || w.at === "queue" || w.at === "missed"); };
   const items = found.filter(d => !(VIEW.hidePosted && d.posted) && !(VIEW.hidePlanned && planned(d)));
   const hidden = found.length - items.length;
-  if (group === "all" || group === "editoryel") items.sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
+  if (group === "all" || group === "single") items.sort((a, b) => (a.uploadedAt ?? 0) - (b.uploadedAt ?? 0));
+  if (group === "editoryel") items.sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
   $("#grid").innerHTML = (hidden ? `<div class="hidn">${hidden} post gizli (${[VIEW.hidePosted ? "paylaşılanlar" : "", VIEW.hidePlanned ? "plandakiler" : ""].filter(Boolean).join(", ")}) · <a href="#" id="showall">hepsini göster</a></div>` : "") + items.map(d => `
     <div class="card" data-id="${d.id}">
       ${d.posted ? (t => `<span class="ok" data-tip="${esc(t)}" title="${esc(t)}">${ICON_OK}</span>`)(`paylaşıldı ${longDate(d.posted.date)}${d.posted.other ? " (bu eser, başka bir dosya)" : ""}`) : ""}
