@@ -1,0 +1,76 @@
+{
+  "title": "Versace's Radeau",
+  "type": "reel",
+  "work": "versaces-radeau",
+  "collections": [
+    "editoryel"
+  ],
+  "videos": [
+    "reel.mp4"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 150,
+  "duration": 5,
+  "audio": false,
+  "artwork": {
+    "title": "Versace's Radeau",
+    "year": 2026,
+    "height_cm": 78,
+    "width_cm": 94,
+    "medium": "Acrylic on corrugated cardboard"
+  },
+  "reference": {
+    "artist": "Théodore Géricault",
+    "title": "The Raft of the Medusa",
+    "year": "1818–1819",
+    "source": "https://collections.louvre.fr/ark:/53355/cl010059199",
+    "alignment": "First approved alignment; artwork fixed"
+  },
+  "cover": "cover.png",
+  "covers": {
+    "reel.mp4": "cover-reel.png"
+  },
+  "coverLayout": {
+    "background": "white",
+    "placement": "top-left",
+    "margin": 0.1,
+    "fitFraction": 0.6,
+    "visibleProfilePixels": [
+      2160,
+      2880
+    ],
+    "reelPixels": [
+      2160,
+      3840
+    ],
+    "profileImageOrigin": [
+      216,
+      216
+    ],
+    "reelImageOrigin": [
+      216,
+      696
+    ],
+    "imageWidth": 1296
+  },
+  "assetAlt": {
+    "reel.mp4": "A five-second comparison loop on a white vertical background. Yiğit Özen's Versace's Radeau, a brightly coloured painting of a crowded raft beneath a sail, holds for half a second. It fades over two seconds into Théodore Géricault's The Raft of the Medusa. The reference is digitally aligned around the sail and upper figure. It holds for half a second, then fades back over two seconds. The camera remains fixed and there is no audio.",
+    "cover.png": "White cover with Yiğit Özen's colourful raft painting Versace's Radeau placed at the upper left of the visible profile area, with ten-percent margins and a sixty-percent fit box.",
+    "cover-grid.png": "White cover with Yiğit Özen's colourful raft painting Versace's Radeau placed at the upper left of the visible profile area, with ten-percent margins and a sixty-percent fit box.",
+    "cover-reel.png": "White cover with Yiğit Özen's colourful raft painting Versace's Radeau placed at the upper left of the visible profile area, with ten-percent margins and a sixty-percent fit box."
+  },
+  "attachments": [
+    {
+      "file": "cover-grid.png",
+      "label": "Profil kapağı · 2160 × 2880 PNG"
+    },
+    {
+      "file": "cover-reel.png",
+      "label": "Reels kapağı · 2160 × 3840 PNG"
+    }
+  ],
+  "scheduled": false,
+  "videoSha256": "36352c80cd13b13d3b15d6615279db43df4f1f6ecbf8e0f6a768a4a8a9ed16c5"
+}
