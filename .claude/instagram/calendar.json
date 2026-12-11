@@ -10,7 +10,7 @@
  ],
  "window_days": 28,
  "rhythm": "haftada 4: Pazartesi, Çarşamba, Cuma, Cumartesi (Yiğit, 5 Aralık 2026). Rol karışımı playbook.md; her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar paylaşım yok.",
- "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. TAKVİMİN ASLI claude.ai'deki Paylaşım takvimi sayfasıdır (https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR, veritabanı koleksiyonu 'plan', klasör başına bir kayıt). Yiğit orada düzenler, her değişiklik anında kaydedilir. Bu dosya onun kopyasıdır: değiştirmeden önce ArtifactData list (out_dir) ile oku ve `python3 tools/plan_page.py pull <dir>` çalıştır; bir şey değiştirirsen (paylaşıldı, yeni post) önce sayfanın veritabanına yaz, sonra pull et. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir; tarihsiz olanlar sırayla queue'da (Yiğit, 5 ve 11 Aralık 2026).",
+ "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. Yiğit takvimi finder'ın Takvim sekmesinde düzenler (sürükle bırak, sıra, yedek, paylaşıldı ✓, not); her değişiklik bu dosyaya doğrudan commit edilir ('Takvim: …' mesajlı commit'ler). Bu yüzden değiştirmeden önce her zaman en son hâli çek, üstüne yazma. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir; tarihsiz olanlar sırayla queue'da, yedekler spare'de (Yiğit, 5 ve 11 Aralık 2026).",
  "spare": [
   "posts/milan/portal-ticino-details",
   "posts/milan/good-people-helping-bad-ones-thats-why-theyre-bad-too-details",

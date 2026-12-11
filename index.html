@@ -144,38 +144,155 @@ video { width:100%; max-height:70dvh; background:#000; display:block; margin:12p
 pre { white-space:pre-wrap; word-wrap:break-word; background:var(--soft); padding:10px; margin:6px 0 0;
   font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 details summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-/* ---- plan badges, filters and the calendar link card ---- */
-.pl { max-width:760px; }
-.pl h2 { font-size:26px; line-height:1.1; margin:4px 0 8px; letter-spacing:-.01em; }
-.pl p { font-size:15px; margin:0 0 12px; }
-.pl .pl-go { font-size:16px; padding:12px 18px; margin:4px 0 14px; }
-.pl h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin:22px 0 8px; }
-.pl .pl-last, .pl .pl-note { color:var(--muted); font-size:13px; }
-.pl-row { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
-.pl-t { color:inherit; text-decoration:none; font-size:12px; }
-.pl-t .pl-im { display:block; aspect-ratio:4/5; background:var(--soft); overflow:hidden; margin-bottom:4px; }
-.pl-t img { width:100%; height:100%; object-fit:cover; display:block; }
-.pl-t b, .pl-t small { display:block; }
-.pl-t small { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-a.addb { text-decoration:none; color:inherit; }
+/* ---- Takvim (k-): posting days wide, covers on their days, queue beside; phone: day list + bottom bar ---- */
+:root { --ok:#178a45; --bad:#c8352c; --tape:#f6d64a; }
 .chip { border:1px solid var(--line); background:#fff; color:#000; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; white-space:nowrap; }
 .chip.on { background:#000; color:#fff; border-color:#000; }
 .chip[hidden] { display:none; }
 .card .thumb { position:relative; }
 .card .addb { position:absolute; top:5px; right:5px; z-index:3; width:32px; height:32px; border:1px solid #000; background:rgba(255,255,255,.92);
-  font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; color:#000; }
 .card .addb.in { background:#000; color:#fff; font-size:15px; }
 .card .pb { position:absolute; left:5px; bottom:5px; z-index:2; background:#000; color:#fff; font-size:11px; padding:1px 6px; }
 .card .pb.q { background:#fff; color:#000; border:1px solid #000; }
 .card .pb.s { background:#eee; color:#555; }
-.card .pb.miss { background:#c0392b; }
+.card .pb.miss { background:var(--bad); }
 .hidn { grid-column:1 / -1; font-size:12px; color:var(--muted); }
 .hidn a { color:inherit; }
 .planrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 0; font-size:13px; }
-@media (max-width:700px) {           /* phone: tabs in one scrolling row */
+.k-head { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin:0 0 12px; }
+.k-hr { display:flex; flex-wrap:wrap; gap:6px; }
+.k-hr .btn:disabled { opacity:.35; }
+.k-stat { font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.k-stat.k-s-ok { color:var(--ok); }
+.k-stat.k-s-nokey, .k-stat.k-s-badkey, .k-stat.k-s-err { color:var(--bad); font-weight:600; }
+.k-stat .btn { font-weight:400; }
+.k-app { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; align-items:start; }
+.k-cal { min-width:0; }
+.k-pastbar { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 12px; border:1px dashed var(--line); margin-bottom:14px; font-size:13px; color:var(--muted); }
+.k-pastbar b { color:var(--fg); font-weight:600; }
+.k-wk { margin-bottom:18px; }
+.k-wkh { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; padding:8px 0 6px; border-top:2px solid var(--fg); }
+.k-wkh b { font-size:17px; }
+.k-rg, .k-cnt { color:var(--muted); font-size:13px; }
+.k-cnt { margin-left:auto; font-variant-numeric:tabular-nums; }
+.k-wn { font-size:13px; color:var(--bad); }
+.k-wk.past .k-wkh { border-top-color:var(--line); }
+.k-grid { display:grid; gap:6px; }
+.k-d { background:#fff; border:1px solid var(--line); padding:6px; display:flex; flex-direction:column; gap:6px; min-height:150px; min-width:0; }
+.k-d.off { background:var(--soft); border-color:transparent; }
+.k-d.past { opacity:.72; }
+.k-d.today { box-shadow:inset 0 4px 0 var(--tape); }
+.k-d.k-over { outline:2px dashed var(--fg); outline-offset:-3px; }
+.k-dh { display:flex; gap:6px; align-items:baseline; font-size:13px; color:var(--muted); }
+.k-dn { font-size:16px; font-weight:600; color:var(--fg); font-variant-numeric:tabular-nums; }
+.k-d.off .k-dn { color:var(--muted); font-weight:500; }
+.k-tag { margin-left:auto; background:var(--tape); color:#141414; font-size:11px; font-weight:600; padding:1px 6px; }
+.k-tile { display:flex; flex-direction:column; gap:3px; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; min-width:0; }
+.k-tile.posted { cursor:pointer; }
+.k-im { position:relative; aspect-ratio:4/5; background:var(--soft); overflow:hidden; }
+.k-im img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.k-tile.planned .k-im { box-shadow:0 0 0 1px var(--line); }
+.k-tile.missed .k-im { box-shadow:0 0 0 2px var(--bad); }
+.k-ok { position:absolute; top:5px; left:5px; width:22px; height:22px; border-radius:50%; background:var(--ok); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.k-wdot { position:absolute; top:5px; right:5px; width:20px; height:20px; border-radius:50%; background:var(--bad); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.k-qok { border:0; background:var(--bad); color:#fff; font:inherit; font-size:12px; font-weight:600; padding:6px 4px; width:100%; cursor:pointer; }
+.k-nm { font-size:13px; font-weight:600; line-height:1.2; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.k-kd { font-size:12px; color:var(--muted); }
+.k-tile.posted .k-kd { color:var(--ok); }
+.k-tile.missed .k-kd { color:var(--bad); }
+.k-add { flex:1; min-height:70px; border:1px dashed var(--line); background:transparent; color:var(--muted); display:flex; align-items:center; justify-content:center; font:inherit; font-size:26px; font-weight:300; cursor:pointer; }
+.k-add:hover { border-color:var(--fg); color:var(--fg); }
+.k-more { display:flex; gap:8px; justify-content:center; margin:6px 0 20px; }
+.k-side { position:sticky; top:calc(var(--hh, 120px) + 10px); max-height:calc(100dvh - var(--hh, 120px) - 20px); display:flex; flex-direction:column; border:1px solid var(--line); background:#fff; }
+.k-tabs { display:grid; grid-template-columns:1fr 1fr 1.2fr; border-bottom:1px solid var(--line); }
+.k-tab { border:0; background:transparent; padding:11px 6px; font:inherit; font-size:14px; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; cursor:pointer; }
+.k-tab.on { color:var(--fg); border-bottom-color:var(--fg); }
+.k-tab.k-over { background:var(--soft); outline:2px dashed var(--fg); outline-offset:-3px; }
+.k-bar { display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-bottom:1px solid var(--line); }
+.k-bar input, .k-in { flex:1 1 160px; width:100%; border:1px solid var(--line); background:#fff; padding:8px 10px; font:inherit; font-size:16px; min-height:38px; }
+.k-hint { font-size:12px; color:var(--muted); padding:6px 10px 0; margin:0; }
+.k-list { overflow-y:auto; padding:6px 10px 12px; display:flex; flex-direction:column; gap:4px; flex:1; }
+.k-list.k-over { outline:2px dashed var(--fg); outline-offset:-4px; }
+.k-list.k-insend { box-shadow:inset 0 -3px 0 var(--fg); }
+.k-row { display:flex; gap:10px; align-items:center; padding:5px; border:1px solid transparent; background:#fff; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.k-row:hover { border-color:var(--line); }
+.k-row.k-ins { box-shadow:0 -3px 0 var(--fg); }
+.k-no { width:20px; text-align:right; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; flex:none; }
+.k-th { width:42px; height:52px; flex:none; background:var(--soft); overflow:hidden; }
+.k-th img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.k-tx { flex:1; min-width:0; }
+.k-tx b { display:block; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-tx small { display:block; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-badge { flex:none; font-size:11px; font-weight:600; padding:2px 6px; border:1px solid var(--line); white-space:nowrap; }
+.k-badge.k-good { background:var(--ok); border-color:var(--ok); color:#fff; }
+.k-badge.k-day { background:#000; border-color:#000; color:#fff; }
+.k-empty { color:var(--muted); font-size:14px; padding:16px 4px; }
+.k-mbar { display:none; }
+.k-scrim { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:40; }
+.k-msheet { position:fixed; left:0; right:0; bottom:0; z-index:41; max-height:82dvh; background:#fff; border-top:1px solid var(--line); display:flex; flex-direction:column; padding-bottom:env(safe-area-inset-bottom,0px); }
+.k-drawer { position:fixed; top:0; right:0; bottom:0; width:min(440px,100%); background:#fff; border-left:1px solid var(--line); z-index:42; overflow-y:auto;
+  padding:16px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 18px; box-shadow:-12px 0 30px rgba(0,0,0,.12); }
+.k-dtop { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+.k-x { border:1px solid var(--line); background:#fff; width:40px; height:40px; font-size:20px; cursor:pointer; flex:none; }
+.k-h2 { margin:0; font-size:20px; line-height:1.15; }
+.k-dpost { display:grid; grid-template-columns:120px minmax(0,1fr); gap:14px; align-items:start; }
+.k-dpost .k-im { width:120px; }
+.k-dpost h2 { font-size:22px; line-height:1.1; margin:0; }
+.k-meta { margin:6px 0 0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.k-where { margin:8px 0 0; font-weight:600; font-size:14px; }
+.k-where.k-good { color:var(--ok); } .k-where.k-bad { color:var(--bad); }
+.k-warnl { margin:8px 0 0; color:var(--bad); font-size:13px; }
+.k-drawer h3 { font-size:13px; font-weight:600; margin:18px 0 8px; color:var(--muted); text-transform:none; letter-spacing:0; }
+.k-big { display:block; width:100%; min-height:46px; font-size:15px; margin-top:12px; text-align:center; }
+.k-big.k-good { background:var(--ok); border-color:var(--ok); color:#fff; }
+.k-chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:6px; }
+.k-dc { display:flex; gap:6px; align-items:center; border:1px solid var(--line); background:#fff; padding:5px; text-align:left; min-height:46px; font:inherit; cursor:pointer; }
+.k-dc:hover { border-color:var(--fg); }
+.k-dc img, .k-dc .k-e { width:24px; height:30px; object-fit:cover; flex:none; background:var(--soft); display:block; }
+.k-dc b { display:block; font-size:13px; }
+.k-dc small { display:block; font-size:11px; color:var(--muted); }
+.k-dc.cur { border:2px solid var(--fg); }
+.k-dc:disabled { opacity:.4; cursor:default; }
+.k-acts { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.k-acts .btn { min-height:42px; }
+.k-danger { color:var(--bad); border-color:var(--bad); }
+.k-fld { display:block; font-size:13px; color:var(--muted); margin-top:12px; }
+.k-fld input, .k-fld textarea { display:block; width:100%; margin-top:4px; border:1px solid var(--line); background:#fff; padding:9px 10px; font:inherit; font-size:16px; color:var(--fg); }
+.k-steps { padding-left:20px; font-size:14px; } .k-steps li { margin:6px 0; }
+.k-toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:60; display:flex; gap:12px; align-items:center;
+  background:#000; color:#fff; padding:10px 14px; font-size:14px; max-width:calc(100vw - 32px); }
+.k-toast button { border:1px solid #fff; background:transparent; color:#fff; padding:5px 10px; font:inherit; font-size:13px; cursor:pointer; }
+.k-ghost { position:fixed; z-index:70; pointer-events:none; width:120px; opacity:.92; box-shadow:0 10px 26px rgba(0,0,0,.28); background:#fff; padding:4px; transform:rotate(-2deg); }
+.k-ghost b { display:block; font-size:12px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-dragging { opacity:.35; }
+[hidden] { display:none !important; }
+@media (max-width:1000px) {
+  .k-app { grid-template-columns:minmax(0,1fr); }
+  .k-side { display:none; }
+  body.k-on .k-mbar { display:grid; grid-template-columns:1fr 1fr 1.2fr; position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--line);
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); gap:8px; }
+  .k-mbar button { border:1px solid #000; background:#fff; min-height:42px; font:inherit; font-size:14px; font-weight:600; }
+  body.k-on main { padding-bottom:90px; }
+  .k-toast { bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+}
+@media (max-width:700px) {           /* phone: tabs in one scrolling row; the calendar as a list of days */
   #tabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -16px; padding:0 16px; }
   #tabs::-webkit-scrollbar { display:none; }
   #tabs .tab { flex:none; }
+  .k-grid { display:flex !important; flex-direction:column; gap:4px; }
+  .k-d { flex-direction:row; align-items:center; min-height:0; padding:6px 8px; gap:10px; }
+  .k-d.off.vacant, .k-d.past.vacant { display:none; }
+  .k-dh { flex-direction:column; align-items:flex-start; gap:0; width:54px; flex:none; }
+  .k-tag { margin-left:0; margin-top:2px; }
+  .k-tile { flex-direction:row; align-items:center; gap:10px; flex:1; }
+  .k-tile .k-im { width:52px; flex:none; }
+  .k-txt { flex:1; min-width:0; }
+  .k-qok { width:auto; margin-left:auto; flex:none; padding:9px 10px; }
+  .k-add { min-height:54px; font-size:15px; justify-content:flex-start; padding:0 12px; }
+  .k-add span::after { content:" ekle"; }
+  .k-dpost { grid-template-columns:88px minmax(0,1fr); } .k-dpost .k-im { width:88px; }
+  .k-drawer { top:auto; left:0; width:100%; max-height:90dvh; border-left:0; border-top:1px solid var(--line); box-shadow:0 -12px 30px rgba(0,0,0,.15); }
 }
 .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg);
   padding:8px 14px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
@@ -191,6 +308,11 @@ a.addb { text-decoration:none; color:inherit; }
 </header>
 <main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>Sonuç yok.</div></main>
 <dialog id="dlg"><div class="view" id="view"></div></dialog>
+<nav class="k-mbar" id="kmbar"><button data-m="queue">Sıra <span></span></button><button data-m="spare">Yedek</button><button data-m="all">Tüm postlar</button></nav>
+<div class="k-scrim" id="kscrim" hidden></div>
+<div class="k-msheet" id="kmsheet" hidden></div>
+<aside class="k-drawer" id="kdrawer" hidden aria-label="Takvim"><div id="kdv"></div></aside>
+<div class="k-toast" id="ktoast" hidden><span id="ktmsg"></span><button id="ktundo" hidden>Geri al</button></div>
 
 <div class="toast" id="toast"></div>
 <script>
@@ -272,39 +394,121 @@ function status(d) {
   if (diff === 1) return ["", "yarın"];
   return ["", diff + " gün"];
 }
-// ===== Plan (read-only here) =====
-// The calendar is edited on its own claude.ai page (PLAN_URL): drag and drop, queue, spares, past
-// weeks, "posted"; every change saves there at once. calendar.json is its copy, synced by the agents
-// (tools/plan_page.py pull); this site shows it as plan badges, checks and the Feed, and links to the page.
-const PLAN_URL = "https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR";
-let CAL = {"timezone": "Europe/Paris", "start": "2026-11-11", "week1_monday": "2026-11-09", "days": ["Pzt", "Çrş", "Cum", "Cmt"], "window_days": 28, "rhythm": "haftada 4: Pazartesi, Çarşamba, Cuma, Cumartesi (Yiğit, 5 Aralık 2026). Rol karışımı playbook.md; her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar paylaşım yok.", "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. TAKVİMİN ASLI claude.ai'deki Paylaşım takvimi sayfasıdır (https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR, veritabanı koleksiyonu 'plan', klasör başına bir kayıt). Yiğit orada düzenler, her değişiklik anında kaydedilir. Bu dosya onun kopyasıdır: değiştirmeden önce ArtifactData list (out_dir) ile oku ve `python3 tools/plan_page.py pull <dir>` çalıştır; bir şey değiştirirsen (paylaşıldı, yeni post) önce sayfanın veritabanına yaz, sonra pull et. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir; tarihsiz olanlar sırayla queue'da (Yiğit, 5 ve 11 Aralık 2026).", "spare": ["posts/milan/portal-ticino-details", "posts/milan/good-people-helping-bad-ones-thats-why-theyre-bad-too-details", "posts/milan/century-of-0-1-transhumanism-details", "posts/milan/q1b3l3-igfluencer-details", "posts/milan/caprocorn-sister-war-plague-earthquake-details", "posts/milan/viperella-details", "posts/details/sept-neuf", "posts/details/angora-mergvs", "posts/details/gxd-is-afk-we-banned-it", "posts/details/painstaking", "posts/kopstal/sept-neuf-footage", "posts/kopstal/7-fam-board-game-footage", "posts/kopstal/gary-grills-cooper-process", "posts/editorial/chairs", "posts/kopstal/7-fam-board-game-process", "posts/process-carousel/painstaking", "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details", "posts/kopstal/s-t-lop-details"], "posts": [{"date": "2026-11-11", "day": "Çrş", "time": "19:00", "week": 1, "kind": "reel-detay", "folder": "posts/kopstal/angora-mergvs-details", "work": "angora-mergvs", "note": "paylaşıldı · ana hesaptan Story", "status": "posted"}, {"date": "2026-11-12", "day": "Per", "time": "19:00", "week": 1, "kind": "reel-kayıt", "folder": "posts/milan/viperella-footage", "work": "viperella", "note": "paylaşıldı", "status": "posted"}, {"date": "2026-11-13", "day": "Cum", "time": "19:00", "week": 1, "kind": "tek", "folder": "posts/single/penguin-is-not-a-friend-only-a-sinner", "work": "penguin-is-not-a-friend-only-a-sinner", "note": "paylaşıldı (iki sayfa: kapak + resim)", "status": "posted"}, {"date": "2026-11-16", "day": "Pzt", "time": "19:00", "week": 2, "kind": "reel-detay", "folder": "posts/kopstal/gxd-is-afk-we-banned-it-details", "work": "gxd-is-afk-we-banned-it", "note": "paylaşıldı: gxd B (reel-B-baslik.mp4, büyük başlık + Laura sesi) · ana hesaptan Story · 431 görüntülenme, atlama %79,8", "status": "posted"}, {"date": "2026-11-18", "day": "Çrş", "time": "19:00", "week": 2, "kind": "carousel-editorial", "folder": "posts/editorial/birds", "work": "birds", "note": "paylaşıldı · editoryel · 247 görüntülenme", "status": "posted"}, {"date": "2026-11-19", "day": "Per", "time": "19:00", "week": 2, "kind": "reel-portfolyo", "folder": "posts/portfolio/details-book-stacked", "work": "details-book", "note": "paylaşıldı · portfolyo: details kitabı · 182 görüntülenme, paylaşım oranı %4,5 (en yüksek)", "status": "posted"}, {"date": "2026-11-21", "day": "Cmt", "time": "19:00", "week": 2, "kind": "carousel-detay", "folder": "posts/details/kreatine-klaude-kettlebell", "work": "kreatine-klaude-kettlebell", "note": "paylaşıldı · kesintisiz detay şeridi · ana hesaptan paylaşıldı · 325 görüntülenme, 8 profil ziyareti, 1 takip", "status": "posted"}, {"date": "2026-11-23", "day": "Pzt", "time": "", "week": 3, "kind": "reel-detay", "folder": "posts/montage/virgil-barricade-studio", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşılmadı. 23 Kasım gönderi altında yazıyor. Ana hesap Story’sinde paylaşılmadı. Insights, Stories kaynaklı görüntülemeyi %9,1 olarak gösteriyor.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-11-25", "day": "Çrş", "time": "", "week": 3, "kind": "carousel-detay", "folder": "posts/single/sept-neuf", "work": "sept-neuf", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. İki kartlı carousel. 25 Kasım, gönderideki “6 days ago” etiketi ve Instagram zaman grafiğinin başlangıcıyla eşleşiyor. 18 + 11 kart beğenmesi. Gönderi toplamı 31.", "status": "posted"}, {"date": "2026-11-27", "day": "Cum", "time": "", "week": 3, "kind": "reel-model", "folder": "posts/kopstal/angora-mergvs-model", "work": "angora-mergvs", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. 3D model Reel’i. 27 Kasım, gönderideki “4 days ago” etiketi ve Instagram zaman grafiğinin başlangıcıyla eşleşiyor. Kayıtta yalnızca 13–17 ve 18–24 yaş satırlarının değerleri görünüyor. Ülke ve cinsiyet sekmeleri açılmıyor.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-11-30", "day": "Pzt", "time": "", "week": 4, "kind": "reel-süreç", "folder": "posts/kopstal/gxd-is-afk-we-banned-it-process", "work": "gxd-is-afk-we-banned-it", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. 30 Kasım tarihi, 1 Aralık ekran kaydındaki “20 hours ago” etiketinden. Gönderi üstünde 506, Insights özetinde 507 görüntüleme. Arşivde aynı aşamaları gösteren 16 sn süreç versiyonu var; yayımlanan Reel’in tutma grafiği 11 sn.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-01", "day": "Sal", "time": "", "week": 4, "kind": "reel-süreç", "folder": "posts/kopstal/gary-grills-cooper-stop-motion", "work": "gary-grills-cooper", "note": "Paylaşıldı · 13 bölgenin oluşumunu gösteren stop motion Reel.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-03", "day": "Per", "time": "18:35", "week": 4, "kind": "carousel-detay", "folder": "posts/single/7-fam-board-game", "work": "7-fam-board-game", "note": "Instagram’da doğrulandı. Paylaşılan carousel bu klasördeki iki karelik hazırlıktan farklı.", "status": "posted", "url": "https://www.instagram.com/p/DgfrbOyEbT7/", "same_file": false}, {"date": "2026-12-04", "day": "Cum", "time": "", "week": 4, "kind": "reel-ışık", "folder": "posts/milan/cellular-spleens-light-study", "work": "cellular-spleens", "note": "Paylaşıldı (Yiğit, 5 Aralık). Milano arşivi · 2020 · ışık etüdü. Planlanan Morbid Forebodings karuseli paylaşılmadı, sıraya döndü.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-07", "day": "Pzt", "time": "", "week": 5, "kind": "reel", "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape", "work": "morbid-forebodings-triggered-by-childish-landscape", "note": "Paylaşıldı (Yiğit, 11 Aralık): Pazartesi 7 Aralık, Instagram'da Reel olarak. Milano arşivi · 2019 · acrylic on grey carton · 80 × 73 cm.", "video": "video.mp4", "status": "posted"}, {"date": "2026-12-09", "day": "Çrş", "time": "", "week": 5, "kind": "tek", "folder": "posts/single/rorrim-futura", "work": "rorrim-futura", "note": "Paylaşıldı (Yiğit, 11 Aralık): Çarşamba 9 Aralık, müzikli (Bernard Herrmann, Marnie). 2026 · acrylic on canvas · 100 × 80 cm · Bodrum.", "status": "posted"}, {"date": "2026-12-11", "day": "Cum", "time": "19:00", "week": 5, "kind": "tek", "folder": "posts/single/gary-grills-cooper", "work": "gary-grills-cooper", "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."}], "queue": [{"kind": "reel-detay", "folder": "posts/milan/cellular-spleens-r1-kisa", "work": "cellular-spleens", "note": "Haftanın arşiv eseri (2020). Playbook R1 kısa: 5,5 sn, Barricade gömülü, resim müzikteki aradan sonraki ilk vurguda (3,00 sn). Story yok: R1 kısanın keşfini temiz ölçmek için (ilk test). Alternatif: posts/single/cellular-spleens (P1).", "video": "reel.mp4", "status": "ready"}, {"kind": "reel-süreç", "folder": "posts/kopstal/walls-of-perception-process", "work": "walls-of-perception", "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"}, {"kind": "reel-detay", "folder": "posts/montage/kopstal", "work": "kopstal", "note": "Playbook R1 uzun: Kopstal montajı (8 eser, 12,4 sn, Barricade gömülü, 20 detaylık tam ekran mozaik). Rol tepki. Ana hesaptan Story.", "video": "reel.mp4"}, {"kind": "carousel-detay", "folder": "posts/details/walls-of-perception", "work": "walls-of-perception", "note": "2026 detay carousel"}, {"kind": "reel-süreç", "folder": "posts/kopstal/articulo-attack-on-mandarin-process", "work": "articulo-attack-on-mandarin", "note": "2026 süreç reel'i."}, {"kind": "reel-süreç", "folder": "posts/kopstal/angora-mergvs-process", "work": "angora-mergvs", "note": "2026 süreç reel’i (19 sn). 27 Kasım’da yayımlanan 3D model Reel’inden ayrı kurgu."}, {"kind": "reel-detay", "folder": "posts/kopstal/painstaking-details", "work": "painstaking", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-editorial", "folder": "posts/editorial/crossed-eyes", "work": "crossed-eyes", "note": "editoryel"}, {"kind": "reel-süreç", "folder": "posts/kopstal/sept-neuf-process", "work": "sept-neuf", "note": "2026 süreç reel'i."}, {"kind": "reel-süreç", "folder": "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-process", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "2026 süreç reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/gary-grills-cooper-details", "work": "gary-grills-cooper", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-detay", "folder": "posts/details/s-t-lop", "work": "s-t-lop", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/kopstal/walls-of-perception-details", "work": "walls-of-perception", "note": "2026 detay reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/7-fam-board-game-details", "work": "7-fam-board-game", "note": "2026 detay reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/sept-neuf-details", "work": "sept-neuf", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-editorial", "folder": "posts/editorial/shoes", "work": "shoes", "note": "editoryel"}, {"kind": "reel-detay", "folder": "posts/kopstal/articulo-attack-on-mandarin-details", "work": "articulo-attack-on-mandarin", "note": "2026 detay reel'i. Son 2026 reel'i; Ocak'ta Pzt ve Per için yeni içerik gerekir."}, {"kind": "reel-detay", "folder": "posts/milan/cute-but-unemployed-cartoon-figure-details", "work": "cute-but-unemployed-cartoon-figure", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/virgil-on-virtual-cage-final-final-finalv9", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/baby-rights-101-details", "work": "baby-rights-101", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-editorial", "folder": "posts/editorial/platforms", "work": "platforms", "note": "editoryel"}, {"kind": "reel-detay", "folder": "posts/milan/ciao-capo-sono-squalo-details", "work": "ciao-capo-sono-squalo", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/articulo-attack-on-mandarin", "work": "articulo-attack-on-mandarin", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/cellular-spleens-details", "work": "cellular-spleens", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/gary-grills-cooper", "work": "gary-grills-cooper", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/guarding-holy-mountains-from-malice-details", "work": "guarding-holy-mountains-from-malice", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/7-fam-board-game", "work": "7-fam-board-game", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/the-family-dinner-after-a-night-in-jail-details", "work": "the-family-dinner-after-a-night-in-jail", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/duality-of-the-angelic-summarization-details", "work": "duality-of-the-angelic-summarization", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire-details", "work": "when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/sin-over-black-matter-details", "work": "sin-over-black-matter", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/amor-cathedra-details", "work": "amor-cathedra", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair-details", "work": "victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape-details", "work": "morbid-forebodings-triggered-by-childish-landscape", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/wings-of-abyss-details", "work": "wings-of-abyss", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic-details", "work": "how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-kayıt", "folder": "posts/milan/caprocorn-sister-war-plague-earthquake-footage", "work": "caprocorn-sister-war-plague-earthquake", "note": "arşiv günü (2019–2020), haftada bir · boyama kaydı: paylaşmadan önce kaliteye bakılmalı"}, {"kind": "reel-detay", "folder": "posts/milan/the-assassination-of-the-crow-details", "work": "the-assassination-of-the-crow", "note": "arşiv günü (2019–2020), haftada bir · Yiğit: yakın zamanda paylaşılmayacak, en sonda"}], "tasks": [{"date": "2026-11-23", "text": "Virgil müzikli V4 Reel yayımlandı. Ana hesaptan repost edildi. Ana hesap Story’sinde paylaşılmadı.", "short": "Virgil hazır · Story, yorumlar"}, {"date": "2026-11-24", "text": "20 dk yorum turu (ressamlar) · 3 ressama Collab teklifi (taslakları ajan yazar)", "short": "yorum turu, Collab"}, {"date": "2026-11-27", "text": "10 dk telefon çekimi, dikey: tuvalde fırça 5–10 sn, tuvalin yanında ölçek, kitap elde", "short": "telefon çekimi"}, {"date": "2026-11-29", "short": "1 Aralık istatistikleri", "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."}, {"date": "2026-12-07", "short": "cellular spleens hazır", "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."}, {"date": "2026-12-11", "short": "haftalık ölçüm", "text": "Paylaşıldıktan 24 ve 72 saat sonra Cellular Spleens (R1 kısa) ile Walls of Perception (R2) keşif verilerini karşılaştır."}, {"date": "2027-01-04", "short": "yeni içerik lazım", "text": "2026 reel'leri 31 Aralık'ta bitiyor. Ocak'ta Pzt ve Per için yeni içerik: yeni resim, yeni çekim ya da yeni kesim."}], "spare_notes": {"posts/process-carousel/painstaking": "1 Aralık haftalık planıyla 2026-12-04 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/7-fam-board-game-process": "1 Aralık haftalık planıyla 2026-12-03 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/7-fam-board-game-footage": "Kayıt kalitesi düşük (Yiğit, 23 Kasım). Yakında paylaşılmaz; profil oturunca belki.", "posts/kopstal/gary-grills-cooper-process": "23 Kasım slotu kullanıcının seçtiği Virgil müzikli V4 montajına ayrıldı. Gary süreç videosu korunuyor; yeni tarih atanmadı.", "posts/kopstal/sept-neuf-footage": "Kayıt kalitesi düşük (Yiğit).", "posts/editorial/chairs": "1 Aralık haftalık planıyla 2026-12-02 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details": "1 Aralık haftalık planıyla 2026-12-05 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/s-t-lop-details": "1 Aralık haftalık planıyla 2026-12-07 tarihinden alındı; yeni tarih atanmadı."}};
+// ===== Takvim: edited right here, saved to calendar.json on GitHub =====
+// Each change shows at once and is written a moment later: the newest calendar.json is read, the
+// change is applied on top of it (so edits made elsewhere meanwhile stay) and committed. A device
+// saves with a GitHub key entered once; without one, changes wait on that device until it is given.
+let CAL = {"timezone": "Europe/Paris", "start": "2026-11-11", "week1_monday": "2026-11-09", "days": ["Pzt", "Çrş", "Cum", "Cmt"], "window_days": 28, "rhythm": "haftada 4: Pazartesi, Çarşamba, Cuma, Cumartesi (Yiğit, 5 Aralık 2026). Rol karışımı playbook.md; her hafta 1 adet 2019–2020 eseri (Yiğit, 1 Aralık 2026). Düşük kaliteli boyama kayıtları (7 fam, sept neuf) takvimde yok. Pazar paylaşım yok.", "note": "Kurallar: .claude/instagram/voice.md, gerekçe: .claude/instagram/plan.md. Yiğit takvimi finder'ın Takvim sekmesinde düzenler (sürükle bırak, sıra, yedek, paylaşıldı ✓, not); her değişiklik bu dosyaya doğrudan commit edilir ('Takvim: …' mesajlı commit'ler). Bu yüzden değiştirmeden önce her zaman en son hâli çek, üstüne yazma. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir; tarihsiz olanlar sırayla queue'da, yedekler spare'de (Yiğit, 5 ve 11 Aralık 2026).", "spare": ["posts/milan/portal-ticino-details", "posts/milan/good-people-helping-bad-ones-thats-why-theyre-bad-too-details", "posts/milan/century-of-0-1-transhumanism-details", "posts/milan/q1b3l3-igfluencer-details", "posts/milan/caprocorn-sister-war-plague-earthquake-details", "posts/milan/viperella-details", "posts/details/sept-neuf", "posts/details/angora-mergvs", "posts/details/gxd-is-afk-we-banned-it", "posts/details/painstaking", "posts/kopstal/sept-neuf-footage", "posts/kopstal/7-fam-board-game-footage", "posts/kopstal/gary-grills-cooper-process", "posts/editorial/chairs", "posts/kopstal/7-fam-board-game-process", "posts/process-carousel/painstaking", "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details", "posts/kopstal/s-t-lop-details"], "posts": [{"date": "2026-11-11", "day": "Çrş", "time": "19:00", "week": 1, "kind": "reel-detay", "folder": "posts/kopstal/angora-mergvs-details", "work": "angora-mergvs", "note": "paylaşıldı · ana hesaptan Story", "status": "posted"}, {"date": "2026-11-12", "day": "Per", "time": "19:00", "week": 1, "kind": "reel-kayıt", "folder": "posts/milan/viperella-footage", "work": "viperella", "note": "paylaşıldı", "status": "posted"}, {"date": "2026-11-13", "day": "Cum", "time": "19:00", "week": 1, "kind": "tek", "folder": "posts/single/penguin-is-not-a-friend-only-a-sinner", "work": "penguin-is-not-a-friend-only-a-sinner", "note": "paylaşıldı (iki sayfa: kapak + resim)", "status": "posted"}, {"date": "2026-11-16", "day": "Pzt", "time": "19:00", "week": 2, "kind": "reel-detay", "folder": "posts/kopstal/gxd-is-afk-we-banned-it-details", "work": "gxd-is-afk-we-banned-it", "note": "paylaşıldı: gxd B (reel-B-baslik.mp4, büyük başlık + Laura sesi) · ana hesaptan Story · 431 görüntülenme, atlama %79,8", "status": "posted"}, {"date": "2026-11-18", "day": "Çrş", "time": "19:00", "week": 2, "kind": "carousel-editorial", "folder": "posts/editorial/birds", "work": "birds", "note": "paylaşıldı · editoryel · 247 görüntülenme", "status": "posted"}, {"date": "2026-11-19", "day": "Per", "time": "19:00", "week": 2, "kind": "reel-portfolyo", "folder": "posts/portfolio/details-book-stacked", "work": "details-book", "note": "paylaşıldı · portfolyo: details kitabı · 182 görüntülenme, paylaşım oranı %4,5 (en yüksek)", "status": "posted"}, {"date": "2026-11-21", "day": "Cmt", "time": "19:00", "week": 2, "kind": "carousel-detay", "folder": "posts/details/kreatine-klaude-kettlebell", "work": "kreatine-klaude-kettlebell", "note": "paylaşıldı · kesintisiz detay şeridi · ana hesaptan paylaşıldı · 325 görüntülenme, 8 profil ziyareti, 1 takip", "status": "posted"}, {"date": "2026-11-23", "day": "Pzt", "time": "", "week": 3, "kind": "reel-detay", "folder": "posts/montage/virgil-barricade-studio", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşılmadı. 23 Kasım gönderi altında yazıyor. Ana hesap Story’sinde paylaşılmadı. Insights, Stories kaynaklı görüntülemeyi %9,1 olarak gösteriyor.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-11-25", "day": "Çrş", "time": "", "week": 3, "kind": "carousel-detay", "folder": "posts/single/sept-neuf", "work": "sept-neuf", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. İki kartlı carousel. 25 Kasım, gönderideki “6 days ago” etiketi ve Instagram zaman grafiğinin başlangıcıyla eşleşiyor. 18 + 11 kart beğenmesi. Gönderi toplamı 31.", "status": "posted"}, {"date": "2026-11-27", "day": "Cum", "time": "", "week": 3, "kind": "reel-model", "folder": "posts/kopstal/angora-mergvs-model", "work": "angora-mergvs", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. 3D model Reel’i. 27 Kasım, gönderideki “4 days ago” etiketi ve Instagram zaman grafiğinin başlangıcıyla eşleşiyor. Kayıtta yalnızca 13–17 ve 18–24 yaş satırlarının değerleri görünüyor. Ülke ve cinsiyet sekmeleri açılmıyor.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-11-30", "day": "Pzt", "time": "", "week": 4, "kind": "reel-süreç", "folder": "posts/kopstal/gxd-is-afk-we-banned-it-process", "work": "gxd-is-afk-we-banned-it", "note": "Paylaşıldı · Ana hesaptan repost edildi · Story’de paylaşıldı. 30 Kasım tarihi, 1 Aralık ekran kaydındaki “20 hours ago” etiketinden. Gönderi üstünde 506, Insights özetinde 507 görüntüleme. Arşivde aynı aşamaları gösteren 16 sn süreç versiyonu var; yayımlanan Reel’in tutma grafiği 11 sn.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-01", "day": "Sal", "time": "", "week": 4, "kind": "reel-süreç", "folder": "posts/kopstal/gary-grills-cooper-stop-motion", "work": "gary-grills-cooper", "note": "Paylaşıldı · 13 bölgenin oluşumunu gösteren stop motion Reel.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-03", "day": "Per", "time": "18:35", "week": 4, "kind": "carousel-detay", "folder": "posts/single/7-fam-board-game", "work": "7-fam-board-game", "note": "Instagram’da doğrulandı. Paylaşılan carousel bu klasördeki iki karelik hazırlıktan farklı.", "status": "posted", "url": "https://www.instagram.com/p/DgfrbOyEbT7/", "same_file": false}, {"date": "2026-12-04", "day": "Cum", "time": "", "week": 4, "kind": "reel-ışık", "folder": "posts/milan/cellular-spleens-light-study", "work": "cellular-spleens", "note": "Paylaşıldı (Yiğit, 5 Aralık). Milano arşivi · 2020 · ışık etüdü. Planlanan Morbid Forebodings karuseli paylaşılmadı, sıraya döndü.", "video": "reel.mp4", "status": "posted"}, {"date": "2026-12-07", "day": "Pzt", "time": "", "week": 5, "kind": "reel", "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape", "work": "morbid-forebodings-triggered-by-childish-landscape", "note": "Paylaşıldı (Yiğit, 11 Aralık): Pazartesi 7 Aralık, Instagram'da Reel olarak. Milano arşivi · 2019 · acrylic on grey carton · 80 × 73 cm.", "video": "video.mp4", "status": "posted"}, {"date": "2026-12-09", "day": "Çrş", "time": "", "week": 5, "kind": "tek", "folder": "posts/single/rorrim-futura", "work": "rorrim-futura", "note": "Paylaşıldı (Yiğit, 11 Aralık): Çarşamba 9 Aralık, müzikli (Bernard Herrmann, Marnie). 2026 · acrylic on canvas · 100 × 80 cm · Bodrum.", "status": "posted"}, {"date": "2026-12-11", "day": "Cum", "time": "19:00", "week": 5, "kind": "tek", "folder": "posts/single/gary-grills-cooper", "work": "gary-grills-cooper", "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."}], "queue": [{"kind": "reel-detay", "folder": "posts/milan/cellular-spleens-r1-kisa", "work": "cellular-spleens", "note": "Haftanın arşiv eseri (2020). Playbook R1 kısa: 5,5 sn, Barricade gömülü, resim müzikteki aradan sonraki ilk vurguda (3,00 sn). Story yok: R1 kısanın keşfini temiz ölçmek için (ilk test). Alternatif: posts/single/cellular-spleens (P1).", "video": "reel.mp4", "status": "ready"}, {"kind": "reel-süreç", "folder": "posts/kopstal/walls-of-perception-process", "work": "walls-of-perception", "note": "Playbook R2 süreç kısa: 11 sn. Rol keşif; Story yok. (11 Aralık'tan alındı.)"}, {"kind": "reel-detay", "folder": "posts/montage/kopstal", "work": "kopstal", "note": "Playbook R1 uzun: Kopstal montajı (8 eser, 12,4 sn, Barricade gömülü, 20 detaylık tam ekran mozaik). Rol tepki. Ana hesaptan Story.", "video": "reel.mp4"}, {"kind": "carousel-detay", "folder": "posts/details/walls-of-perception", "work": "walls-of-perception", "note": "2026 detay carousel"}, {"kind": "reel-süreç", "folder": "posts/kopstal/articulo-attack-on-mandarin-process", "work": "articulo-attack-on-mandarin", "note": "2026 süreç reel'i."}, {"kind": "reel-süreç", "folder": "posts/kopstal/angora-mergvs-process", "work": "angora-mergvs", "note": "2026 süreç reel’i (19 sn). 27 Kasım’da yayımlanan 3D model Reel’inden ayrı kurgu."}, {"kind": "reel-detay", "folder": "posts/kopstal/painstaking-details", "work": "painstaking", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-editorial", "folder": "posts/editorial/crossed-eyes", "work": "crossed-eyes", "note": "editoryel"}, {"kind": "reel-süreç", "folder": "posts/kopstal/sept-neuf-process", "work": "sept-neuf", "note": "2026 süreç reel'i."}, {"kind": "reel-süreç", "folder": "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-process", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "2026 süreç reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/gary-grills-cooper-details", "work": "gary-grills-cooper", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-detay", "folder": "posts/details/s-t-lop", "work": "s-t-lop", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/kopstal/walls-of-perception-details", "work": "walls-of-perception", "note": "2026 detay reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/7-fam-board-game-details", "work": "7-fam-board-game", "note": "2026 detay reel'i."}, {"kind": "reel-detay", "folder": "posts/kopstal/sept-neuf-details", "work": "sept-neuf", "note": "Ana hesaptan Story (postu paylaş + bahsetme)."}, {"kind": "carousel-editorial", "folder": "posts/editorial/shoes", "work": "shoes", "note": "editoryel"}, {"kind": "reel-detay", "folder": "posts/kopstal/articulo-attack-on-mandarin-details", "work": "articulo-attack-on-mandarin", "note": "2026 detay reel'i. Son 2026 reel'i; Ocak'ta Pzt ve Per için yeni içerik gerekir."}, {"kind": "reel-detay", "folder": "posts/milan/cute-but-unemployed-cartoon-figure-details", "work": "cute-but-unemployed-cartoon-figure", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/virgil-on-virtual-cage-final-final-finalv9", "work": "virgil-on-virtual-cage-final-final-finalv9", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/baby-rights-101-details", "work": "baby-rights-101", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-editorial", "folder": "posts/editorial/platforms", "work": "platforms", "note": "editoryel"}, {"kind": "reel-detay", "folder": "posts/milan/ciao-capo-sono-squalo-details", "work": "ciao-capo-sono-squalo", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/articulo-attack-on-mandarin", "work": "articulo-attack-on-mandarin", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/cellular-spleens-details", "work": "cellular-spleens", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/gary-grills-cooper", "work": "gary-grills-cooper", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/guarding-holy-mountains-from-malice-details", "work": "guarding-holy-mountains-from-malice", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "carousel-detay", "folder": "posts/details/7-fam-board-game", "work": "7-fam-board-game", "note": "2026 detay carousel"}, {"kind": "reel-detay", "folder": "posts/milan/the-family-dinner-after-a-night-in-jail-details", "work": "the-family-dinner-after-a-night-in-jail", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/duality-of-the-angelic-summarization-details", "work": "duality-of-the-angelic-summarization", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire-details", "work": "when-the-darkness-surrounds-be-among-those-who-burn-the-great-fire", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/sin-over-black-matter-details", "work": "sin-over-black-matter", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/amor-cathedra-details", "work": "amor-cathedra", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair-details", "work": "victim-psycho-logique-ii-the-peachy-pharaoh-connects-with-the-chair", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/morbid-forebodings-triggered-by-childish-landscape-details", "work": "morbid-forebodings-triggered-by-childish-landscape", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/wings-of-abyss-details", "work": "wings-of-abyss", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-detay", "folder": "posts/milan/how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic-details", "work": "how-to-materialize-your-loneliness-by-using-an-animal-in-somewhere-concrete-or-technologic", "note": "arşiv günü (2019–2020), haftada bir"}, {"kind": "reel-kayıt", "folder": "posts/milan/caprocorn-sister-war-plague-earthquake-footage", "work": "caprocorn-sister-war-plague-earthquake", "note": "arşiv günü (2019–2020), haftada bir · boyama kaydı: paylaşmadan önce kaliteye bakılmalı"}, {"kind": "reel-detay", "folder": "posts/milan/the-assassination-of-the-crow-details", "work": "the-assassination-of-the-crow", "note": "arşiv günü (2019–2020), haftada bir · Yiğit: yakın zamanda paylaşılmayacak, en sonda"}], "tasks": [{"date": "2026-11-23", "text": "Virgil müzikli V4 Reel yayımlandı. Ana hesaptan repost edildi. Ana hesap Story’sinde paylaşılmadı.", "short": "Virgil hazır · Story, yorumlar"}, {"date": "2026-11-24", "text": "20 dk yorum turu (ressamlar) · 3 ressama Collab teklifi (taslakları ajan yazar)", "short": "yorum turu, Collab"}, {"date": "2026-11-27", "text": "10 dk telefon çekimi, dikey: tuvalde fırça 5–10 sn, tuvalin yanında ölçek, kitap elde", "short": "telefon çekimi"}, {"date": "2026-11-29", "short": "1 Aralık istatistikleri", "text": "Virgil ve Angora 3D model Reel’inin 1 Aralık telefon ölçümleri Analytics’e eklendi."}, {"date": "2026-12-07", "short": "cellular spleens hazır", "text": "cellular spleens (2020) R1 kısa hazır: posts/milan/cellular-spleens-r1-kisa. Story yok. 24. ve 72. saatte: atlama, ortalama izleme, Reels sekmesi + Explore, takip."}, {"date": "2026-12-11", "short": "haftalık ölçüm", "text": "Paylaşıldıktan 24 ve 72 saat sonra Cellular Spleens (R1 kısa) ile Walls of Perception (R2) keşif verilerini karşılaştır."}, {"date": "2027-01-04", "short": "yeni içerik lazım", "text": "2026 reel'leri 31 Aralık'ta bitiyor. Ocak'ta Pzt ve Per için yeni içerik: yeni resim, yeni çekim ya da yeni kesim."}], "spare_notes": {"posts/process-carousel/painstaking": "1 Aralık haftalık planıyla 2026-12-04 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/7-fam-board-game-process": "1 Aralık haftalık planıyla 2026-12-03 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/7-fam-board-game-footage": "Kayıt kalitesi düşük (Yiğit, 23 Kasım). Yakında paylaşılmaz; profil oturunca belki.", "posts/kopstal/gary-grills-cooper-process": "23 Kasım slotu kullanıcının seçtiği Virgil müzikli V4 montajına ayrıldı. Gary süreç videosu korunuyor; yeni tarih atanmadı.", "posts/kopstal/sept-neuf-footage": "Kayıt kalitesi düşük (Yiğit).", "posts/editorial/chairs": "1 Aralık haftalık planıyla 2026-12-02 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details": "1 Aralık haftalık planıyla 2026-12-05 tarihinden alındı; yeni tarih atanmadı.", "posts/kopstal/s-t-lop-details": "1 Aralık haftalık planıyla 2026-12-07 tarihinden alındı; yeni tarih atanmadı."}};
 const GH_FILE = "https://api.github.com/repos/decentralize-dfw/insta.art/contents/.claude/instagram/calendar.json";
 const GH_REF = "claude/friendly-feynman-0pciu5";
-const VIEW_KEY = "insta_art_view";
+const TOKEN_KEY = "insta_art_gh_token", PENDING_KEY = "insta_art_plan_pending", VIEW_KEY = "insta_art_view";
+const KEY_URL = "https://github.com/settings/personal-access-tokens/new?name=insta.art%20takvim&description=Finder%20takvimini%20kaydetmek%20icin&target_name=decentralize-dfw&expires_in=none&contents=write";
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const VIEW = Object.assign({ hidePosted: false, hidePlanned: false }, store.get(VIEW_KEY, {}));
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+const VIEW = Object.assign({ hidePosted: false, hidePlanned: false, past: 0, more: 0, tab: "queue", sideHidePosted: true, sideHidePlanned: false }, store.get(VIEW_KEY, {}));
 const saveView = () => store.set(VIEW_KEY, VIEW);
-const byFolder = f => DATA.find(d => d.path === f && d.group !== "recordings");
-const dowOf = iso => (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7;
-const dayLabel = iso => `${DAYN[dowOf(iso)]} ${+iso.slice(8)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const b64enc = s => { const b = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(t); };
+const escA = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KMON = MONTHS;
+const pad2 = n => String(n).padStart(2, "0");
 const todayIso = () => (NOW || parisParts(new Date())).date;
-const planLink = d => PLAN_URL + "#add-" + d.id;
+const kAdd = (s, n) => { const [y, m, d] = s.split("-").map(Number); const x = new Date(Date.UTC(y, m - 1, d + n)); return `${x.getUTCFullYear()}-${pad2(x.getUTCMonth() + 1)}-${pad2(x.getUTCDate())}`; };
+const dowOf = s => { const [y, m, d] = s.split("-").map(Number); return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7; };
+const mondayOf = s => kAdd(s, -dowOf(s));
+const kDiff = (a, b) => { const p = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 864e5); };
+const dayLabel = s => `${DAYN[dowOf(s)]} ${+s.slice(8)} ${KMON[+s.slice(5, 7) - 1]}`;
+const dShort = s => `${DAYN[dowOf(s)]} ${+s.slice(8)}`;
+const kRange = m => { const e = kAdd(m, 6); return `${+m.slice(8)}${m.slice(5, 7) === e.slice(5, 7) ? "" : " " + KMON[+m.slice(5, 7) - 1]} – ${+e.slice(8)} ${KMON[+e.slice(5, 7) - 1]}`; };
+const SLOTS = () => CAL.days || ["Pzt", "Çrş", "Cum", "Cmt"];
+const isSlot = s => SLOTS().includes(DAYN[dowOf(s)]);
+const byFolder = f => DATA.find(d => d.path === f && d.group !== "recordings");
 const AN_POSTED = Object.fromEntries((AN.posts || []).filter(p => p.folder).map(p =>
   [p.folder, { date: p.date, url: p.url || "", video: p.video || "", other: p.same_file === false }]));
+const yearOf = d => { const m = (d.caption || "").split("\n")[1]; const y = m && m.match(/\b(19|20)\d{2}\b/); return y ? +y[0] : 0; };
+const CATALOG = DATA.filter(d => d.group !== "recordings" && d.group !== "playbook");
+function item(f) {
+  const d = byFolder(f);
+  return d ? { f, id: d.id, t: d.title, th: d.thumb || "", k: d.kind, y: yearOf(d), w: d.work || "", n: (d.slides || []).length, v: (d.videos || []).length > 0, ap: (AN_POSTED[f] || {}).date || "" }
+    : { f, id: f.replace(/\//g, "-"), t: f.split("/").pop(), th: "", k: "", y: 0, w: "", n: 0, v: false, ap: "" };
+}
+
+// ---- calendar.json <-> one entry per post (at: day | posted | queue | spare) ----
+const DATED = ["date", "day", "time", "week"];
+const ORDER = ["date", "day", "time", "week", "kind", "folder", "work", "note", "video", "status", "url", "same_file"];
+const ordered = e => Object.fromEntries(Object.keys(e).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99)).map(k => [k, e[k]]));
+function toDocs(cal) {
+  const m = new Map();
+  for (const p of cal.posts || []) {
+    const { day, week, status, ...r } = p;
+    m.set(p.folder, { ...r, at: status === "posted" ? "posted" : "day", ...(status === "ready" ? { ready: true } : {}) });
+  }
+  (cal.queue || []).forEach((q, i) => { const { date, day, time, week, status, ...r } = q; m.set(q.folder, { ...r, at: "queue", order: (i + 1) * 1000, ...(status === "ready" ? { ready: true } : {}) }); });
+  const notes = cal.spare_notes || {};
+  (cal.spare || []).forEach((f, i) => m.set(f, { folder: f, at: "spare", order: (i + 1) * 1000, ...(notes[f] ? { note: notes[f] } : {}) }));
+  return m;
+}
+function fromDocs(m, cal) {
+  const w1 = cal.week1_monday || "2026-11-09";
+  const posts = [], queue = [], spare = [], notes = {};
+  for (const e of m.values()) {
+    const { at, order, ready, t, ...r } = e;
+    if (at === "day" || at === "posted") {
+      const p = { ...r, day: DAYN[dowOf(r.date)], time: r.time != null ? r.time : (at === "day" ? "19:00" : ""), week: Math.floor(kDiff(w1, r.date) / 7) + 1 };
+      if (at === "posted") p.status = "posted"; else if (ready) p.status = "ready";
+      posts.push(ordered(p));
+    } else if (at === "queue") {
+      const { date, time, url, ...q } = r; if (ready) q.status = "ready";
+      queue.push([order || 0, ordered(q)]);
+    } else if (at === "spare") { spare.push([order || 0, r.folder]); if (r.note) notes[r.folder] = r.note; }
+  }
+  const out = { ...cal };
+  out.posts = posts.sort((a, b) => a.date.localeCompare(b.date));
+  out.queue = queue.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  out.spare = spare.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  out.spare_notes = notes;
+  return out;
+}
+let DOCS = toDocs(CAL);
+let PENDING = store.get(PENDING_KEY, []);           // changes not yet on GitHub: [{label, changes}]
+let SAVE = { state: PENDING.length ? "wait" : "ok", at: "", err: "" }, saveTimer = 0, saving = false;
+const UNDO = [];
+function applyChanges(m, changes) { for (const c of changes) { if (c.data) m.set(c.f, { ...c.data, folder: c.f }); else m.delete(c.f); } }
+if (PENDING.length) { PENDING.forEach(p => applyChanges(DOCS, p.changes)); CAL = fromDocs(DOCS, CAL); }
+
+// ---- reading the plan ----
+const all = () => [...DOCS.values()];
+const entryOf = f => DOCS.get(f);
+const onDay = s => all().filter(e => (e.at === "day" || e.at === "posted") && e.date === s).sort((a, b) => (a.at === "posted" ? 0 : 1) - (b.at === "posted" ? 0 : 1));
+const queueL = () => all().filter(e => e.at === "queue").sort((a, b) => a.order - b.order);
+const spareL = () => all().filter(e => e.at === "spare").sort((a, b) => a.order - b.order);
+const kindOf = e => KIND[e.kind] || e.kind || KIND[guessKind(item(e.folder))] || "";
+function guessKind(it) {
+  const p = it.f || "";
+  if (/light-study/.test(p)) return "reel-ışık";
+  if (/footage/.test(p)) return "reel-kayıt";
+  if (/-model$/.test(p)) return "reel-model";
+  if (p.startsWith("posts/portfolio")) return "reel-portfolyo";
+  if (it.v && it.k !== "carousel") return /process|stop-motion/.test(p) ? "reel-süreç" : "reel-detay";
+  if (p.startsWith("posts/process-carousel")) return "carousel-süreç";
+  if (p.startsWith("posts/editorial") || (p.startsWith("posts/milan") && it.n > 1)) return "carousel-editorial";
+  return it.n > 1 ? "carousel-detay" : "tek";
+}
 function where(f) {
-  const p = (CAL.posts || []).find(x => x.folder === f);
-  if (p) return p.status === "posted" ? { at: "posted", date: p.date, e: p } : p.date < todayIso() ? { at: "missed", date: p.date, e: p } : { at: "day", date: p.date, e: p };
-  const qi = (CAL.queue || []).findIndex(x => x.folder === f);
-  if (qi >= 0) return { at: "queue", i: qi, e: CAL.queue[qi] };
-  if ((CAL.spare || []).includes(f)) return { at: "spare" };
-  return null;
+  const e = entryOf(f);
+  if (!e) return null;
+  if (e.at === "posted") return { at: "posted", date: e.date, e };
+  if (e.at === "day") return { at: e.date < todayIso() ? "missed" : "day", date: e.date, e };
+  if (e.at === "queue") return { at: "queue", i: queueL().indexOf(e), e };
+  return { at: "spare", e };
 }
 function whereText(f) {
-  const w = where(f);
-  if (!w) return "Takvimde yok";
-  return w.at === "posted" ? "Paylaşıldı · " + dayLabel(w.date) : w.at === "missed" ? "Tarihi geçti · " + dayLabel(w.date)
+  const w = where(f), it = item(f);
+  if (!w) return it.ap ? "Paylaşıldı · " + dayLabel(it.ap) : "Takvimde yok";
+  return w.at === "posted" ? "Paylaşıldı · " + dayLabel(w.date) : w.at === "missed" ? dayLabel(w.date) + " günüydü, paylaşıldı mı?"
     : w.at === "day" ? "Takvimde · " + dayLabel(w.date) + " " + (w.e.time || "19:00") : w.at === "queue" ? `Sırada · ${w.i + 1}.` : "Yedekte";
 }
 function planBadge(d) {
@@ -313,7 +517,7 @@ function planBadge(d) {
   return w.at === "queue" ? `<span class="pb q">Sıra ${w.i + 1}</span>` : w.at === "spare" ? '<span class="pb s">Yedek</span>'
     : `<span class="pb${w.at === "missed" ? " miss" : ""}">${esc(dayLabel(w.date))}</span>`;
 }
-function applyPlan() {                                // calendar dates and checks on every post
+function applyPlan() {                                // calendar dates and checks on every post (grid, Feed)
   const by = Object.fromEntries((CAL.posts || []).map(p => [p.folder, p]));
   for (const d of DATA) {
     if (d.group === "recordings") continue;
@@ -327,30 +531,437 @@ function applyPlan() {                                // calendar dates and chec
       : a || null;
   }
 }
-async function refreshCal() {                         // the newest copy on GitHub (public, no key)
+function warnings(weeks) {
+  const w = { f: {}, wk: {} }, td = todayIso(), ds = all().filter(e => e.at === "day" || e.at === "posted");
+  const key = e => e.work || item(e.folder).w || item(e.folder).t.toLowerCase();
+  for (const a of ds) {
+    if (a.at !== "day" || a.date < td) continue;
+    const twin = ds.find(b => b !== a && key(b) === key(a) && Math.abs(kDiff(b.date, a.date)) <= 6);
+    if (twin) w.f[a.folder] = `Aynı eser ${dayLabel(twin.date)} günü de var`;
+  }
+  for (const m of weeks) {
+    const e = kAdd(m, 6), arch = ds.filter(x => x.date >= m && x.date <= e && item(x.folder).y && item(x.folder).y <= 2020);
+    if (arch.length > 1) w.wk[m] = `${arch.length} arşiv eseri (haftada 1)`;
+  }
+  return w;
+}
+
+// ---- changing the plan: shown at once, saved a moment later ----
+function act(label, changes, isUndo) {
+  const undo = changes.map(c => ({ f: c.f, data: DOCS.get(c.f) ? { ...DOCS.get(c.f) } : null }));
+  applyChanges(DOCS, changes);
+  CAL = fromDocs(DOCS, CAL); applyPlan();
+  PENDING.push({ label, changes }); store.set(PENDING_KEY, PENDING);
+  if (!isUndo) { UNDO.push({ label, undo }); if (UNDO.length > 50) UNDO.shift(); }
+  SAVE.state = "wait"; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1200);
+  kRender(); kToast(isUndo ? "Geri alındı" : label, !isUndo);
+}
+function undo() { const u = UNDO.pop(); if (u) act("Geri al: " + u.label, u.undo, true); }
+const base = f => { const e = entryOf(f); if (e) return { ...e }; const it = item(f), r = { folder: f, kind: guessKind(it) }; if (it.w) r.work = it.w; return r; };
+const undated = e => { const { date, time, url, ...r } = e; return r; };
+const firstOrder = () => { const q = queueL(); return q.length ? q[0].order - 1000 : 1000; };
+const shortT = f => item(f).t.length > 28 ? item(f).t.slice(0, 27) + "…" : item(f).t;
+function place(f, day) {
+  if (day < todayIso()) return kToast("Geçmiş bir güne konmaz");
+  const cur = entryOf(f);
+  if (cur && cur.at === "day" && cur.date === day) return;
+  const occ = onDay(day).find(e => e.at === "day" && e.folder !== f);
+  const ch = [{ f, data: { ...undated(base(f)), at: "day", date: day, time: (cur && cur.time) || "19:00" } }];
+  if (occ) {
+    const o = undated(base(occ.folder));
+    if (cur && cur.at === "day" && cur.date >= todayIso()) ch.push({ f: occ.folder, data: { ...o, at: "day", date: cur.date, time: occ.time || "19:00" } });
+    else if (cur && cur.at === "queue") ch.push({ f: occ.folder, data: { ...o, at: "queue", order: cur.order } });
+    else ch.push({ f: occ.folder, data: { ...o, at: "queue", order: firstOrder() } });
+  }
+  act(occ ? `${shortT(f)} ↔ ${shortT(occ.folder)} (${dayLabel(day)})` : `${shortT(f)} → ${dayLabel(day)}`, ch);
+}
+function toQueue(f, index) {
+  const q = queueL().filter(e => e.folder !== f), i = Math.max(0, Math.min(index, q.length));
+  const order = !q.length ? 1000 : i === 0 ? q[0].order - 1000 : i === q.length ? q[i - 1].order + 1000 : (q[i - 1].order + q[i].order) / 2;
+  act(`${shortT(f)} → ${i === 0 ? "sıranın başı" : i === q.length ? "sıranın sonu" : "sırada " + (i + 1) + "."}`, [{ f, data: { ...undated(base(f)), at: "queue", order } }]);
+}
+function toSpare(f) { const s = spareL().filter(e => e.folder !== f); act(`${shortT(f)} → yedek`, [{ f, data: { ...undated(base(f)), at: "spare", order: (s.length ? s[s.length - 1].order : 0) + 1000 } }]); }
+function unplan(f) { act(`${shortT(f)} takvimden çıkarıldı`, [{ f, data: null }]); }
+function markPosted(f) { const c = entryOf(f), d = c && c.at === "day" && c.date <= todayIso() ? c.date : todayIso(); act(`${shortT(f)} paylaşıldı ✓ (${dayLabel(d)})`, [{ f, data: { ...base(f), at: "posted", date: d } }]); }
+function markNotPosted(f) { act(`${shortT(f)} paylaşılmadı`, [{ f, data: { ...base(f), at: "day" } }]); }
+function setField(f, k, v) { const e = base(f); if (v) e[k] = v; else delete e[k]; act(`${shortT(f)}: ${k === "time" ? "saat" : k === "url" ? "link" : "not"} kaydedildi`, [{ f, data: e }]); }
+function fillEmpty() {
+  const days = kWeeks().flatMap(m => [0, 1, 2, 3, 4, 5, 6].map(i => kAdd(m, i))).filter(d => d >= todayIso() && isSlot(d) && !onDay(d).length);
+  const q = queueL(), ch = days.slice(0, q.length).map((d, i) => ({ f: q[i].folder, data: { ...undated(base(q[i].folder)), at: "day", date: d, time: "19:00" } }));
+  if (!ch.length) return kToast("Doldurulacak boş gün ya da sırada post yok");
+  act(`${ch.length} boş gün sıradan dolduruldu`, ch);
+}
+
+// ---- GitHub ----
+async function ghGet(token) {
+  const h = { Accept: "application/vnd.github+json" };
+  if (token) h.Authorization = "Bearer " + token;
+  const r = await fetch(`${GH_FILE}?ref=${encodeURIComponent(GH_REF)}`, { headers: h, cache: "no-store" });
+  if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
+  const j = await r.json();
+  return { sha: j.sha, cal: JSON.parse(b64dec(j.content)) };
+}
+async function flush() {
+  clearTimeout(saveTimer);
+  if (saving || !PENDING.length) return;
+  const token = getToken();
+  if (!token) { SAVE = { state: "nokey", at: "", err: "" }; kStatus(); return; }
+  saving = true; SAVE.state = "saving"; kStatus();
+  const batch = PENDING.slice();
   try {
-    const r = await fetch(`${GH_FILE}?ref=${encodeURIComponent(GH_REF)}`, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-    if (!r.ok) return;
-    const cal = await r.json();
-    if (JSON.stringify(cal) !== JSON.stringify(CAL)) { CAL = cal; applyPlan(); tabs(); grid(); }
+    for (let attempt = 0; ; attempt++) {
+      const { sha, cal } = await ghGet(token);
+      const m = toDocs(cal); batch.forEach(p => applyChanges(m, p.changes));
+      const out = fromDocs(m, cal);
+      const msg = batch.length === 1 ? "Takvim: " + batch[0].label : `Takvim: ${batch.length} değişiklik (${batch.map(p => p.label).join("; ").slice(0, 200)})`;
+      const r = await fetch(GH_FILE, { method: "PUT", headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, content: b64enc(JSON.stringify(out, null, 1) + "\n"), sha, branch: GH_REF }) });
+      if ((r.status === 409 || r.status === 422) && attempt < 3) continue;
+      if ([401, 403, 404].includes(r.status)) throw Object.assign(new Error("anahtar geçersiz ya da yazma izni yok"), { status: r.status });
+      if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
+      PENDING = PENDING.slice(batch.length); store.set(PENDING_KEY, PENDING);
+      DOCS = toDocs(out); PENDING.forEach(p => applyChanges(DOCS, p.changes)); CAL = fromDocs(DOCS, out); applyPlan();
+      const n = new Date(); SAVE = { state: PENDING.length ? "wait" : "ok", at: `${pad2(n.getHours())}:${pad2(n.getMinutes())}`, err: "" };
+      saving = false; kRender();
+      if (PENDING.length) saveTimer = setTimeout(flush, 600);
+      return;
+    }
+  } catch (e) {
+    saving = false;
+    SAVE = { state: [401, 403, 404].includes(e.status) ? "badkey" : "err", at: "", err: e.message };
+    kStatus();
+    if (SAVE.state === "err") saveTimer = setTimeout(flush, 15000);
+  }
+}
+async function refreshCal() {                         // the newest calendar.json (public, no key needed to read)
+  if (saving) return;
+  try {
+    const { cal } = await ghGet(getToken());
+    if (JSON.stringify(cal) === JSON.stringify(fromDocs(toDocs(CAL), CAL)) && !PENDING.length) return;
+    DOCS = toDocs(cal); PENDING.forEach(p => applyChanges(DOCS, p.changes)); CAL = fromDocs(DOCS, cal); applyPlan();
+    if (!kBusy()) { tabs(); grid(); }
   } catch {}
 }
+addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refreshCal(); if (PENDING.length) flush(); } });
+addEventListener("beforeunload", e => { if (PENDING.length && getToken()) { flush(); e.preventDefault(); e.returnValue = ""; } });
+
+// ---- the Takvim tab ----
+function kWeeks() {
+  const td = todayIso(), m0 = mondayOf(td);
+  const posted = all().filter(e => e.at === "posted").map(e => e.date).sort();
+  const oldest = posted.length ? mondayOf(posted[0]) : m0;
+  let first = kAdd(m0, -7 * VIEW.past); if (first < oldest) first = oldest;
+  let last = mondayOf(kAdd(td, 27 + 7 * VIEW.more));
+  const lp = all().filter(e => e.at === "day").map(e => e.date).sort().pop();
+  if (lp && lp > kAdd(last, 6)) last = mondayOf(lp);
+  const out = []; for (let m = first; m <= last; m = kAdd(m, 7)) out.push(m);
+  return out;
+}
+const kBusy = () => !!kDrag || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.closest("#kdrawer"));
+function kStatus() {
+  const el = document.getElementById("kstat"); if (!el) return;
+  const n = PENDING.length;
+  el.className = "k-stat k-s-" + SAVE.state;
+  el.innerHTML = SAVE.state === "saving" ? "Kaydediliyor…" : SAVE.state === "ok" ? (SAVE.at ? `Kaydedildi ✓ ${esc(SAVE.at)}` : "Güncel ✓")
+    : SAVE.state === "wait" ? `${n} değişiklik kaydedilecek…`
+    : SAVE.state === "nokey" ? `${n} değişiklik bu cihazda bekliyor · <button class="btn dark" data-key>Kaydetmek için anahtarı ekle</button>`
+    : SAVE.state === "badkey" ? `Anahtar çalışmadı (${esc(SAVE.err)}) · <button class="btn dark" data-key>Anahtarı yenile</button>`
+    : `Kaydedilemedi: ${esc(SAVE.err)} · <button class="btn" data-retry>Tekrar dene</button>`;
+  const u = document.getElementById("kundo"); if (u) u.disabled = !UNDO.length;
+}
+function kRender() {
+  if (group === "takvim" && !kBusy()) calendar(); else if (group === "takvim") kStatus(); else grid();
+  tabs(); kSheetFill();
+  if (kOpen) kDrawer();
+}
+function kTile(e, W) {
+  const it = item(e.folder), st = e.at === "posted" ? "posted" : e.date < todayIso() ? "missed" : "planned";
+  const k = st === "posted" ? "✓ paylaşıldı" : st === "missed" ? "paylaşıldı mı?" : kindOf(e) + " · " + (e.time || "19:00");
+  return `<div class="k-tile ${st}" data-f="${esc(e.folder)}" tabindex="0" role="button" aria-label="${esc(it.t + ", " + k)}">
+    <div class="k-im">${it.th ? `<img loading="lazy" src="${esc(it.th)}" alt="">` : ""}${st === "posted" ? '<span class="k-ok">✓</span>' : ""}${W.f[e.folder] ? `<span class="k-wdot" title="${esc(W.f[e.folder])}">!</span>` : ""}</div>
+    <div class="k-txt"><div class="k-nm">${esc(it.t)}</div><div class="k-kd">${esc(k)}</div></div>
+    ${st === "missed" ? '<button class="k-qok" data-ok title="Paylaşıldı olarak işaretle">✓ Paylaşıldı</button>' : ""}</div>`;
+}
 function calendar() {
-  const posted = (CAL.posts || []).filter(p => p.status === "posted").sort((a, b) => a.date.localeCompare(b.date));
-  const last = posted[posted.length - 1];
-  const next = (CAL.posts || []).filter(p => p.status !== "posted" && p.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
-  const tile = p => { const it = byFolder(p.folder); return `<a class="pl-t" href="${esc(PLAN_URL)}" target="_blank" rel="noopener"><span class="pl-im">${it && it.thumb ? `<img loading="lazy" src="${esc(it.thumb)}" alt="">` : ""}</span><b>${esc(dayLabel(p.date))}</b><small>${esc(it ? it.title : p.folder)}</small></a>`; };
+  document.body.classList.add("k-on");
+  const td = todayIso(), m0 = mondayOf(td), ws = kWeeks(), W = warnings(ws);
+  const posted = all().filter(e => e.at === "posted").sort((a, b) => a.date.localeCompare(b.date));
+  const lastP = posted[posted.length - 1], canOlder = posted.length && ws[0] > mondayOf(posted[0].date);
+  const cols = DAYN.map(d => SLOTS().includes(d) ? "minmax(0,1.25fr)" : "minmax(0,.62fr)").join(" ");
+  let h = `<div class="k-head"><div class="k-hl"><span id="kstat" class="k-stat"></span></div>
+    <div class="k-hr"><button class="btn" id="ktoday">Bugün</button><button class="btn" id="kundo">Geri al</button><button class="btn" id="kfill">Boş günleri sıradan doldur</button></div></div>
+    <div class="k-app"><section class="k-cal">
+    <div class="k-pastbar">${lastP ? `<span>Son paylaşılan: <b>${esc(dayLabel(lastP.date))} · ${esc(item(lastP.folder).t)}</b> ✓</span>` : "<span>Henüz paylaşılan yok</span>"}
+      ${canOlder ? '<button class="btn" id="kolder">Geçmiş haftaları göster</button>' : ""}${VIEW.past ? '<button class="btn" id="kpasthide">Geçmişi gizle</button>' : ""}</div>`;
+  for (const m of ws) {
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => kAdd(m, i));
+    const name = m === m0 ? "Bu hafta" : m === kAdd(m0, 7) ? "Gelecek hafta" : m === kAdd(m0, -7) ? "Geçen hafta" : "";
+    const slots = days.filter(d => isSlot(d) && d >= td), full = slots.filter(d => onDay(d).length);
+    h += `<section class="k-wk${m < m0 ? " past" : ""}"${m === m0 ? ' id="kthis"' : ""}><header class="k-wkh"><b>${esc(name || kRange(m))}</b>${name ? `<span class="k-rg">${esc(kRange(m))}</span>` : ""}
+      ${W.wk[m] ? `<span class="k-wn">${esc(W.wk[m])}</span>` : ""}${slots.length ? `<span class="k-cnt">${full.length}/${slots.length} dolu</span>` : ""}</header><div class="k-grid" style="grid-template-columns:${cols}">`;
+    for (const d of days) {
+      const past = d < td, slot = isSlot(d), es = onDay(d).filter(e => !(VIEW.hidePosted && e.at === "posted"));
+      const cls = ["k-d", slot ? "slot" : "off", past ? "past" : "", d === td ? "today" : "", es.length ? "" : "vacant"].filter(Boolean).join(" ");
+      const add = !past && slot && !es.some(e => e.at === "day") ? `<button class="k-add" data-pick="${d}" aria-label="${esc(dayLabel(d))} için post seç"><span>+</span></button>` : "";
+      h += `<div class="${cls}" data-day="${d}"><div class="k-dh"><span>${DAYN[dowOf(d)]}</span><span class="k-dn">${+d.slice(8)}</span>${d === td ? '<span class="k-tag">bugün</span>' : ""}</div>${es.map(e => kTile(e, W)).join("")}${add}</div>`;
+    }
+    h += `</div></section>`;
+  }
+  h += `<div class="k-more"><button class="btn" id="kmore">+1 hafta daha</button>${VIEW.more ? '<button class="btn" id="kless">−1 hafta</button>' : ""}</div></section>
+    <aside class="k-side" id="kside">${kSideHtml()}</aside></div>`;
   $("#grid").className = "";
-  $("#grid").innerHTML = `<div class="pl">
-    <h2>Takvim kendi sayfasında</h2>
-    <p>Sürükle bırak, sıra, yedekler, geçmiş haftalar ve "paylaşıldı" işareti orada. Her değişiklik anında kaydedilir; anahtar ya da kaydet düğmesi yok.</p>
-    <a class="btn dark pl-go" href="${esc(PLAN_URL)}" target="_blank" rel="noopener">Takvimi aç ↗</a>
-    ${last ? `<p class="pl-last">Son paylaşılan: <b>${esc(dayLabel(last.date))}</b> · ${esc((byFolder(last.folder) || {}).title || last.folder)} ✓</p>` : ""}
-    ${next.length ? `<h3>Sıradaki paylaşımlar</h3><div class="pl-row">${next.slice(0, 6).map(tile).join("")}</div>` : ""}
-    <p class="pl-note">Bu sitedeki takvim bilgileri (tarih, sıra, ✓) takvim sayfasının kopyasıdır; ajanlar çalıştıkça eşitlenir. Bir postu takvime eklemek için kartındaki + düğmesine bas.</p></div>`;
+  $("#grid").innerHTML = h;
   $("#empty").hidden = true;
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  on("kolder", () => { VIEW.past += 4; saveView(); calendar(); });
+  on("kpasthide", () => { VIEW.past = 0; saveView(); calendar(); });
+  on("kmore", () => { VIEW.more++; saveView(); calendar(); });
+  on("kless", () => { VIEW.more = Math.max(0, VIEW.more - 1); saveView(); calendar(); });
+  on("ktoday", () => { const w = document.getElementById("kthis"); if (w) { w.scrollIntoView({ block: "start" }); scrollBy(0, -document.querySelector("header").offsetHeight - 8); } });
+  on("kundo", undo); on("kfill", fillEmpty);
+  kSideBind(); kStatus(); kHeaderVar();
+}
+function kRow(f, i, extra, showBadge) {
+  const it = item(f), w = where(f);
+  const badge = showBadge ? (w ? (w.at === "posted" ? ["k-good", "✓ " + dShort(w.date)] : w.at === "day" || w.at === "missed" ? ["k-day", dShort(w.date)] : w.at === "queue" ? ["", "Sıra " + (w.i + 1)] : ["", "Yedek"]) : it.ap ? ["k-good", "✓ " + dShort(it.ap)] : null) : null;
+  return `<div class="k-row" data-f="${esc(f)}" tabindex="0" role="button">${i ? `<span class="k-no">${i}</span>` : ""}
+    <span class="k-th">${it.th ? `<img loading="lazy" src="${esc(it.th)}" alt="">` : ""}</span>
+    <span class="k-tx"><b>${esc(it.t)}</b><small>${esc(extra || kindOf(entryOf(f) || { folder: f }))}</small></span>
+    ${badge ? `<span class="k-badge ${badge[0]}">${esc(badge[1])}</span>` : ""}</div>`;
+}
+let kQuery = "", kPickQuery = "";
+function kSideHtml() {
+  return `<div class="k-tabs"><button class="k-tab${VIEW.tab === "queue" ? " on" : ""}" data-ktab="queue">Sıra <small>${queueL().length}</small></button>
+    <button class="k-tab${VIEW.tab === "spare" ? " on" : ""}" data-ktab="spare">Yedek <small>${spareL().length}</small></button>
+    <button class="k-tab${VIEW.tab === "all" ? " on" : ""}" data-ktab="all">Tüm postlar</button></div>
+    ${VIEW.tab === "all" ? `<div class="k-bar"><input type="search" id="kq" placeholder="Post ara" value="${esc(kQuery)}" autocomplete="off">
+      <button class="chip${VIEW.sideHidePosted ? " on" : ""}" id="khp">Paylaşılanları gizle</button><button class="chip${VIEW.sideHidePlanned ? " on" : ""}" id="khpl">Plandakileri gizle</button></div>` : ""}
+    <p class="k-hint">${VIEW.tab === "queue" ? "Bir güne sürükle ya da dokunup gün seç. Sıra içinde de sürüklenir." : VIEW.tab === "spare" ? "Yedekteki postlar sıraya ya da bir güne sürüklenebilir." : "Takvime eklemek için dokun ya da bir güne sürükle."}</p>
+    <div class="k-list ${VIEW.tab === "queue" ? "k-qlist" : VIEW.tab === "spare" ? "k-slist" : ""}" id="klist">${kListHtml()}</div>`;
+}
+function kListHtml() {
+  if (VIEW.tab === "queue") return queueL().map((e, i) => kRow(e.folder, i + 1)).join("") || '<p class="k-empty">Sıra boş.</p>';
+  if (VIEW.tab === "spare") return spareL().map(e => kRow(e.folder, 0, e.note || "")).join("") || '<p class="k-empty">Yedek yok.</p>';
+  const q = kQuery.trim().toLowerCase();
+  const list = CATALOG.filter(d => {
+    if (q && !(d.title + " " + d.path).toLowerCase().includes(q)) return false;
+    const e = entryOf(d.path);
+    if (VIEW.sideHidePosted && ((e && e.at === "posted") || (!e && AN_POSTED[d.path]))) return false;
+    if (VIEW.sideHidePlanned && e && (e.at === "day" || e.at === "queue")) return false;
+    return true;
+  });
+  return list.slice(0, 300).map(d => kRow(d.path, 0, "", true)).join("") || '<p class="k-empty">Eşleşen post yok.</p>';
+}
+function kSideBind() {
+  const s = document.getElementById("kside"); if (!s) return;
+  const q = document.getElementById("kq");
+  if (q) q.oninput = () => { kQuery = q.value; document.getElementById("klist").innerHTML = kListHtml(); };
+  const hp = document.getElementById("khp"); if (hp) hp.onclick = () => { VIEW.sideHidePosted = !VIEW.sideHidePosted; saveView(); kSide(); };
+  const hl = document.getElementById("khpl"); if (hl) hl.onclick = () => { VIEW.sideHidePlanned = !VIEW.sideHidePlanned; saveView(); kSide(); };
+}
+function kSide() { const s = document.getElementById("kside"); if (s) { s.innerHTML = kSideHtml(); kSideBind(); } const m = document.getElementById("kmbar"); if (m) m.querySelector("[data-m=queue] span").textContent = queueL().length; }
+function kHeaderVar() { document.body.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); }
+addEventListener("resize", () => { if (group === "takvim") kHeaderVar(); });
+
+// ---- the panel: one post, or what goes on an empty day ----
+let kOpen = null;
+function openPost(f) { kOpen = { f }; kDrawer(true); }
+function openPick(day) { kOpen = { day }; kPickQuery = ""; kDrawer(true); }
+function kClose() { kOpen = null; $("#kdrawer").hidden = true; $("#kscrim").hidden = true; document.body.classList.remove("k-sheet"); refreshPlanRow(); }
+function upcoming(n) { const out = []; for (let d = todayIso(); out.length < n; d = kAdd(d, 1)) if (isSlot(d)) out.push(d); return out; }
+function kDrawer(force) {
+  if (!kOpen) return;
+  const dv = $("#kdv"), el = document.activeElement;
+  if (!force && el && dv.contains(el) && /INPUT|TEXTAREA/.test(el.tagName)) return;
+  $("#kdrawer").hidden = false; $("#kscrim").hidden = false;
+  if (kOpen.key) return kKeyPanel();
+  if (kOpen.day) return kPick();
+  const f = kOpen.f, it = item(f), e = entryOf(f), W = warnings(kWeeks());
+  const posted = e && e.at === "posted", due = e && e.at === "day" && e.date <= todayIso(), wt = whereText(f);
+  const cls = posted || (!e && it.ap) ? "k-good" : e && e.at === "day" && e.date < todayIso() ? "k-bad" : "";
+  const chips = upcoming(16).map(d => {
+    const occ = onDay(d).find(x => x.folder !== f), cur = e && e.at === "day" && e.date === d, done = onDay(d).some(x => x.at === "posted");
+    return `<button class="k-dc${cur ? " cur" : ""}" data-day="${d}"${cur || done ? " disabled" : ""}>${occ && item(occ.folder).th ? `<img src="${esc(item(occ.folder).th)}" alt="">` : '<span class="k-e"></span>'}<span><b>${esc(dShort(d))}</b><small>${cur ? "burada" : done ? "paylaşıldı" : occ ? "yer değiştir" : "boş"}</small></span></button>`;
+  }).join("");
+  dv.innerHTML = `<div class="k-dtop"><span class="k-kd">${esc(kindOf(e || { folder: f }))}${it.y ? " · " + it.y : ""}</span><button class="k-x" data-kclose aria-label="Kapat">×</button></div>
+    <div class="k-dpost"><div class="k-im">${it.th ? `<img src="${esc(it.th)}" alt="">` : ""}</div><div><h2>${esc(it.t)}</h2><p class="k-meta">${esc(f)}</p><p class="k-where ${cls}">${esc(wt)}</p>${W.f[f] ? `<p class="k-warnl">${esc(W.f[f])}</p>` : ""}</div></div>
+    ${due ? '<button class="btn k-big k-good" data-a="post">✓ Paylaşıldı olarak işaretle</button>' : ""}
+    ${posted ? '<button class="btn k-big" data-a="unpost">Paylaşılmadı, geri al</button>' : ""}
+    ${posted ? "" : `<h3>${e && e.at === "day" ? "Başka güne taşı" : "Takvime koy"}</h3><div class="k-chips">${chips}</div>`}
+    <h3>Sıra ve yedek</h3><div class="k-acts">
+      <button class="btn" data-a="qhead">Sıranın başına</button><button class="btn" data-a="qend">Sıranın sonuna</button>
+      <button class="btn" data-a="spare"${e && e.at === "spare" ? " disabled" : ""}>Yedeğe</button>${e ? '<button class="btn k-danger" data-a="unplan">Takvimden çıkar</button>' : ""}</div>
+    ${e && !posted && !due ? '<button class="btn k-big" data-a="post">✓ Bugün paylaşıldı</button>' : ""}
+    ${e && (e.at === "day") ? `<label class="k-fld">Saat<input type="time" id="kftime" value="${esc(e.time || "19:00")}"></label>` : ""}
+    ${posted ? `<label class="k-fld">Instagram linki<input type="url" id="kfurl" placeholder="https://www.instagram.com/…" value="${esc(e.url || "")}"></label>` : ""}
+    ${e ? `<label class="k-fld">Not<textarea id="kfnote" rows="3">${esc(e.note || "")}</textarea></label>` : ""}
+    <button class="btn k-big" data-a="open">Postu aç</button>`;
+  dv.querySelectorAll(".k-dc").forEach(b => b.onclick = () => place(f, b.dataset.day));
+  dv.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === "post") markPosted(f); else if (a === "unpost") markNotPosted(f);
+    else if (a === "qhead") toQueue(f, 0); else if (a === "qend") toQueue(f, 1e9);
+    else if (a === "spare") toSpare(f); else if (a === "unplan") { unplan(f); kClose(); }
+    else if (a === "open") { kClose(); const d = byFolder(f); if (d) open(d); }
+  });
+  const bind = (id, k) => { const x = document.getElementById(id); if (x) x.onchange = () => setField(f, k, x.value.trim()); };
+  bind("kftime", "time"); bind("kfurl", "url"); bind("kfnote", "note");
+}
+function kPick() {
+  const day = kOpen.day, q = kPickQuery.trim().toLowerCase();
+  const m = f => !q || (item(f).t + " " + f).toLowerCase().includes(q);
+  const qs = queueL().filter(e => m(e.folder)), ss = spareL().filter(e => m(e.folder));
+  const others = q ? CATALOG.filter(d => !entryOf(d.path) && !AN_POSTED[d.path] && m(d.path)).slice(0, 40) : [];
+  const dv = $("#kdv"), keep = document.activeElement && document.activeElement.id === "kpq";
+  dv.innerHTML = `<div class="k-dtop"><h2 class="k-h2">${esc(dayLabel(day))}</h2><button class="k-x" data-kclose aria-label="Kapat">×</button></div>
+    <p class="k-kd">Bu gün ne paylaşılsın? Dokun, o güne girsin.</p>
+    <input type="search" id="kpq" class="k-in" placeholder="Bütün postlarda ara" value="${esc(kPickQuery)}" autocomplete="off">
+    <h3>Sıradakiler</h3><div class="k-list">${qs.map(e => kRow(e.folder, queueL().indexOf(e) + 1)).join("") || '<p class="k-empty">Eşleşen yok.</p>'}</div>
+    ${ss.length ? `<h3>Yedekler</h3><div class="k-list">${ss.map(e => kRow(e.folder, 0)).join("")}</div>` : ""}
+    ${q ? `<h3>Takvimde olmayanlar</h3><div class="k-list">${others.map(d => kRow(d.path, 0)).join("") || '<p class="k-empty">Eşleşen yok.</p>'}</div>` : ""}`;
+  dv.querySelectorAll(".k-row").forEach(r => r.onclick = () => { const f = r.dataset.f; kClose(); place(f, day); });
+  const inp = $("#kpq");
+  inp.oninput = () => { const p = inp.selectionStart; kPickQuery = inp.value; kPick(); const n = $("#kpq"); n.focus(); n.setSelectionRange(p, p); };
+  if (keep) inp.focus();
+}
+function kKeyPanel() {
+  const has = !!getToken();
+  $("#kdv").innerHTML = `<div class="k-dtop"><h2 class="k-h2">Bu cihazda bir kez: GitHub anahtarı</h2><button class="k-x" data-kclose aria-label="Kapat">×</button></div>
+    <p>Takvim değişikliklerini kaydetmek için her cihazda <b>bir kez</b> gerekiyor. Sonra bir daha sorulmaz; anahtar sadece bu tarayıcıda durur.</p>
+    <a class="btn dark k-big" href="${KEY_URL}" target="_blank" rel="noopener">1 · GitHub'da anahtar oluştur ↗</a>
+    <ol class="k-steps"><li>Açılan sayfada ad ve izin hazır gelir. <b>Repository access</b> kısmında <b>Only select repositories → insta.art</b> seç. (İzinlerde <b>Contents: Read and write</b> seçili olmalı.)</li>
+      <li>En altta <b>Generate token</b>'a bas, çıkan anahtarı kopyala.</li><li>Aşağıya yapıştır, <b>Kaydet</b>.</li></ol>
+    <input type="password" id="ktok" class="k-in" placeholder="github_pat_…" autocomplete="off">
+    <button class="btn dark k-big" id="ktoksave">2 · Kaydet</button>
+    ${has ? '<button class="btn k-big" id="ktokdel">Bu cihazdaki anahtarı sil</button>' : ""}
+    <p class="k-kd" id="kkeymsg">${has ? "Bu cihazda bir anahtar kayıtlı." : ""}</p>`;
+  $("#ktoksave").onclick = async () => {
+    const v = $("#ktok").value.trim(); if (!v) return;
+    $("#kkeymsg").textContent = "Deneniyor…";
+    try { await ghGet(v); setToken(v); kClose(); kToast("Anahtar kaydedildi"); SAVE.state = PENDING.length ? "wait" : "ok"; flush(); kStatus(); }
+    catch (e) { $("#kkeymsg").textContent = "Bu anahtarla GitHub'a ulaşılamadı (" + e.message + "). Kopyalarken eksik kalmış olabilir."; }
+  };
+  const del = document.getElementById("ktokdel"); if (del) del.onclick = () => { setToken(""); kClose(); kToast("Anahtar silindi"); };
+}
+let kToastT = 0;
+function kToast(m, canUndo) {
+  const t = $("#ktoast"); $("#ktmsg").textContent = m; $("#ktundo").hidden = !canUndo; t.hidden = false;
+  clearTimeout(kToastT); kToastT = setTimeout(() => { t.hidden = true; }, canUndo ? 6000 : 2600);
+}
+function refreshPlanRow() {
+  const r = document.getElementById("planrow"); if (!r) return;
+  r.querySelector("span").textContent = whereText(r.dataset.f);
+  r.querySelector("button").textContent = where(r.dataset.f) ? "Takvimde düzenle" : "Takvime ekle";
+}
+
+// ---- dragging: mouse at once, finger after a short press ----
+let kDrag = null, kPress = null, kSuppress = false, kTimer = 0;
+function kTarget(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  const tab = el.closest(".k-tab");
+  if (tab && tab.dataset.ktab !== "all") return { to: tab.dataset.ktab, el: tab };
+  const d = el.closest(".k-d[data-day]");
+  if (d) return d.dataset.day < todayIso() || onDay(d.dataset.day).some(e => e.at === "posted") ? null : { to: "day", day: d.dataset.day, el: d };
+  const list = el.closest("#klist");
+  if (list) {
+    if (VIEW.tab === "spare") return { to: "spare", el: list };
+    if (VIEW.tab !== "queue") return null;
+    const rows = [...list.querySelectorAll(".k-row")];
+    let i = rows.findIndex(r => { const b = r.getBoundingClientRect(); return y < b.top + b.height / 2; });
+    if (i < 0) i = rows.length;
+    return { to: "queue", index: i, el: rows[i] || list, end: i === rows.length };
+  }
+  return null;
+}
+function kBegin(f, src, x, y) {
+  const it = item(f), g = document.createElement("div"); g.className = "k-ghost";
+  g.innerHTML = `<div class="k-im">${it.th ? `<img src="${esc(it.th)}" alt="">` : ""}</div><b>${esc(it.t)}</b>`;
+  document.body.appendChild(g); src.classList.add("k-dragging");
+  kDrag = { f, src, g, x, y, tgt: null, mark: null, raf: 0 };
+  kMove(x, y);
+  const top = document.querySelector("header").getBoundingClientRect().bottom;
+  const tick = () => { if (!kDrag) return;
+    if (kDrag.y < top + 50) scrollBy(0, -14); else if (kDrag.y > innerHeight - 70) scrollBy(0, 14);
+    const L = document.getElementById("klist"); if (L) { const r = L.getBoundingClientRect(); if (kDrag.x > r.left && kDrag.x < r.right) { if (kDrag.y < r.top + 40 && kDrag.y > r.top - 10) L.scrollTop -= 10; else if (kDrag.y > r.bottom - 40 && kDrag.y < r.bottom + 10) L.scrollTop += 10; } }
+    kMove(kDrag.x, kDrag.y); kDrag.raf = requestAnimationFrame(tick); };
+  kDrag.raf = requestAnimationFrame(tick);
+}
+function kMove(x, y) {
+  if (!kDrag) return;
+  kDrag.x = x; kDrag.y = y; kDrag.g.style.left = x - 60 + "px"; kDrag.g.style.top = y - 70 + "px";
+  const t = kTarget(x, y);
+  if (kDrag.mark) kDrag.mark.classList.remove("k-over", "k-ins", "k-insend");
+  kDrag.tgt = t; kDrag.mark = t ? t.el : null;
+  if (kDrag.mark) kDrag.mark.classList.add(t.to === "queue" && t.index !== undefined ? (t.end ? "k-insend" : "k-ins") : "k-over");
+}
+function kEnd(ok) {
+  if (!kDrag) return;
+  const { f, src, g, tgt, mark, raf } = kDrag; kDrag = null;
+  cancelAnimationFrame(raf); g.remove(); src.classList.remove("k-dragging"); if (mark) mark.classList.remove("k-over", "k-ins", "k-insend");
+  if (ok && tgt) { if (tgt.to === "day") place(f, tgt.day); else if (tgt.to === "queue") toQueue(f, tgt.index === undefined ? 1e9 : tgt.index); else if (tgt.to === "spare") toSpare(f); }
+  else kRender();
+}
+const kDraggable = el => el.closest(".k-tile:not(.posted), #grid .k-row");
+document.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" || e.button !== 0 || group !== "takvim") return;
+  const el = kDraggable(e.target); if (!el || e.target.closest("button")) return;
+  kPress = { el, f: el.dataset.f, x: e.clientX, y: e.clientY };
+});
+document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  if (kDrag) return kMove(e.clientX, e.clientY);
+  if (kPress && Math.hypot(e.clientX - kPress.x, e.clientY - kPress.y) > 6) { kBegin(kPress.f, kPress.el, e.clientX, e.clientY); kPress = null; e.preventDefault(); }
+});
+document.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") return; if (kDrag) { kEnd(true); kSuppress = true; setTimeout(() => { kSuppress = false; }, 0); } kPress = null; });
+document.addEventListener("touchstart", e => {
+  if (group !== "takvim") return;
+  const el = kDraggable(e.target); if (!el || e.target.closest("button") || e.touches.length > 1) return;
+  const t = e.touches[0]; kPress = { el, f: el.dataset.f, x: t.clientX, y: t.clientY };
+  clearTimeout(kTimer); kTimer = setTimeout(() => { if (kPress) { try { navigator.vibrate && navigator.vibrate(12); } catch {} kBegin(kPress.f, kPress.el, kPress.x, kPress.y); kPress = null; } }, 380);
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  if (kDrag) { e.preventDefault(); kMove(t.clientX, t.clientY); return; }
+  if (kPress && Math.hypot(t.clientX - kPress.x, t.clientY - kPress.y) > 10) { clearTimeout(kTimer); kPress = null; }
+}, { passive: false });
+document.addEventListener("touchend", e => { clearTimeout(kTimer); if (kDrag) { e.preventDefault(); kEnd(true); } kPress = null; });
+document.addEventListener("touchcancel", () => { clearTimeout(kTimer); kEnd(false); kPress = null; });
+
+// ---- clicks and keys ----
+document.addEventListener("click", e => {
+  if (kSuppress) return;
+  const t = e.target;
+  if (t.closest("[data-kclose]") || t.id === "kscrim") { kClose(); kSheet(false); return; }
+  if (t.closest("[data-key]")) { kOpen = { key: true }; kDrawer(true); return; }
+  if (t.closest("[data-retry]")) { flush(); return; }
+  const ok = t.closest("[data-ok]"); if (ok) { markPosted(ok.closest(".k-tile").dataset.f); return; }
+  const pick = t.closest("[data-pick]"); if (pick) return openPick(pick.dataset.pick);
+  const tab = t.closest("[data-ktab]"); if (tab) { VIEW.tab = tab.dataset.ktab; saveView(); kSide(); kSheetFill(); return; }
+  const mb = t.closest("[data-m]"); if (mb) { VIEW.tab = mb.dataset.m; saveView(); kSheet(true); return; }
+  const card = t.closest(".k-tile, #grid .k-row, #kmsheet .k-row"); if (card) { kSheet(false); return openPost(card.dataset.f); }
+  const add = t.closest(".addb"); if (add) { e.preventDefault(); e.stopPropagation(); return openPost(add.dataset.f); }
+}, true);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && kOpen) { kClose(); kSheet(false); }
+  if (e.key === "Enter" && e.target.matches && e.target.matches(".k-tile, .k-row")) openPost(e.target.dataset.f);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && group === "takvim" && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); undo(); }
+});
+$("#ktundo").onclick = undo;
+// phone: the queue, spares and all posts come up from the bottom bar
+function kSheet(open) {
+  const s = $("#kmsheet");
+  if (!open) { s.hidden = true; if (!kOpen) $("#kscrim").hidden = true; return; }
+  s.hidden = false; $("#kscrim").hidden = false; kSheetFill();
+}
+function kSheetFill() { const s = $("#kmsheet"); if (s.hidden) return; s.innerHTML = kSideHtml().replace('id="klist"', 'id="klist-m"'); kSideBindIn(s); }
+function kSideBindIn(root) {
+  const q = root.querySelector("#kq"); if (q) q.oninput = () => { kQuery = q.value; root.querySelector(".k-list").innerHTML = kListHtml(); };
+  const hp = root.querySelector("#khp"); if (hp) hp.onclick = () => { VIEW.sideHidePosted = !VIEW.sideHidePosted; saveView(); kSheetFill(); };
+  const hl = root.querySelector("#khpl"); if (hl) hl.onclick = () => { VIEW.sideHidePlanned = !VIEW.sideHidePlanned; saveView(); kSheetFill(); };
 }
 applyPlan();
+setInterval(() => { if (!kBusy() && !saving) refreshCal(); }, 5 * 60 * 1000);
 
 // Feed: the profile grid as it will look on a chosen day, newest first,
 // 3 columns of 3:4 tiles like Instagram (covers already carry the white frame).
@@ -525,6 +1136,8 @@ function playbookV2View() {
 }
 
 function grid() {
+  document.body.classList.toggle("k-on", group === "takvim");
+  if (group !== "takvim") { kSheet(false); }
   const gridTab = !SPECIAL.includes(group);
   $("#q").style.display = gridTab ? "" : "none";
   $("#fPosted").hidden = !(gridTab || group === "takvim"); $("#fPlanned").hidden = !gridTab;
@@ -548,7 +1161,7 @@ function grid() {
     <div class="card" data-id="${d.id}">
       ${d.posted ? (t => `<span class="ok" data-tip="${esc(t)}" title="${esc(t)}">${ICON_OK}</span>`)(`paylaşıldı ${longDate(d.posted.date)}${d.posted.other ? " (bu eser, başka bir dosya)" : ""}`) : ""}
       <div class="thumb">${d.thumb ? `<img loading="lazy" src="${esc(d.thumb)}" alt="${esc(d.assetAlt?.[d.cover] || d.title)}">` : ""}${d.group === "recordings" ? "" : planBadge(d)}
-        ${d.group === "recordings" ? "" : `<a class="addb${where(d.path) ? " in" : ""}" href="${esc(planLink(d))}" target="_blank" rel="noopener" title="${where(d.path) ? "Takvimde aç" : "Takvime ekle"}">${where(d.path) ? "⋯" : "+"}</a>`}</div>
+        ${d.group === "recordings" ? "" : `<button class="addb${where(d.path) ? " in" : ""}" data-f="${esc(d.path)}" title="${where(d.path) ? "Takvimde düzenle" : "Takvime ekle"}">${where(d.path) ? "⋯" : "+"}</button>`}</div>
       ${d.date ? `<div class="d${d.date < today ? " past" : d.date === today ? " now" : ""}">${esc(short(d))}</div>` : ""}
       <div class="t">${esc(d.title)}</div>
       <div class="k">${esc(d.kind)}${d.slides.length > 1 ? " · " + d.slides.length : ""}</div>
@@ -630,7 +1243,7 @@ function open(it) {
   $("#view").innerHTML = `
     <div class="top"><div><h2>${esc(it.title)}</h2><div class="path">${it.when ? esc(it.when) + " · " : ""}${esc(it.kind)} · ${esc(it.path)}</div>
       ${it.note ? `<div class="path">${esc(it.note)}</div>` : ""}
-      ${it.group === "recordings" ? "" : `<div class="planrow" id="planrow" data-f="${esc(it.path)}"><span>${esc(whereText(it.path))}</span><a class="btn" id="planbtn" href="${esc(planLink(it))}" target="_blank" rel="noopener">${where(it.path) ? "Takvimde aç ↗" : "Takvime ekle ↗"}</a></div>`}
+      ${it.group === "recordings" ? "" : `<div class="planrow" id="planrow" data-f="${esc(it.path)}"><span>${esc(whereText(it.path))}</span><button class="btn" id="planbtn">${where(it.path) ? "Takvimde düzenle" : "Takvime ekle"}</button></div>`}
       ${it.posted ? `<div class="path" style="color:#1a9b3c">✓ paylaşıldı ${esc(longDate(it.posted.date))}${it.posted.other ? " (bu eser; paylaşılan dosya bu klasördeki değil)" : ""}${it.posted.url ? ` · <a href="${esc(it.posted.url)}" target="_blank" rel="noopener">Instagram'da aç</a>` : ""}</div>` : ""}</div>
       <button class="close" id="x">Kapat</button></div>
     ${bundle}${v}${s}
@@ -639,6 +1252,7 @@ function open(it) {
     ${textBlock("Alt text", it.alt, "t-alt")}
     ${it.notes ? `<details class="text"><summary>Notlar</summary><pre>${esc(it.notes)}</pre></details>` : ""}`;
   $("#x").onclick = () => $("#dlg").close();
+  if ($("#planbtn")) $("#planbtn").onclick = () => { $("#dlg").close(); openPost(it.path); };
   $("#view").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
     const t = document.getElementById(b.dataset.copy).textContent;
     try { await navigator.clipboard.writeText(t); toast("Kopyalandı"); }
@@ -664,7 +1278,7 @@ $("#fPlanned").onclick = () => { VIEW.hidePlanned = !VIEW.hidePlanned; saveView(
 tabs(); grid();
 netTime().then(() => { if (group === "takvim") calendar(); if (group === "feed") feed(); });
 refreshCal();
-setInterval(() => netTime().then(() => { if (group === "takvim") calendar(); }), 10 * 60 * 1000);
+setInterval(() => netTime().then(() => { if (group === "takvim" && !kBusy() && !kOpen) calendar(); }), 10 * 60 * 1000);
 if (location.hash) { const it = DATA.find(d => d.id === location.hash.slice(1)); if (it) open(it); }
 </script>
 </body>

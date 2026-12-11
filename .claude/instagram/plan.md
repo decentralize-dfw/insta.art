@@ -6,17 +6,14 @@ sekmeleri buradan okur). Saat her gün **19:00 Europe/Paris**. Reklam yok (voice
 
 ## Güncel takvim kuralı (Yiğit, 5 ve 11 Aralık 2026)
 
-- **Takvimin aslı claude.ai'deki "Paylaşım takvimi" sayfası:** https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR
-  Yiğit orada sürükleyip bırakır, sıraya ve yedeğe alır, ✓ ile paylaşıldı işaretler, geçmiş haftaları açar. Her değişiklik anında
-  sayfanın veritabanına kaydedilir (koleksiyon `plan`, klasör başına bir kayıt: `at` = day | posted | queue | spare, `date`, `time`,
-  `order`, `note`, `url`, `kind`, `work`). Anahtar ya da kurulum yok. Finder'daki Takvim sekmesi bu sayfaya açılır.
-- `calendar.json` bu sayfanın kopyası (finder'ın rozetleri, ✓'leri ve Feed buradan okur). **Değiştirmeden önce eşitle:**
-  ArtifactData `list` (collection `plan`, `out_dir` ile) → `python3 tools/plan_page.py pull <out_dir>`. Bir post paylaşıldıysa ya da
-  takvime bir şey eklenecekse önce sayfanın veritabanına yaz (ArtifactData `set`/`batch`, `if_version` ile), sonra pull et.
-- Yeni post klasörleri eklenince sayfanın kataloğunu yenile: `python3 tools/build_index.py` → `python3 tools/plan_page.py page` →
-  Artifact tool ile aynı url'ye yeniden yayınla (`build/plan/index.html` ve yeni `t/*.jpg` dosyaları).
-- Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir;
-  tarihsiz olanlar sırayla `queue`'da, yedekler `spare`'de. Aşağıdaki haftalık tablolar eski plandır.
+- Takvim **finder'ın Takvim sekmesinde** düzenlenir: bu haftanın pazartesisinden yaklaşık 1 ay, geçmiş haftalar düğmeyle açılır.
+  Kapaklar günlere, sıraya ve yedeğe sürüklenir; posta dokununca panel açılır (gün, ✓ paylaşıldı, sıra, yedek, saat, not, link).
+  Diğer sekmelerde kartın + düğmesi aynı paneli açar.
+- Her değişiklik birkaç saniye içinde `calendar.json`'a **doğrudan commit edilir** ("Takvim: …" mesajıyla). Yazmadan önce dosyanın
+  son hâli okunur, değişiklik onun üstüne uygulanır. Her cihazda bir kez GitHub anahtarı girilir; anahtarsız cihazdaki değişiklikler
+  o cihazda bekler. **Ajanlar `calendar.json`'u değiştirmeden önce her zaman en son hâli çeker; üstüne yazmaz.**
+- Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00. Tarihsiz olanlar sırayla `queue`'da, yedekler `spare`'de.
+  Paylaşılan her kayıt `"status": "posted"` taşır. Aşağıdaki haftalık tablolar eski plandır.
 
 ## Ritim: haftada 4 post, 2026 önde (Yiğit, 16 Kasım 2026)
 
