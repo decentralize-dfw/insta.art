@@ -29,7 +29,8 @@
   "posts/kopstal/7-fam-board-game-process",
   "posts/process-carousel/painstaking",
   "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details",
-  "posts/kopstal/s-t-lop-details"
+  "posts/kopstal/s-t-lop-details",
+  "posts/single/gary-grills-cooper"
  ],
  "posts": [
   {
@@ -215,16 +216,6 @@
    "work": "rorrim-futura",
    "note": "Paylaşıldı (Yiğit, 11 Aralık): Çarşamba 9 Aralık, müzikli (Bernard Herrmann, Marnie). 2026 · acrylic on canvas · 100 × 80 cm · Bodrum.",
    "status": "posted"
-  },
-  {
-   "date": "2026-12-11",
-   "day": "Cum",
-   "time": "19:00",
-   "week": 5,
-   "kind": "tek",
-   "folder": "posts/single/gary-grills-cooper",
-   "work": "gary-grills-cooper",
-   "note": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir."
   }
  ],
  "queue": [
@@ -498,12 +489,13 @@
   }
  ],
  "spare_notes": {
-  "posts/process-carousel/painstaking": "1 Aralık haftalık planıyla 2026-12-04 tarihinden alındı; yeni tarih atanmadı.",
-  "posts/kopstal/7-fam-board-game-process": "1 Aralık haftalık planıyla 2026-12-03 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/single/gary-grills-cooper": "Playbook P1 tek resim, 2 sayfa (okunur resim). Rol dönüşüm. Duvar fotoğrafı varsa P2 (duvarda, editsiz) olarak da paylaşılabilir.",
+  "posts/kopstal/sept-neuf-footage": "Kayıt kalitesi düşük (Yiğit).",
   "posts/kopstal/7-fam-board-game-footage": "Kayıt kalitesi düşük (Yiğit, 23 Kasım). Yakında paylaşılmaz; profil oturunca belki.",
   "posts/kopstal/gary-grills-cooper-process": "23 Kasım slotu kullanıcının seçtiği Virgil müzikli V4 montajına ayrıldı. Gary süreç videosu korunuyor; yeni tarih atanmadı.",
-  "posts/kopstal/sept-neuf-footage": "Kayıt kalitesi düşük (Yiğit).",
   "posts/editorial/chairs": "1 Aralık haftalık planıyla 2026-12-02 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/kopstal/7-fam-board-game-process": "1 Aralık haftalık planıyla 2026-12-03 tarihinden alındı; yeni tarih atanmadı.",
+  "posts/process-carousel/painstaking": "1 Aralık haftalık planıyla 2026-12-04 tarihinden alındı; yeni tarih atanmadı.",
   "posts/kopstal/virgil-on-virtual-cage-final-final-finalv9-details": "1 Aralık haftalık planıyla 2026-12-05 tarihinden alındı; yeni tarih atanmadı.",
   "posts/kopstal/s-t-lop-details": "1 Aralık haftalık planıyla 2026-12-07 tarihinden alındı; yeni tarih atanmadı."
  }
