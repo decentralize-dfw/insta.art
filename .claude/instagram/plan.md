@@ -4,16 +4,19 @@ Hedef: takipçi az, o yüzden ilk iş **takipçi olmayanlara ulaşmak** (Reels s
 öneriler). Kurallar `voice.md`, tarihli liste `calendar.json` (finder'daki Takvim ve Feed
 sekmeleri buradan okur). Saat her gün **19:00 Europe/Paris**. Reklam yok (voice.md).
 
-## Güncel takvim kuralı (Yiğit, 5 Aralık 2026)
+## Güncel takvim kuralı (Yiğit, 5 ve 11 Aralık 2026)
 
-- Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00.
-- Takvim haftaları pazartesiden başlar; finder bugünden itibaren `window_days` (28) günü kapsayan haftaları gösterir (yaklaşık 1 ay).
-- `calendar.json` → `posts` içinde yalnızca paylaşılanlar ve bu pencerenin günleri tarihlidir. Geri kalan her şey
-  tarihsiz, sırasıyla `queue`'da; yedekler `spare`'de. Aşağıdaki haftalık tablolar eski plandır, sıra için `calendar.json` esastır.
-- Yiğit takvimi finder'daki Takvim sekmesinde sürükleyerek (ya da "taşı…" menüsüyle) düzenleyip **Kaydet**'le doğrudan
-  GitHub'a yazabilir. Bu yüzden `calendar.json`'u değiştirmeden önce her zaman en son hali çek; üstüne yazma.
-- Paylaşılan her kayıt `"status": "posted"` taşır.
-- Sitede Yiğit ayrıca: postu ✓ ile paylaşıldı işaretler (tarih o gün), saat, not ve Instagram linki (`url`) girer, postu takvimden sıraya, sıradan yedeğe alır ya da plandan çıkarır, diğer sekmelerden + ile takvime ekler. Hepsi `calendar.json`'a yazılır; kaydederken GitHub'daki son sürümle birleşir.
+- **Takvimin aslı claude.ai'deki "Paylaşım takvimi" sayfası:** https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR
+  Yiğit orada sürükleyip bırakır, sıraya ve yedeğe alır, ✓ ile paylaşıldı işaretler, geçmiş haftaları açar. Her değişiklik anında
+  sayfanın veritabanına kaydedilir (koleksiyon `plan`, klasör başına bir kayıt: `at` = day | posted | queue | spare, `date`, `time`,
+  `order`, `note`, `url`, `kind`, `work`). Anahtar ya da kurulum yok. Finder'daki Takvim sekmesi bu sayfaya açılır.
+- `calendar.json` bu sayfanın kopyası (finder'ın rozetleri, ✓'leri ve Feed buradan okur). **Değiştirmeden önce eşitle:**
+  ArtifactData `list` (collection `plan`, `out_dir` ile) → `python3 tools/plan_page.py pull <out_dir>`. Bir post paylaşıldıysa ya da
+  takvime bir şey eklenecekse önce sayfanın veritabanına yaz (ArtifactData `set`/`batch`, `if_version` ile), sonra pull et.
+- Yeni post klasörleri eklenince sayfanın kataloğunu yenile: `python3 tools/build_index.py` → `python3 tools/plan_page.py page` →
+  Artifact tool ile aynı url'ye yeniden yayınla (`build/plan/index.html` ve yeni `t/*.jpg` dosyaları).
+- Paylaşım günleri **Pazartesi, Çarşamba, Cuma, Cumartesi**, 19:00. Takvim bu haftanın pazartesisinden başlar, yaklaşık 1 ay gösterir;
+  tarihsiz olanlar sırayla `queue`'da, yedekler `spare`'de. Aşağıdaki haftalık tablolar eski plandır.
 
 ## Ritim: haftada 4 post, 2026 önde (Yiğit, 16 Kasım 2026)
 

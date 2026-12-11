@@ -524,7 +524,20 @@ video { width:100%; max-height:70dvh; background:#000; display:block; margin:12p
 pre { white-space:pre-wrap; word-wrap:break-word; background:var(--soft); padding:10px; margin:6px 0 0;
   font:13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 details summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-/* ---- plan: calendar editor, plan badges, save bar, sheets ---- */
+/* ---- plan badges, filters and the calendar link card ---- */
+.pl { max-width:760px; }
+.pl h2 { font-size:26px; line-height:1.1; margin:4px 0 8px; letter-spacing:-.01em; }
+.pl p { font-size:15px; margin:0 0 12px; }
+.pl .pl-go { font-size:16px; padding:12px 18px; margin:4px 0 14px; }
+.pl h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin:22px 0 8px; }
+.pl .pl-last, .pl .pl-note { color:var(--muted); font-size:13px; }
+.pl-row { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
+.pl-t { color:inherit; text-decoration:none; font-size:12px; }
+.pl-t .pl-im { display:block; aspect-ratio:4/5; background:var(--soft); overflow:hidden; margin-bottom:4px; }
+.pl-t img { width:100%; height:100%; object-fit:cover; display:block; }
+.pl-t b, .pl-t small { display:block; }
+.pl-t small { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+a.addb { text-decoration:none; color:inherit; }
 .chip { border:1px solid var(--line); background:#fff; color:#000; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; white-space:nowrap; }
 .chip.on { background:#000; color:#fff; border-color:#000; }
 .chip[hidden] { display:none; }
@@ -539,134 +552,10 @@ details summary { cursor:pointer; font-size:12px; text-transform:uppercase; lett
 .hidn { grid-column:1 / -1; font-size:12px; color:var(--muted); }
 .hidn a { color:inherit; }
 .planrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 0; font-size:13px; }
-.lastp { font-size:13px; margin:0 0 4px; cursor:pointer; }
-.lastp .okc { color:#1a9b3c; font-weight:700; }
-.caltools { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
-.caltools .btn { font-size:12px; padding:6px 10px; }
-.missed { border:2px solid #c0392b; padding:8px 10px; margin:0 0 14px; max-width:760px; }
-.missed h4 { margin:0 0 6px; font-size:13px; color:#c0392b; }
-.missed p { font-size:12px; color:var(--muted); margin:6px 0 0; }
-.qh { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin:22px 0 8px; font-weight:600; }
-.qh span { text-transform:none; letter-spacing:0; font-weight:400; color:var(--muted); font-size:12px; }
-.wkx { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
-.wkh { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em;
-  margin:14px 0 0; padding:8px 0 4px; border-top:2px solid #000; cursor:pointer; user-select:none; -webkit-user-select:none; }
-.wkh:first-child { margin-top:0; }
-.wkh .tg { width:12px; }
-.wkh .rng, .wkh .sum { text-transform:none; letter-spacing:0; font-weight:400; color:var(--muted); }
-.wkh .sum { margin-left:auto; }
-.wkh .wn { color:#c0392b; }
-.wkh.over, .wkmini.over { background:#f2f2f2; outline:2px dashed #000; outline-offset:2px; }
-.wkmini { display:flex; flex-wrap:wrap; gap:4px; padding:4px 0 6px; min-height:28px; align-items:center; }
-.wkmini img { width:30px; height:38px; object-fit:cover; display:block; background:var(--soft); }
-.day { border:1px solid var(--line); padding:6px; display:flex; gap:8px; background:#fff; min-height:78px; }
-.day .dh { width:64px; flex:none; font-size:12px; line-height:1.3; }
-.day .dh b { display:block; font-size:13px; }
-.day .dh span { color:var(--muted); }
-.day .db { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
-.day.off { background:var(--soft); border-color:var(--soft); }
-.day.off .dh { color:#999; }
-.day.next { border:2px solid #000; }
-.day.over, .spare.over { outline:2px dashed #000; outline-offset:-3px; background:#f2f2f2; }
-.day.thin { min-height:0; padding:4px 6px; }
-.day.thin .dh { width:auto; display:flex; gap:8px; align-items:baseline; }
-.day.thin .dh b { display:inline; font-size:12px; font-weight:500; }
-.day.thin .db { display:none; }
-.day.past { opacity:.6; }
-.slot0 { flex:1; display:flex; align-items:center; justify-content:flex-start; min-height:48px; padding:6px 8px; border:1px dashed #bbb;
-  color:var(--muted); font:inherit; font-size:12px; background:transparent; cursor:pointer; text-align:left; width:100%; }
-.slot0:hover { border-color:#000; color:#000; }
-.dtk { font-size:11px; color:#333; border-top:1px dashed #bbb; padding-top:3px; }
-.dg { display:flex; gap:8px; align-items:center; min-width:0; background:#fff; }
-.dg .no { width:22px; flex:none; text-align:right; font-size:11px; color:var(--muted); }
-.dg .th { width:52px; height:65px; flex:none; background:var(--soft); cursor:pointer; overflow:hidden; }
-.dg .th img { width:100%; height:100%; object-fit:cover; display:block; }
-.dg .tx { flex:1; min-width:0; font-size:12px; line-height:1.3; cursor:pointer; }
-.dg .tx b { display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.dg .tx .m { display:block; color:var(--muted); }
-.dg .tx .bd { display:inline-block; margin-top:2px; background:#000; color:#fff; font-size:11px; padding:0 4px; }
-.dg .tx .bd.ok { background:#1a9b3c; }
-.dg .tx .bd.miss { background:#c0392b; }
-.dg .tx .warn { display:block; color:#c0392b; font-size:11px; margin-top:2px; }
-.dg .ct { display:flex; gap:4px; align-items:center; flex:none; }
-.dg .ib { width:34px; height:40px; border:1px solid var(--line); background:#fff; font:inherit; font-size:17px; line-height:1; cursor:pointer; padding:0; color:#222; }
-.dg .ib:hover { border-color:#000; }
-.dg .ib.pst { color:#1a9b3c; font-weight:700; }
-.dg .ib.rm { color:#888; }
-.dg .hand { width:34px; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line);
-  font-size:18px; color:#444; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
-.dg.dragging { opacity:.3; }
-.dg.ghost { position:fixed; z-index:50; pointer-events:none; border:1px solid #000; padding:4px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
-.qlist, .slist, .plist { display:flex; flex-direction:column; gap:4px; max-width:760px; padding-bottom:3px; }
-.qlist .dg, .slist .dg, .missed .dg { border:1px solid var(--line); padding:4px 6px; }
-.qlist .dg.ins { box-shadow:0 -3px 0 #000; }
-.qlist.ins-end { box-shadow:0 3px 0 #000; }
-.spare { margin:18px 0 0; max-width:760px; }
-.spare summary { padding:8px 0; }
-.calhelp { font-size:12px; color:var(--muted); margin:16px 0 0; max-width:760px; }
-body.withbar main { padding-bottom:90px; }
-.savebar { position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center;
-  background:#000; color:#fff; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); font-size:13px; }
-.savebar[hidden] { display:none; }
-.savebar .sbm { flex:1 1 220px; }
-.savebar .btn { border-color:#fff; background:#000; color:#fff; }
-.savebar .btn.dark { background:#fff; color:#000; }
-.savebar .btn:disabled { opacity:.4; }
-.savebar .err { color:#ff8a8a; flex-basis:100%; }
-dialog.sheet { border:0; padding:0; width:100%; max-width:600px; max-height:92dvh; margin:auto; }
-dialog.sheet::backdrop { background:rgba(0,0,0,.5); }
-#sheetv { padding:16px; }
-#sheetv .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-#sheetv h2 { font-size:16px; margin:0; }
-#sheetv h4 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin:16px 0 6px; }
-#sheetv .sh { display:flex; gap:10px; min-width:0; }
-#sheetv .sh .th { width:56px; height:70px; flex:none; background:var(--soft); overflow:hidden; }
-#sheetv .sh .th img { width:100%; height:100%; object-fit:cover; display:block; }
-#sheetv .wh { font-size:13px; font-weight:600; margin-top:3px; }
-#sheetv .wh.ok { color:#1a9b3c; }
-.dchips { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:6px; }
-.dchip { display:flex; gap:6px; align-items:center; border:1px solid var(--line); background:#fff; padding:5px; font:inherit; font-size:12px; text-align:left; cursor:pointer; }
-.dchip:hover { border-color:#000; }
-.dchip img, .dchip .e { width:24px; height:30px; object-fit:cover; flex:none; background:var(--soft); display:block; }
-.dchip b { display:block; font-size:12px; }
-.dchip small { color:var(--muted); }
-.dchip.cur { border:2px solid #000; }
-.dchip:disabled { opacity:.45; cursor:default; }
-.fld { display:block; font-size:12px; color:var(--muted); margin:10px 0 0; }
-.fld input, .fld textarea { display:block; width:100%; margin-top:4px; border:1px solid var(--line); padding:8px; font:inherit; font-size:14px; color:#000; }
-.fld.inl { display:flex; gap:8px; align-items:center; }
-.fld.inl input { width:auto; margin:0; }
-.btn.warnb { color:#c0392b; border-color:#c0392b; }
-.prow { display:flex; gap:10px; align-items:center; border:1px solid var(--line); background:#fff; padding:5px 8px; font:inherit; text-align:left; cursor:pointer; width:100%; }
-.prow:hover { border-color:#000; }
-.prow .th { width:40px; height:50px; flex:none; background:var(--soft); overflow:hidden; }
-.prow .th img { width:100%; height:100%; object-fit:cover; display:block; }
-.prow .tx { min-width:0; }
-.prow b { display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.prow small { color:var(--muted); font-size:12px; }
-.steps { padding-left:20px; font-size:14px; }
-.steps li { margin:4px 0; }
-.tokin { width:100%; border:1px solid var(--fg); padding:9px 10px; font:inherit; margin:6px 0; }
-@media (max-width:700px) {           /* phone: tabs in one scrolling row; sheets come up from the bottom */
+@media (max-width:700px) {           /* phone: tabs in one scrolling row */
   #tabs { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -16px; padding:0 16px; }
   #tabs::-webkit-scrollbar { display:none; }
   #tabs .tab { flex:none; }
-  dialog.sheet { margin:auto 0 0; max-width:none; max-height:88dvh; }
-  .dg .ib, .dg .hand { width:32px; }
-}
-@media (min-width:900px) {
-  .wkx { grid-template-columns:repeat(7, minmax(0,1fr)); }
-  .wkh, .wkmini { grid-column:1 / -1; }
-  .day { flex-direction:column; min-height:130px; }
-  .day .dh { width:auto; }
-  .day.thin { min-height:130px; }
-  .day.thin .dh { display:block; }
-  .day.thin .dh b { display:block; font-size:13px; font-weight:600; }
-  .day .db .dg { flex-direction:column; align-items:stretch; }
-  .day .db .dg .th { width:100%; height:auto; aspect-ratio:4/5; }
-  .day .db .dg .ct { justify-content:space-between; }
-  .day .db .dg .ib, .day .db .dg .hand { width:auto; flex:1; height:32px; }
-  .day .slot0 { flex:1; }
 }
 .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--fg); color:var(--bg);
   padding:8px 14px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
@@ -682,8 +571,7 @@ dialog.sheet::backdrop { background:rgba(0,0,0,.5); }
 </header>
 <main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>Sonuç yok.</div></main>
 <dialog id="dlg"><div class="view" id="view"></div></dialog>
-<dialog id="sheet" class="sheet"><div id="sheetv"></div></dialog>
-<div class="savebar" id="savebar" hidden></div>
+
 <div class="toast" id="toast"></div>
 <script>
 const DATA = __DATA__;
@@ -716,7 +604,7 @@ const ICON_OK = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.
 function tabs() {
   const all = [["all", "Hepsi"], ...GROUPS.filter(([k]) => k === "analytics" || UNCOUNTED.includes(k) || DATA.some(d => inGroup(d, k)))];
   const count = k => UNCOUNTED.includes(k) ? "" : k === "analytics" ? AN.posts.length
-    : k === "takvim" ? (WORK.posts || []).filter(p => p.status !== "posted" && p.date >= todayIso()).length
+    : k === "takvim" ? (CAL.posts || []).filter(p => p.status !== "posted" && p.date >= todayIso()).length
     : DATA.filter(d => inGroup(d, k)).length;
   $("#tabs").innerHTML = all.map(([k, n]) =>
     `<button class="tab${k === group ? " on" : ""}" data-g="${k}">${esc(n)} <span style="opacity:.6">${count(k)}</span></button>`).join("");
@@ -764,87 +652,49 @@ function status(d) {
   if (diff === 1) return ["", "yarın"];
   return ["", diff + " gün"];
 }
-// ===== Plan: calendar.json edited on the page =====
-// BASE is the version the edits started from, WORK what the page shows and edits. Saving merges
-// WORK into the newest calendar.json on GitHub (three-way), so changes made elsewhere are kept.
+// ===== Plan (read-only here) =====
+// The calendar is edited on its own claude.ai page (PLAN_URL): drag and drop, queue, spares, past
+// weeks, "posted"; every change saves there at once. calendar.json is its copy, synced by the agents
+// (tools/plan_page.py pull); this site shows it as plan badges, checks and the Feed, and links to the page.
+const PLAN_URL = "https://claude.ai/artifact/UBkdHBYk1Cd4Gp2vHtTjnR";
 let CAL = __CAL__;
-let BASE = clone(CAL), WORK = clone(CAL), HIST = [];
-let CAL_SRC = "sayfadaki kopya", REMOTE_NEWER = false, SAVING = false, SAVE_ERR = "", DRAFT_RESTORED = false;
 const GH_FILE = "https://api.github.com/repos/decentralize-dfw/insta.art/contents/.claude/instagram/calendar.json";
 const GH_REF = "claude/friendly-feynman-0pciu5";
-const TOKEN_KEY = "insta_art_gh_token", DRAFT_KEY = "insta_art_plan_draft", VIEW_KEY = "insta_art_view";
-function clone(o) { return JSON.parse(JSON.stringify(o)); }
-const J = JSON.stringify;
+const VIEW_KEY = "insta_art_view";
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
-const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
-const VIEW = Object.assign({ hidePosted: false, hidePlanned: false, collapsed: {}, extraWeeks: 0, spareOpen: false }, store.get(VIEW_KEY, {}));
+const VIEW = Object.assign({ hidePosted: false, hidePlanned: false }, store.get(VIEW_KEY, {}));
 const saveView = () => store.set(VIEW_KEY, VIEW);
-const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
-const b64enc = s => { const b = new TextEncoder().encode(s); let t = ""; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(t); };
-const DATED = ["date", "day", "time", "week"];
 const byFolder = f => DATA.find(d => d.path === f && d.group !== "recordings");
 const dowOf = iso => (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7;
 const dayLabel = iso => `${DAYN[dowOf(iso)]} ${+iso.slice(8)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
 const todayIso = () => (NOW || parisParts(new Date())).date;
-const mondayOf = iso => addDays(iso, -dowOf(iso));
-const calSlots = () => WORK.days || ["Pzt", "Çrş", "Cum", "Cmt"];
-const isSlot = iso => calSlots().includes(DAYN[dowOf(iso)]);
-const titleOf = f => { const it = byFolder(f); return it ? it.title : f.split("/").pop(); };
-const thumbOf = f => { const it = byFolder(f); return it && it.thumb ? it.thumb : ""; };
-const yearOf = f => { const it = byFolder(f); const m = it && (it.caption.split("\n")[1] || "").match(/\b(19|20)\d{2}\b/); return m ? +m[0] : 0; };
-const workKey = e => e.work || (byFolder(e.folder) || {}).work || titleOf(e.folder).toLowerCase();
+const planLink = d => PLAN_URL + "#add-" + d.id;
 const AN_POSTED = Object.fromEntries((AN.posts || []).filter(p => p.folder).map(p =>
   [p.folder, { date: p.date, url: p.url || "", video: p.video || "", other: p.same_file === false }]));
-
-// where each folder sits in a calendar: p = dated (posted or planned), q = queue, s = spares
-function idx(cal) {
-  const m = new Map();
-  (cal.posts || []).forEach(p => m.set(p.folder, { loc: "p", e: p }));
-  (cal.queue || []).forEach(q => m.set(q.folder, { loc: "q", e: q }));
-  (cal.spare || []).forEach(f => m.set(f, { loc: "s" }));
-  return m;
-}
-function moved(a, b) {                               // items of b whose order changed against a (not in their longest common run)
-  const A = a.filter(x => b.includes(x)), B = b.filter(x => a.includes(x));
-  const L = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
-  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--)
-    L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  const keep = new Set();
-  for (let i = 0, j = 0; i < A.length && j < B.length;)
-    if (A[i] === B[j]) { keep.add(A[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
-  return new Set(B.filter(x => !keep.has(x)));
-}
-const planParts = c => J([c.posts || [], c.queue || [], c.spare || [], c.spare_notes || {}]);
-const same = (a, b) => planParts(a) === planParts(b);
-const dirty = () => !same(BASE, WORK);
-function changeCount() {                            // moved or edited posts, +1 if the queue was reordered
-  const a = idx(BASE), b = idx(WORK), sig = x => x && J([x.loc, x.e || null]);
-  const n = [...new Set([...a.keys(), ...b.keys()])].filter(f => sig(a.get(f)) !== sig(b.get(f))).length;
-  const qa = (BASE.queue || []).map(q => q.folder), qb = (WORK.queue || []).map(q => q.folder);
-  const common = f => qa.includes(f) && qb.includes(f);
-  return n + (J(qa.filter(common)) !== J(qb.filter(common)) ? 1 : 0) || (dirty() ? 1 : 0);
-}
-function where(f) {                                  // for badges and the sheet
-  const p = (WORK.posts || []).find(x => x.folder === f);
+function where(f) {
+  const p = (CAL.posts || []).find(x => x.folder === f);
   if (p) return p.status === "posted" ? { at: "posted", date: p.date, e: p } : p.date < todayIso() ? { at: "missed", date: p.date, e: p } : { at: "day", date: p.date, e: p };
-  const qi = (WORK.queue || []).findIndex(x => x.folder === f);
-  if (qi >= 0) return { at: "queue", i: qi, e: WORK.queue[qi] };
-  if ((WORK.spare || []).includes(f)) return { at: "spare" };
+  const qi = (CAL.queue || []).findIndex(x => x.folder === f);
+  if (qi >= 0) return { at: "queue", i: qi, e: CAL.queue[qi] };
+  if ((CAL.spare || []).includes(f)) return { at: "spare" };
   return null;
 }
 function whereText(f) {
   const w = where(f);
-  if (!w) return "Planda değil";
-  return w.at === "posted" ? "Paylaşıldı · " + dayLabel(w.date) : w.at === "missed" ? "Tarihi geçti, paylaşılmadı · " + dayLabel(w.date)
+  if (!w) return "Takvimde yok";
+  return w.at === "posted" ? "Paylaşıldı · " + dayLabel(w.date) : w.at === "missed" ? "Tarihi geçti · " + dayLabel(w.date)
     : w.at === "day" ? "Takvimde · " + dayLabel(w.date) + " " + (w.e.time || "19:00") : w.at === "queue" ? `Sırada · ${w.i + 1}.` : "Yedekte";
 }
-
-// the plan -> the date and check fields of every post, so badges, Feed and checks follow it
-function applyPlan() {
-  const by = Object.fromEntries((WORK.posts || []).map(p => [p.folder, p]));
+function planBadge(d) {
+  const w = where(d.path);
+  if (!w || w.at === "posted") return "";
+  return w.at === "queue" ? `<span class="pb q">Sıra ${w.i + 1}</span>` : w.at === "spare" ? '<span class="pb s">Yedek</span>'
+    : `<span class="pb${w.at === "missed" ? " miss" : ""}">${esc(dayLabel(w.date))}</span>`;
+}
+function applyPlan() {                                // calendar dates and checks on every post
+  const by = Object.fromEntries((CAL.posts || []).map(p => [p.folder, p]));
   for (const d of DATA) {
     if (d.group === "recordings") continue;
     const c = by[d.path];
@@ -857,501 +707,30 @@ function applyPlan() {
       : a || null;
   }
 }
-
-// ---- edits (each one can be undone) ----
-function edit(fn) {
-  const before = J(WORK);
-  fn();
-  if (J(WORK) === before) return;
-  HIST.push(before); if (HIST.length > 100) HIST.shift();
-  changed();
-}
-function changed() {
-  (WORK.posts || []).sort((a, b) => a.date.localeCompare(b.date));
-  store.set(DRAFT_KEY, dirty() ? { base: BASE, work: WORK, at: Date.now() } : null);
-  applyPlan(); rerender();
-}
-function undo() { if (!HIST.length) return; WORK = JSON.parse(HIST.pop()); changed(); toast("Geri alındı"); }
-function discard() { if (!dirty() || !confirm("Kaydedilmemiş değişiklikler silinsin mi?")) return; WORK = clone(BASE); HIST = []; changed(); }
-function rerender() { tabs(); grid(); savebar(); if ($("#sheet").open && SHEET) SHEET(); refreshPlanRow(); }
-
-function guessKind(it) {
-  if (!it) return "reel-detay";
-  const p = it.path, many = it.slides.length > 1;
-  if (/light-study/.test(p)) return "reel-ışık";
-  if (/footage/.test(p)) return "reel-kayıt";
-  if (/-model$/.test(p)) return "reel-model";
-  if (p.startsWith("posts/portfolio")) return "reel-portfolyo";
-  if (it.videos.length && it.kind !== "carousel") return /process|stop-motion/.test(p) ? "reel-süreç" : "reel-detay";
-  if (p.startsWith("posts/process-carousel")) return "carousel-süreç";
-  if (p.startsWith("posts/editorial") || (p.startsWith("posts/milan") && many)) return "carousel-editorial";
-  return many ? "carousel-detay" : "tek";
-}
-function newEntry(f) {
-  const it = byFolder(f), e = { kind: guessKind(it), folder: f };
-  if (it && it.work) e.work = it.work;
-  const n = (WORK.spare_notes || {})[f]; if (n) e.note = n;
-  return e;
-}
-const weekNo = iso => Math.floor(dayDiff(WORK.week1_monday || iso, iso) / 7) + 1;
-function dated(e, iso) { const { date, day, time, week, ...rest } = e; return { date: iso, day: DAYN[dowOf(iso)], time: time || "19:00", week: weekNo(iso), ...rest }; }
-function undated(e) { const { date, day, time, week, status, url, ...rest } = e; return status === "ready" ? { ...rest, status } : rest; }
-function detach(f) {                                 // take f out of the plan; returns the entry and where it was
-  WORK.posts = WORK.posts || []; WORK.queue = WORK.queue || []; WORK.spare = WORK.spare || [];
-  let i = WORK.posts.findIndex(p => p.folder === f);
-  if (i >= 0) { const e = WORK.posts.splice(i, 1)[0]; return { e, from: { at: e.status === "posted" ? "posted" : "day", date: e.date } }; }
-  i = WORK.queue.findIndex(q => q.folder === f);
-  if (i >= 0) return { e: WORK.queue.splice(i, 1)[0], from: { at: "queue", i } };
-  i = WORK.spare.indexOf(f);
-  if (i >= 0) { WORK.spare.splice(i, 1); return { e: newEntry(f), from: { at: "spare", i } }; }
-  return { e: newEntry(f), from: { at: "none" } };
-}
-const pendingOn = iso => (WORK.posts || []).filter(p => p.date === iso && p.status !== "posted");
-function placeDay(f, iso) {
-  if (iso < todayIso()) return toast("Geçmiş bir güne konmaz");
-  edit(() => {
-    const occ = pendingOn(iso).find(p => p.folder !== f);
-    const { e, from } = detach(f);
-    if (occ) {                                       // the day was taken: the two swap places
-      const { e: o } = detach(occ.folder);
-      if (from.at === "day" && from.date >= todayIso()) WORK.posts.push(dated(o, from.date));
-      else if (from.at === "queue") WORK.queue.splice(from.i, 0, undated(o));
-      else WORK.queue.unshift(undated(o));
-    }
-    const { status, ...rest } = e;
-    WORK.posts.push(dated(status === "ready" ? { ...rest, status } : rest, iso));
-  });
-}
-function toQueue(f, i) {
-  edit(() => {
-    const cur = (WORK.queue || []).findIndex(q => q.folder === f);
-    if (cur >= 0 && cur < i) i--;
-    const { e } = detach(f);
-    WORK.queue.splice(Math.max(0, Math.min(i, WORK.queue.length)), 0, undated(e));
-  });
-}
-function toSpare(f) {
-  edit(() => {
-    const { e } = detach(f);
-    WORK.spare.push(f);
-    if (e.note) WORK.spare_notes = { ...(WORK.spare_notes || {}), [f]: e.note };
-  });
-}
-function unplan(f) { edit(() => { detach(f); }); toast("Plandan çıkarıldı · Geri al: Ctrl+Z ya da alttaki çubuk"); }
-function markPosted(f, iso) {
-  edit(() => {
-    const { e, from } = detach(f);
-    const d = iso || ((from.at === "day") && from.date <= todayIso() ? from.date : todayIso());
-    WORK.posts.push(dated({ ...e, status: "posted" }, d));
-  });
-}
-function unmarkPosted(f) { edit(() => { const p = WORK.posts.find(x => x.folder === f); if (p) delete p.status; }); }
-function setField(f, k, v) {
-  edit(() => {
-    const e = (WORK.posts || []).find(x => x.folder === f) || (WORK.queue || []).find(x => x.folder === f);
-    if (!e) return;
-    if (v === "" || v == null) delete e[k]; else e[k] = v;
-  });
-}
-function fillEmpty(days) {
-  let n = 0;
-  edit(() => {
-    for (const iso of days) {
-      if (iso < todayIso() || !isSlot(iso) || (WORK.posts || []).some(p => p.date === iso) || !(WORK.queue || []).length) continue;
-      WORK.posts.push(dated(WORK.queue.shift(), iso)); n++;
-    }
-  });
-  toast(n ? `${n} gün sıradan dolduruldu` : "Doldurulacak boş gün ya da sırada post yok");
-}
-
-// ---- the window: weeks from Monday, covering window_days from today (+ weeks added on this device) ----
-function windowDays() {
-  const td = todayIso(), mon = mondayOf(td);
-  let weeks = Math.ceil((dowOf(td) + (WORK.window_days ?? 28)) / 7) + (VIEW.extraWeeks || 0);
-  const last = (WORK.posts || []).filter(p => p.status !== "posted").map(p => p.date).sort().pop();
-  if (last && last > addDays(mon, weeks * 7 - 1)) weeks = Math.floor(dayDiff(mon, last) / 7) + 1;   // never hide a dated post
-  return Array.from({ length: weeks * 7 }, (_, i) => addDays(mon, i));
-}
-function warnings(days) {
-  const w = { f: {}, wk: {} }, from = addDays(days[0], -7), to = days[days.length - 1];
-  const ents = (WORK.posts || []).filter(p => p.date >= from && p.date <= to);
-  for (const a of ents) {
-    if (a.status === "posted" || a.date < todayIso()) continue;
-    const k = workKey(a);
-    const twin = ents.filter(b => b !== a && workKey(b) === k && Math.abs(dayDiff(b.date, a.date)) <= 6);
-    if (twin.length) (w.f[a.folder] = w.f[a.folder] || []).push(`aynı eser ${dayLabel(twin[0].date)} günü de var`);
-  }
-  for (let i = 0; i < days.length; i += 7) {
-    const wk = days.slice(i, i + 7), arch = ents.filter(p => p.date >= wk[0] && p.date <= wk[6] && yearOf(p.folder) && yearOf(p.folder) <= 2020);
-    if (arch.length > 1) w.wk[wk[0]] = `${arch.length} arşiv eseri (kural: haftada 1)`;
-  }
-  return w;
-}
-
-// ---- GitHub ----
-async function fetchCal(token) {
-  const h = { Accept: "application/vnd.github+json" };
-  if (token) h.Authorization = "Bearer " + token;
-  const r = await fetch(`${GH_FILE}?ref=${encodeURIComponent(GH_REF)}`, { headers: h, cache: "no-store" });
-  if (!r.ok) throw new Error("GitHub " + r.status);
-  const j = await r.json();
-  return { sha: j.sha, cal: JSON.parse(b64dec(j.content)) };
-}
-async function refreshCal() {
+async function refreshCal() {                         // the newest copy on GitHub (public, no key)
   try {
-    const { cal } = await fetchCal(getToken());
-    CAL_SRC = "GitHub'dan, canlı";
-    if (!same(cal, BASE)) {
-      if (!dirty()) { CAL = cal; BASE = clone(cal); WORK = clone(cal); HIST = []; applyPlan(); }
-      else REMOTE_NEWER = true;
-    } else { CAL = cal; BASE.tasks = cal.tasks; WORK.tasks = cal.tasks; }
-  } catch { CAL_SRC = "sayfadaki kopya (GitHub'a ulaşılamadı)"; }
-  rerender();
-}
-// three-way merge: what the user changed (BASE -> WORK) is applied on top of the newest version
-function merge3(base, mine, latest) {
-  const take = (src, out) => { out.posts = clone(src.posts || []); out.queue = clone(src.queue || []); out.spare = clone(src.spare || []);
-    if (src.spare_notes) out.spare_notes = clone(src.spare_notes); return out; };
-  if (same(base, latest)) return take(mine, clone(latest));
-  const B = idx(base), M = idx(mine), L = idx(latest), out = clone(latest);
-  out.posts = out.posts || []; out.queue = out.queue || []; out.spare = out.spare || [];
-  const qf = c => (c.queue || []).map(q => q.folder);
-  const reordered = new Set([...moved(qf(base), qf(mine)), ...moved(base.spare || [], mine.spare || [])]);
-  const touched = [...new Set([...B.keys(), ...M.keys()])].filter(f => J(B.get(f)) !== J(M.get(f)) || reordered.has(f));
-  const remotePosted = f => { const l = L.get(f), m = M.get(f); return l && l.loc === "p" && l.e.status === "posted" && !(m && m.loc === "p" && m.e.status === "posted"); };
-  const moving = touched.filter(f => !remotePosted(f));
-  for (const f of moving) { out.posts = out.posts.filter(p => p.folder !== f); out.queue = out.queue.filter(q => q.folder !== f); out.spare = out.spare.filter(x => x !== f); }
-  const entry = f => {                               // the user's entry, with fields only the remote changed kept
-    const m = clone(M.get(f).e), b = B.get(f) && B.get(f).e, l = L.get(f) && L.get(f).e;
-    if (!b || !l) return m;
-    for (const k of new Set([...Object.keys(b), ...Object.keys(l)]))
-      if (!DATED.includes(k) && J(b[k]) !== J(l[k]) && J(b[k]) === J(m[k])) { if (l[k] === undefined) delete m[k]; else m[k] = clone(l[k]); }
-    return m;
-  };
-  const mine_ = (loc, list, key) => moving.filter(f => M.get(f) && M.get(f).loc === loc).sort((a, b) => list.findIndex(x => key(x) === a) - list.findIndex(x => key(x) === b));
-  for (const f of mine_("p", mine.posts || [], x => x.folder)) out.posts.push(entry(f));
-  const after = (list, f, has) => {                  // insert after the nearest earlier item (in mine) that is still there
-    for (let i = list.indexOf(f) - 1; i >= 0; i--) { const at = has(list[i]); if (at >= 0) return at + 1; }
-    return 0;
-  };
-  for (const f of mine_("q", mine.queue || [], x => x.folder))
-    out.queue.splice(after(qf(mine), f, x => out.queue.findIndex(q => q.folder === x)), 0, entry(f));
-  for (const f of mine_("s", mine.spare || [], x => x))
-    out.spare.splice(after(mine.spare || [], f, x => out.spare.indexOf(x)), 0, f);
-  const bn = base.spare_notes || {}, mn = mine.spare_notes || {};
-  for (const k of new Set([...Object.keys(bn), ...Object.keys(mn)])) if (J(bn[k]) !== J(mn[k])) {
-    out.spare_notes = out.spare_notes || {}; if (mn[k] === undefined) delete out.spare_notes[k]; else out.spare_notes[k] = mn[k]; }
-  const seen = new Set();                             // one place per folder
-  out.posts = out.posts.filter(p => !seen.has(p.folder) && seen.add(p.folder));
-  out.queue = out.queue.filter(q => !seen.has(q.folder) && seen.add(q.folder));
-  out.spare = out.spare.filter(f => !seen.has(f) && seen.add(f));
-  out.posts.sort((a, b) => a.date.localeCompare(b.date));
-  return out;
-}
-async function savePlan() {
-  if (!dirty() || SAVING) return;
-  const token = getToken();
-  if (!token) return tokenSheet(true);
-  SAVING = true; SAVE_ERR = ""; savebar();
-  try {
-    for (let attempt = 0; ; attempt++) {
-      const { sha, cal } = await fetchCal(token);
-      const out = merge3(BASE, WORK, cal);
-      const r = await fetch(GH_FILE, { method: "PUT", headers: { Authorization: "Bearer " + token,
-        Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-        body: J({ message: "Takvim sitede düzenlendi", content: b64enc(JSON.stringify(out, null, 1) + "\n"), sha, branch: GH_REF }) });
-      if ((r.status === 409 || r.status === 422) && attempt < 2) continue;   // saved elsewhere in between: merge again
-      if ([401, 403, 404].includes(r.status)) throw new Error("anahtar geçersiz ya da yazma izni yok (" + r.status + ")");
-      if (!r.ok) throw new Error("GitHub " + r.status);
-      const merged = !same(cal, BASE);
-      CAL = out; BASE = clone(out); WORK = clone(out); HIST = []; REMOTE_NEWER = false; CAL_SRC = "GitHub'dan, canlı";
-      store.set(DRAFT_KEY, null);
-      SAVING = false; applyPlan(); rerender();
-      toast(merged ? "Kaydedildi · GitHub'daki yeni değişikliklerle birleştirildi" : "Kaydedildi");
-      return;
-    }
-  } catch (e) { SAVING = false; SAVE_ERR = "Kaydedilemedi: " + e.message; savebar(); }
-}
-
-// ---- save bar (every tab) ----
-function savebar() {
-  const b = $("#savebar"), on = dirty();
-  b.hidden = !on; document.body.classList.toggle("withbar", on);
-  if (!on) return;
-  const n = changeCount();
-  b.innerHTML = `<span class="sbm">${DRAFT_RESTORED ? "Taslak geri yüklendi · " : ""}${n} değişiklik kaydedilmedi${REMOTE_NEWER ? " · GitHub'da yeni sürüm var, kaydederken birleşir" : ""}</span>
-    <button class="btn dark" id="sbsave"${SAVING ? " disabled" : ""}>${SAVING ? "Kaydediliyor…" : "Kaydet"}</button>
-    <button class="btn" id="sbundo"${HIST.length ? "" : " disabled"}>Geri al</button>
-    <button class="btn" id="sbdrop">Vazgeç</button>${SAVE_ERR ? `<span class="err">${esc(SAVE_ERR)}</span>` : ""}`;
-  $("#sbsave").onclick = savePlan; $("#sbundo").onclick = undo; $("#sbdrop").onclick = discard;
-}
-
-// ---- sheets ----
-let SHEET = null;                                    // re-renders the open sheet after an edit
-function sheet(render) {
-  SHEET = render; render();
-  if (!$("#sheet").open) $("#sheet").showModal();
-}
-function closeSheet() { $("#sheet").close(); }
-function tokenSheet(thenSave) {
-  sheet(() => {
-    const has = !!getToken();
-    $("#sheetv").innerHTML = `<div class="top"><h2>GitHub anahtarı</h2><button class="close" data-x>Kapat</button></div>
-      <p>Takvimi kaydetmek için bir kez gerekiyor. Anahtar yalnızca bu cihazın tarayıcısında saklanır; sadece GitHub'a kaydederken kullanılır.</p>
-      <ol class="steps"><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> sayfasını aç.</li>
-      <li>Resource owner: <b>decentralize-dfw</b>. Repository access: <b>Only select repositories</b> → <b>insta.art</b>.</li>
-      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
-      <li>Generate token, çıkan anahtarı aşağıya yapıştır.</li></ol>
-      <input type="password" id="tok" class="tokin" placeholder="github_pat_…" autocomplete="off">
-      <div class="btns"><button class="btn dark" id="toksave">Anahtarı kaydet${thenSave ? " ve takvimi kaydet" : ""}</button>${has ? '<button class="btn" id="tokdel">Anahtarı bu cihazdan sil</button>' : ""}</div>
-      <p class="path">${has ? "Bu cihazda kayıtlı bir anahtar var." : "Bu cihazda kayıtlı anahtar yok."}</p>`;
-    $("#toksave").onclick = () => { const v = $("#tok").value.trim(); if (!v) return; setToken(v); closeSheet(); toast("Anahtar kaydedildi"); if (thenSave) savePlan(); else refreshCal(); };
-    if (has) $("#tokdel").onclick = () => { setToken(""); closeSheet(); toast("Anahtar silindi"); };
-  });
-}
-function dayChips(f, days) {                          // upcoming posting days, with what is on them
-  const cur = where(f);
-  return `<div class="dchips">${days.filter(iso => iso >= todayIso() && (isSlot(iso) || (WORK.posts || []).some(p => p.date === iso))).map(iso => {
-    const on = (WORK.posts || []).filter(p => p.date === iso), posted = on.some(p => p.status === "posted"), occ = on.find(p => p.folder !== f);
-    const isCur = cur && cur.date === iso && cur.at !== "posted";
-    return `<button class="dchip${isCur ? " cur" : ""}" data-day="${iso}"${posted || isCur ? " disabled" : ""}>
-      ${occ && thumbOf(occ.folder) ? `<img src="${esc(thumbOf(occ.folder))}" alt="">` : '<span class="e"></span>'}
-      <span><b>${esc(dayLabel(iso).replace(/ \S+$/, ""))}</b><small>${isCur ? "burada" : posted ? "paylaşıldı" : occ ? "yer değiştir" : "boş"}</small></span></button>`;
-  }).join("")}</div>`;
-}
-function planSheet(f) {
-  sheet(() => {
-    const w = where(f), it = byFolder(f), e = w && w.e;
-    const days = windowDays();
-    const k = (e && KIND[e.kind]) || KIND[guessKind(it)] || "";
-    const posted = w && w.at === "posted", datedNow = w && (w.at === "day" || w.at === "missed");
-    $("#sheetv").innerHTML = `<div class="top"><div class="sh"><div class="th">${thumbOf(f) ? `<img src="${esc(thumbOf(f))}" alt="">` : ""}</div>
-        <div><h2>${esc(titleOf(f))}</h2><div class="path">${esc(k)} · ${esc(f)}</div><div class="wh${posted ? " ok" : ""}">${esc(whereText(f))}</div></div></div>
-        <button class="close" data-x>Kapat</button></div>
-      ${posted ? `<div class="btns"><button class="btn" id="unpost">Paylaşılmadı, geri al</button></div>
-        <label class="fld">Instagram linki<input type="url" id="purl" placeholder="https://www.instagram.com/…" value="${esc((e && e.url) || "")}"></label>` : `
-      <h4>Güne koy</h4>${dayChips(f, days)}
-      <label class="fld inl">Başka gün<input type="date" id="odate" min="${todayIso()}"><button class="btn" id="odatego">Koy</button></label>
-      <h4>Sıra ve yedek</h4>
-      <div class="btns"><button class="btn" id="qhead">Sıranın başına</button><button class="btn" id="qend">Sıranın sonuna</button>
-        <button class="btn" id="tosp"${w && w.at === "spare" ? " disabled" : ""}>Yedeğe</button>${w ? '<button class="btn warnb" id="unpl">Plandan çıkar</button>' : ""}</div>
-      ${datedNow ? `<h4>Paylaşım</h4><div class="btns"><label class="fld inl">Saat<input type="time" id="ptime" value="${esc(e.time || "19:00")}"></label>
-        <button class="btn dark" id="post">✓ Paylaşıldı olarak işaretle</button></div>` : ""}
-      ${w && w.at === "queue" ? `<div class="btns"><button class="btn" id="postq">✓ Bugün paylaşıldı</button></div>` : ""}`}
-      ${e ? `<label class="fld">Not<textarea id="pnote" rows="3">${esc(e.note || "")}</textarea></label>` : ""}
-      <div class="btns"><button class="btn" id="popen">Postu aç</button></div>`;
-    const v = $("#sheetv");
-    v.querySelectorAll(".dchip").forEach(b => b.onclick = () => placeDay(f, b.dataset.day));
-    const on = (id, fn) => { const el = v.querySelector("#" + id); if (el) el.onclick = fn; };
-    on("odatego", () => { const d = $("#odate").value; if (d) placeDay(f, d); });
-    on("qhead", () => toQueue(f, 0)); on("qend", () => toQueue(f, 1e9)); on("tosp", () => toSpare(f));
-    on("unpl", () => { unplan(f); }); on("post", () => markPosted(f)); on("postq", () => markPosted(f, todayIso()));
-    on("unpost", () => unmarkPosted(f));
-    on("popen", () => { closeSheet(); const x = byFolder(f); if (x) open(x); });
-    const t = v.querySelector("#ptime"); if (t) t.onchange = () => setField(f, "time", t.value || "19:00");
-    const n = v.querySelector("#pnote"); if (n) n.onchange = () => setField(f, "note", n.value.trim());
-    const u = v.querySelector("#purl"); if (u) u.onchange = () => setField(f, "url", u.value.trim());
-  });
-}
-function pickSheet(iso) {                             // tap on an empty day: choose what goes there
-  let q = "";
-  sheet(() => {
-    const row = (f, extra) => `<button class="prow" data-f="${esc(f)}"><span class="th">${thumbOf(f) ? `<img loading="lazy" src="${esc(thumbOf(f))}" alt="">` : ""}</span>
-      <span class="tx"><b>${esc(titleOf(f))}</b><small>${esc(extra)}</small></span></button>`;
-    const match = f => !q || (titleOf(f) + " " + f).toLowerCase().includes(q);
-    const queue = (WORK.queue || []).filter(e => match(e.folder)).map((e, i) => row(e.folder, `sırada ${(WORK.queue || []).indexOf(e) + 1}. · ${KIND[e.kind] || ""}`)).join("");
-    const spare = (WORK.spare || []).filter(match).map(f => row(f, "yedek")).join("");
-    const inPlan = new Set([...(WORK.posts || []).map(p => p.folder), ...(WORK.queue || []).map(e => e.folder), ...(WORK.spare || [])]);
-    const rest = q ? DATA.filter(d => d.group !== "recordings" && !inPlan.has(d.path) && !d.posted && match(d.path)).slice(0, 40).map(d => row(d.path, d.kind + " · planda değil")).join("") : "";
-    $("#sheetv").innerHTML = `<div class="top"><h2>${esc(dayLabel(iso))} günü ne paylaşılsın?</h2><button class="close" data-x>Kapat</button></div>
-      <input type="search" id="pq" class="tokin" placeholder="ara (bütün postlar)" value="${esc(q)}">
-      <h4>Sıradakiler</h4><div class="plist">${queue || '<p class="path">Sırada eşleşen yok.</p>'}</div>
-      <details${q ? " open" : ""}><summary>Yedekler</summary><div class="plist">${spare || '<p class="path">Yok.</p>'}</div></details>
-      ${q ? `<h4>Planda olmayan postlar</h4><div class="plist">${rest || '<p class="path">Eşleşen yok.</p>'}</div>` : '<p class="path">Planda olmayan bir postu bulmak için yukarıda ara.</p>'}`;
-    $("#sheetv").querySelectorAll(".prow").forEach(b => b.onclick = () => { closeSheet(); placeDay(b.dataset.f, iso); });
-    const s = $("#pq"); s.oninput = () => { q = s.value.trim().toLowerCase(); const pos = s.selectionStart; SHEET(); const n = $("#pq"); n.focus(); n.setSelectionRange(pos, pos); };
-  });
-}
-
-// ---- the calendar tab ----
-function calCard(e, loc, extra = {}) {
-  const f = e.folder, posted = loc === "posted";
-  const meta = [KIND[e.kind] || (byFolder(f) || {}).kind || "", loc === "day" || loc === "missed" ? e.time || "19:00" : ""].filter(Boolean).join(" · ");
-  const rm = loc === "day" ? "Takvimden kaldır (sıranın başına)" : loc === "missed" ? "Sıranın başına" : loc === "queue" ? "Sıradan çıkar (yedeğe)" : loc === "spare" ? "Plandan çıkar" : "";
-  const canPost = (loc === "day" || loc === "missed") && e.date <= todayIso();
-  return `<div class="dg${posted ? " locked" : ""}" data-f="${esc(f)}" data-loc="${loc}">
-    ${extra.no ? `<span class="no">${extra.no}</span>` : ""}
-    <div class="th">${thumbOf(f) ? `<img loading="lazy" src="${esc(thumbOf(f))}" alt="">` : ""}</div>
-    <div class="tx"><b>${esc(titleOf(f))}</b><span class="m">${esc(meta)}</span>
-      ${posted ? '<span class="bd ok">✓ paylaşıldı</span>' : loc === "missed" ? `<span class="bd miss">${esc(dayLabel(e.date))} günüydü</span>` : e.status === "ready" ? '<span class="bd">hazır</span>' : ""}
-      ${(extra.warn || []).map(t => `<span class="warn">⚠ ${esc(t)}</span>`).join("")}</div>
-    <div class="ct">${canPost ? '<button class="ib pst" title="Paylaşıldı olarak işaretle">✓</button>' : ""}
-      <button class="ib more" title="Düzenle">⋯</button>${rm ? `<button class="ib rm" title="${esc(rm)}">×</button>` : ""}
-      ${posted ? "" : '<span class="hand" title="Sürükle">⠿</span>'}</div></div>`;
+    const r = await fetch(`${GH_FILE}?ref=${encodeURIComponent(GH_REF)}`, { headers: { Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+    if (!r.ok) return;
+    const cal = await r.json();
+    if (JSON.stringify(cal) !== JSON.stringify(CAL)) { CAL = cal; applyPlan(); tabs(); grid(); }
+  } catch {}
 }
 function calendar() {
-  const now = NOW || parisParts(new Date()), td = now.date;
-  const days = windowDays(), W = warnings(days);
-  const posts = WORK.posts || [];
-  const lastPosted = posts.filter(p => p.status === "posted").pop();
-  const missed = posts.filter(p => p.status !== "posted" && p.date < td);
-  const taskOf = {}; for (const t of (WORK.tasks || TASKS)) (taskOf[t.date] = taskOf[t.date] || []).push(t);
-  const nextIso = days.find(iso => iso >= td && posts.some(p => p.date === iso && p.status !== "posted"));
-  const span = (a, b) => `${+a.slice(8)} ${MONTHS[+a.slice(5, 7) - 1]} – ${+b.slice(8)} ${MONTHS[+b.slice(5, 7) - 1]}`;
-  let html = `<div class="now-line">Şimdi: ${esc(td)} ${esc(now.hm)} Paris (${NOW_SRC === "internet" ? "internetten" : "cihaz saati"}) · paylaşım günleri ${esc(calSlots().join(", "))}, 19:00 · takvim: ${esc(CAL_SRC)}</div>`;
-  if (lastPosted) html += `<div class="lastp" data-open="${esc(lastPosted.folder)}">Son paylaşılan: <b>${esc(dayLabel(lastPosted.date))}</b> · ${esc(titleOf(lastPosted.folder))} <span class="okc">✓</span></div>`;
-  html += `<div class="caltools"><button class="btn" id="cfill">Boş günleri sıradan doldur</button>
-    <button class="btn" id="cmore">+1 hafta</button>${VIEW.extraWeeks ? '<button class="btn" id="cless">−1 hafta</button>' : ""}
-    <button class="btn" id="cfold">${days.some((d, i) => i % 7 === 0 && VIEW.collapsed[d]) ? "Haftaları aç" : "Gelecek haftaları kapat"}</button>
-    <button class="btn" id="ctok">GitHub anahtarı${getToken() ? " ✓" : ""}</button></div>`;
-  if (missed.length) html += `<div class="missed"><h4>Tarihi geçti, paylaşıldı mı?</h4><div class="plist">${missed.map(e => calCard(e, "missed")).join("")}</div>
-    <p class="path">Paylaşıldıysa ✓, paylaşılmadıysa bir güne sürükle ya da × ile sıranın başına al.</p></div>`;
-  html += `<div class="wkx">`;
-  for (let w = 0; w < days.length / 7; w++) {
-    const wk = days.slice(w * 7, w * 7 + 7), mon = wk[0];
-    const label = w === 0 ? "Bu hafta" : w === 1 ? "Gelecek hafta" : `${w + 1}. hafta`;
-    const slotsIn = wk.filter(d => d >= td && isSlot(d)), filled = slotsIn.filter(d => posts.some(p => p.date === d));
-    const ents = posts.filter(p => p.date >= mon && p.date <= wk[6]);
-    const shut = !!VIEW.collapsed[mon];
-    html += `<div class="wkh${w === 0 ? " cur" : ""}${shut ? " shut" : ""}" data-week="${mon}"><span class="tg">${shut ? "▸" : "▾"}</span>${label}<span class="rng">${esc(span(mon, wk[6]))}</span>
-      <span class="sum">${slotsIn.length ? `${filled.length}/${slotsIn.length} dolu` : ""}${W.wk[mon] ? ` · <span class="wn">⚠ ${esc(W.wk[mon])}</span>` : ""}</span></div>`;
-    if (shut) {
-      html += `<div class="wkmini" data-week="${mon}">${ents.map(p => `<img src="${esc(thumbOf(p.folder))}" alt="" title="${esc(dayLabel(p.date) + " · " + titleOf(p.folder))}">`).join("") || '<span class="path">boş · buraya bırakılan post ilk boş güne girer</span>'}</div>`;
-      continue;
-    }
-    for (const iso of wk) {
-      const past = iso < td, slot = isSlot(iso);
-      if (past && VIEW.hidePosted) continue;
-      const on = posts.filter(p => p.date === iso && (!past || p.status === "posted") && !(VIEW.hidePosted && p.status === "posted"));
-      const rel = iso === td ? "bugün" : iso === addDays(td, 1) ? "yarın" : "";
-      const thin = !on.length && (past || !slot);
-      const tks = past ? "" : (taskOf[iso] || []).map(t => `<div class="dtk">görev · ${esc(t.short || t.text)}</div>`).join("");
-      const body = on.map(p => calCard(p, p.status === "posted" ? "posted" : past ? "missed" : "day", { warn: W.f[p.folder] })).join("")
-        + (!on.length && !thin ? `<button class="slot0" data-pick="${iso}">boş · + seç ya da sürükle</button>` : "");
-      html += `<div class="day${slot ? "" : " off"}${past ? " past" : ""}${thin ? " thin" : ""}${iso === nextIso ? " next" : ""}" data-day="${iso}">
-        <div class="dh"><b>${esc(dayLabel(iso))}</b><span>${esc(rel || (thin ? (past ? "geçti" : "paylaşım günü değil") : ""))}</span></div><div class="db">${body}${tks}</div></div>`;
-    }
-  }
-  html += `</div>`;
-  const queue = WORK.queue || [];
-  html += `<h3 class="qh">Sıradakiler <span>${queue.length} · tarihsiz, sırayla · üstteki ilk boş güne girer</span></h3><div class="qlist">${
-    queue.map((e, i) => calCard(e, "queue", { no: i + 1 })).join("") || '<div class="slot0">Sıra boş.</div>'}</div>`;
-  html += `<details class="spare"${VIEW.spareOpen ? " open" : ""}><summary>Yedekler (${(WORK.spare || []).length})</summary><div class="slist">${
-    (WORK.spare || []).map(f => calCard({ folder: f, kind: guessKind(byFolder(f)), note: (WORK.spare_notes || {})[f] }, "spare")).join("")}</div></details>`;
-  html += `<p class="calhelp">⠿ ile sürükle: bir güne (dolu güne bırakınca yer değiştirir), sıraya, yedeğe ya da kapalı bir haftanın başlığına. ⋯ düzenle (gün, saat, not, paylaşıldı). × kaldır. Diğer sekmelerde her kartın + düğmesi takvime ekler. Geri al: Ctrl+Z, kaydet: Ctrl+S.</p>`;
+  const posted = (CAL.posts || []).filter(p => p.status === "posted").sort((a, b) => a.date.localeCompare(b.date));
+  const last = posted[posted.length - 1];
+  const next = (CAL.posts || []).filter(p => p.status !== "posted" && p.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date));
+  const tile = p => { const it = byFolder(p.folder); return `<a class="pl-t" href="${esc(PLAN_URL)}" target="_blank" rel="noopener"><span class="pl-im">${it && it.thumb ? `<img loading="lazy" src="${esc(it.thumb)}" alt="">` : ""}</span><b>${esc(dayLabel(p.date))}</b><small>${esc(it ? it.title : p.folder)}</small></a>`; };
   $("#grid").className = "";
-  $("#grid").innerHTML = html;
+  $("#grid").innerHTML = `<div class="pl">
+    <h2>Takvim kendi sayfasında</h2>
+    <p>Sürükle bırak, sıra, yedekler, geçmiş haftalar ve "paylaşıldı" işareti orada. Her değişiklik anında kaydedilir; anahtar ya da kaydet düğmesi yok.</p>
+    <a class="btn dark pl-go" href="${esc(PLAN_URL)}" target="_blank" rel="noopener">Takvimi aç ↗</a>
+    ${last ? `<p class="pl-last">Son paylaşılan: <b>${esc(dayLabel(last.date))}</b> · ${esc((byFolder(last.folder) || {}).title || last.folder)} ✓</p>` : ""}
+    ${next.length ? `<h3>Sıradaki paylaşımlar</h3><div class="pl-row">${next.slice(0, 6).map(tile).join("")}</div>` : ""}
+    <p class="pl-note">Bu sitedeki takvim bilgileri (tarih, sıra, ✓) takvim sayfasının kopyasıdır; ajanlar çalıştıkça eşitlenir. Bir postu takvime eklemek için kartındaki + düğmesine bas.</p></div>`;
   $("#empty").hidden = true;
-  const g = $("#grid");
-  g.querySelectorAll(".dg .th, .dg .tx, [data-open]").forEach(el => el.onclick = () => {
-    const f = (el.closest("[data-f]") || el).dataset.f || el.dataset.open, it = byFolder(f); if (it) open(it); });
-  g.querySelectorAll(".dg .more").forEach(b => b.onclick = () => planSheet(b.closest(".dg").dataset.f));
-  g.querySelectorAll(".dg .pst").forEach(b => b.onclick = () => markPosted(b.closest(".dg").dataset.f));
-  g.querySelectorAll(".dg .rm").forEach(b => b.onclick = () => {
-    const c = b.closest(".dg"), f = c.dataset.f, loc = c.dataset.loc;
-    if (loc === "day" || loc === "missed") { toQueue(f, 0); toast("Sıranın başına alındı"); }
-    else if (loc === "queue") { toSpare(f); toast("Yedeğe alındı"); }
-    else if (loc === "spare") unplan(f);
-  });
-  g.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => pickSheet(b.dataset.pick));
-  g.querySelectorAll(".dg .hand").forEach(h => h.addEventListener("pointerdown", startDrag));
-  g.querySelectorAll(".wkh").forEach(h => h.onclick = () => { const m = h.dataset.week; VIEW.collapsed[m] = !VIEW.collapsed[m]; saveView(); calendar(); });
-  const sp = g.querySelector("details.spare"); sp.ontoggle = () => { VIEW.spareOpen = sp.open; saveView(); };
-  $("#cfill").onclick = () => fillEmpty(days);
-  $("#cmore").onclick = () => { VIEW.extraWeeks = (VIEW.extraWeeks || 0) + 1; saveView(); calendar(); };
-  if ($("#cless")) $("#cless").onclick = () => { VIEW.extraWeeks = Math.max(0, (VIEW.extraWeeks || 0) - 1); saveView(); calendar(); };
-  $("#cfold").onclick = () => { const anyShut = days.some((d, i) => i % 7 === 0 && VIEW.collapsed[d]);
-    VIEW.collapsed = {}; if (!anyShut) days.forEach((d, i) => { if (i % 7 === 0 && i >= 14) VIEW.collapsed[d] = true; }); saveView(); calendar(); };
-  $("#ctok").onclick = () => tokenSheet(false);
 }
-
-// ---- dragging (pointer events: mouse and finger; the ⠿ handle does not scroll the page) ----
-function dropTarget(x, y) {
-  const el = document.elementFromPoint(x, y);
-  if (!el) return null;
-  const wk = el.closest(".wkh.shut, .wkmini");
-  if (wk) return { to: "week", mon: wk.dataset.week, el: wk };
-  const day = el.closest(".day");
-  if (day) return day.dataset.day < todayIso() || (WORK.posts || []).some(p => p.date === day.dataset.day && p.status === "posted") ? null : { to: "day", iso: day.dataset.day, el: day };
-  const q = el.closest(".qlist");
-  if (q) {
-    const items = [...q.querySelectorAll(".dg")];
-    let i = items.findIndex(it => { const r = it.getBoundingClientRect(); return y < r.top + r.height / 2; });
-    if (i < 0) i = items.length;
-    return { to: "queue", index: i, el: items[i] || q, end: i === items.length };
-  }
-  const s = el.closest(".spare");
-  if (s) return { to: "spare", el: s };
-  return null;
-}
-function drop(f, t) {
-  if (t.to === "day") placeDay(f, t.iso);
-  else if (t.to === "queue") toQueue(f, t.index);
-  else if (t.to === "spare") toSpare(f);
-  else if (t.to === "week") {
-    const free = Array.from({ length: 7 }, (_, i) => addDays(t.mon, i)).find(d => d >= todayIso() && isSlot(d) && !(WORK.posts || []).some(p => p.date === d));
-    if (free) { placeDay(f, free); toast(dayLabel(free) + " gününe kondu"); } else toast("Bu haftada boş paylaşım günü yok");
-  }
-}
-function startDrag(e) {
-  if (e.button > 0) return;
-  e.preventDefault();
-  const card = e.currentTarget.closest(".dg"), f = card.dataset.f;
-  const r = card.getBoundingClientRect();
-  const ghost = card.cloneNode(true);
-  ghost.classList.add("ghost");
-  Object.assign(ghost.style, { width: r.width + "px", left: r.left + "px", top: r.top + "px" });
-  document.body.appendChild(ghost);
-  card.classList.add("dragging");
-  const dx = e.clientX - r.left, dy = e.clientY - r.top;
-  let tgt = null, mark = null, px = e.clientX, py = e.clientY, raf = 0;
-  const top = document.querySelector("header").getBoundingClientRect().bottom;
-  const bottom = innerHeight - ($("#savebar").hidden ? 0 : $("#savebar").offsetHeight);
-  const paint = () => {
-    tgt = dropTarget(px, py);
-    if (mark) mark.classList.remove("over", "ins", "ins-end");
-    mark = tgt ? tgt.el : null;
-    if (mark) mark.classList.add(tgt.to === "queue" ? (tgt.end ? "ins-end" : "ins") : "over");
-  };
-  const onMove = ev => { px = ev.clientX; py = ev.clientY; ghost.style.left = px - dx + "px"; ghost.style.top = py - dy + "px"; paint(); };
-  const tick = () => { const up = py < top + 60, down = py > bottom - 60;
-    if (up) scrollBy(0, -16); else if (down) scrollBy(0, 16); if (up || down) paint(); raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick);
-  const onUp = ev => {
-    cancelAnimationFrame(raf);
-    removeEventListener("pointermove", onMove); removeEventListener("pointerup", onUp); removeEventListener("pointercancel", onUp);
-    ghost.remove(); card.classList.remove("dragging"); if (mark) mark.classList.remove("over", "ins", "ins-end");
-    if (ev.type === "pointerup" && tgt) drop(f, tgt);
-  };
-  addEventListener("pointermove", onMove); addEventListener("pointerup", onUp); addEventListener("pointercancel", onUp);
-}
-
-// ---- the post window and the grid cards ----
-function refreshPlanRow() {
-  const r = document.getElementById("planrow"); if (!r) return;
-  const f = r.dataset.f, w = where(f);
-  r.querySelector("span").textContent = whereText(f);
-  r.querySelector("button").textContent = w ? "Takvimde düzenle" : "Takvime ekle";
-}
-function planBadge(d) {
-  const w = where(d.path);
-  if (!w || w.at === "posted") return "";
-  return w.at === "queue" ? `<span class="pb q">Sıra ${w.i + 1}</span>` : w.at === "spare" ? '<span class="pb s">Yedek</span>'
-    : `<span class="pb${w.at === "missed" ? " miss" : ""}">${esc(dayLabel(w.date))}</span>`;
-}
-
-addEventListener("keydown", e => {
-  if (!(e.ctrlKey || e.metaKey)) return;
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
-  if (e.key.toLowerCase() === "s" && dirty()) { e.preventDefault(); savePlan(); }
-  else if (e.key.toLowerCase() === "z" && !e.shiftKey && !typing && HIST.length) { e.preventDefault(); undo(); }
-});
-addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
-(() => {                                             // unsaved edits from the last visit
-  const d = store.get(DRAFT_KEY, null);
-  if (d && d.base && d.work && !same(d.base, d.work)) { BASE = d.base; WORK = d.work; DRAFT_RESTORED = true; }
-  applyPlan();
-})();
+applyPlan();
 
 // Feed: the profile grid as it will look on a chosen day, newest first,
 // 3 columns of 3:4 tiles like Instagram (covers already carry the white frame).
@@ -1549,14 +928,14 @@ function grid() {
     <div class="card" data-id="${d.id}">
       ${d.posted ? (t => `<span class="ok" data-tip="${esc(t)}" title="${esc(t)}">${ICON_OK}</span>`)(`paylaşıldı ${longDate(d.posted.date)}${d.posted.other ? " (bu eser, başka bir dosya)" : ""}`) : ""}
       <div class="thumb">${d.thumb ? `<img loading="lazy" src="${esc(d.thumb)}" alt="${esc(d.assetAlt?.[d.cover] || d.title)}">` : ""}${d.group === "recordings" ? "" : planBadge(d)}
-        ${d.group === "recordings" ? "" : `<button class="addb${where(d.path) ? " in" : ""}" data-f="${esc(d.path)}" title="${where(d.path) ? "Takvimde düzenle" : "Takvime ekle"}">${where(d.path) ? "⋯" : "+"}</button>`}</div>
+        ${d.group === "recordings" ? "" : `<a class="addb${where(d.path) ? " in" : ""}" href="${esc(planLink(d))}" target="_blank" rel="noopener" title="${where(d.path) ? "Takvimde aç" : "Takvime ekle"}">${where(d.path) ? "⋯" : "+"}</a>`}</div>
       ${d.date ? `<div class="d${d.date < today ? " past" : d.date === today ? " now" : ""}">${esc(short(d))}</div>` : ""}
       <div class="t">${esc(d.title)}</div>
       <div class="k">${esc(d.kind)}${d.slides.length > 1 ? " · " + d.slides.length : ""}</div>
     </div>`).join("");
   $("#empty").hidden = items.length > 0;
   $("#grid").querySelectorAll(".card").forEach(c => c.onclick = () => open(DATA.find(d => d.id === c.dataset.id)));
-  $("#grid").querySelectorAll(".addb").forEach(b => b.onclick = e => { e.stopPropagation(); planSheet(b.dataset.f); });
+  $("#grid").querySelectorAll(".addb").forEach(b => b.onclick = e => e.stopPropagation());
   const sa = $("#showall"); if (sa) sa.onclick = e => { e.preventDefault(); VIEW.hidePosted = VIEW.hidePlanned = false; saveView(); grid(); };
 }
 
@@ -1631,7 +1010,7 @@ function open(it) {
   $("#view").innerHTML = `
     <div class="top"><div><h2>${esc(it.title)}</h2><div class="path">${it.when ? esc(it.when) + " · " : ""}${esc(it.kind)} · ${esc(it.path)}</div>
       ${it.note ? `<div class="path">${esc(it.note)}</div>` : ""}
-      ${it.group === "recordings" ? "" : `<div class="planrow" id="planrow" data-f="${esc(it.path)}"><span>${esc(whereText(it.path))}</span><button class="btn" id="planbtn">${where(it.path) ? "Takvimde düzenle" : "Takvime ekle"}</button></div>`}
+      ${it.group === "recordings" ? "" : `<div class="planrow" id="planrow" data-f="${esc(it.path)}"><span>${esc(whereText(it.path))}</span><a class="btn" id="planbtn" href="${esc(planLink(it))}" target="_blank" rel="noopener">${where(it.path) ? "Takvimde aç ↗" : "Takvime ekle ↗"}</a></div>`}
       ${it.posted ? `<div class="path" style="color:#1a9b3c">✓ paylaşıldı ${esc(longDate(it.posted.date))}${it.posted.other ? " (bu eser; paylaşılan dosya bu klasördeki değil)" : ""}${it.posted.url ? ` · <a href="${esc(it.posted.url)}" target="_blank" rel="noopener">Instagram'da aç</a>` : ""}</div>` : ""}</div>
       <button class="close" id="x">Kapat</button></div>
     ${bundle}${v}${s}
@@ -1640,7 +1019,6 @@ function open(it) {
     ${textBlock("Alt text", it.alt, "t-alt")}
     ${it.notes ? `<details class="text"><summary>Notlar</summary><pre>${esc(it.notes)}</pre></details>` : ""}`;
   $("#x").onclick = () => $("#dlg").close();
-  if ($("#planbtn")) $("#planbtn").onclick = () => planSheet(it.path);
   $("#view").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
     const t = document.getElementById(b.dataset.copy).textContent;
     try { await navigator.clipboard.writeText(t); toast("Kopyalandı"); }
@@ -1662,9 +1040,7 @@ $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") $("#dlg").
 $("#q").oninput = grid;
 $("#fPosted").onclick = () => { VIEW.hidePosted = !VIEW.hidePosted; saveView(); grid(); };
 $("#fPlanned").onclick = () => { VIEW.hidePlanned = !VIEW.hidePlanned; saveView(); grid(); };
-$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet" || e.target.closest("[data-x]")) closeSheet(); });
-$("#sheet").addEventListener("close", () => { SHEET = null; });
-savebar();
+
 tabs(); grid();
 netTime().then(() => { if (group === "takvim") calendar(); if (group === "feed") feed(); });
 refreshCal();
