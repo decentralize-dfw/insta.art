@@ -46,7 +46,14 @@
       216,
       696
     ],
-    "imageWidth": 1296
+    "imageWidth": 1296,
+    "imageHeight": 1728,
+    "sourceCrop": [
+      0,
+      255,
+      1152,
+      1791
+    ]
   },
   "assetAlt": {
     "reel.mp4": "Monday Blues by Yiğit Özen hangs on a white wall, seen at an angle. A pencil grid fills with blue walls and a crowd in vivid colours gathered at a long table. The gallery darkens. In daylight again, the painting comes apart in reverse, down to its first perspective lines. In black and white, blurred visitors pass in front of the finished work. The last image returns to the sketch.",
