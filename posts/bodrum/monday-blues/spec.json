@@ -25,6 +25,7 @@
   "covers": {
     "reel.mp4": "cover-reel.png"
   },
+  "coverVersion": "8dbfcc97",
   "coverLayout": {
     "background": "white",
     "placement": "top-left",

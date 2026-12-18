@@ -87,6 +87,7 @@ def item(folder, rel, group):
         **({"assetAlt": spec["assetAlt"]} if spec.get("assetAlt") else {}),
         **({"attachments": spec["attachments"]} if spec.get("attachments") else {}),
         "path": rel,
+        **({"coverVersion": spec["coverVersion"]} if spec.get("coverVersion") else {}),
         "title": title,
         "kind": kind,
         "videos": videos,
@@ -276,7 +277,8 @@ def thumb(it):
             im = im.convert("RGB")
             im.thumbnail((360, 640), Image.LANCZOS)
             im.save(dst, quality=82)
-    return "thumbs/" + name
+    version = it.get("coverVersion")
+    return "thumbs/" + name + ("?v=" + version if version else "")
 
 
 def recordings(folder, rel):
@@ -714,7 +716,8 @@ const MEDIA = __MEDIA__;
 const LFS = __LFS__;
 const url = (it, f) => f.endsWith(".mp4") && (MEDIA || it.vpath)
   ? (it.lfs ? LFS : MEDIA) + (it.vpath || it.path) + "/" + f
-  : it.path + "/" + f;
+  : it.path + "/" + f + (it.coverVersion && (f === it.cover || Object.values(it.covers || {}).includes(f))
+    ? "?v=" + encodeURIComponent(it.coverVersion) : "");
 
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
 
