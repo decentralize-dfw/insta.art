@@ -1,0 +1,75 @@
+{
+  "title": "Monday Blues",
+  "type": "reel",
+  "work": "monday-blues",
+  "collections": [
+    "editoryel"
+  ],
+  "videos": [
+    "reel.mp4"
+  ],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 1441,
+  "duration": 48.03333333333333,
+  "audio": true,
+  "artwork": {
+    "title": "Monday Blues",
+    "year": 2026,
+    "height_cm": 80,
+    "width_cm": 120,
+    "medium": "Acrylic on canvas"
+  },
+  "cover": "cover.png",
+  "covers": {
+    "reel.mp4": "cover-reel.png"
+  },
+  "coverLayout": {
+    "background": "white",
+    "placement": "top-left",
+    "margin": 0.1,
+    "imageWidthFraction": 0.6,
+    "visibleProfilePixels": [
+      2160,
+      2880
+    ],
+    "reelPixels": [
+      2160,
+      3840
+    ],
+    "profileImageOrigin": [
+      216,
+      216
+    ],
+    "reelImageOrigin": [
+      216,
+      696
+    ],
+    "imageWidth": 1296
+  },
+  "assetAlt": {
+    "reel.mp4": "Monday Blues by Yiğit Özen hangs on a white wall, seen at an angle. A pencil grid fills with blue walls and a crowd in vivid colours gathered at a long table. The gallery darkens. In daylight again, the painting comes apart in reverse, down to its first perspective lines. In black and white, blurred visitors pass in front of the finished work. The last image returns to the sketch.",
+    "cover.png": "A pool of light falls on Monday Blues in a dark gallery. Figures in red, yellow and blue sit along a table under a gridded ceiling. The vertical photograph sits in the upper left of a white cover.",
+    "cover-reel.png": "A pool of light falls on Monday Blues in a dark gallery. Figures in red, yellow and blue sit along a table under a gridded ceiling. The vertical photograph sits in the upper left of a white cover."
+  },
+  "attachments": [
+    {
+      "file": "cover.png",
+      "label": "Profil kapağı · 2160 × 2880 PNG"
+    },
+    {
+      "file": "cover-reel.png",
+      "label": "Reels kapağı · 2160 × 3840 PNG"
+    }
+  ],
+  "scheduled": false,
+  "videoSha256": "f8342d5bdf06d75c080ed2effe8e96e84d9e15d4a93f7666db72d80f26f75079",
+  "videoParts": {
+    "reel.mp4": {
+      "count": 42,
+      "chunkSize": 2332800,
+      "size": 97830652
+    }
+  }
+}

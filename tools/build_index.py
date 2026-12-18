@@ -27,6 +27,7 @@ GROUPS = [
     ("takvim", "Takvim"),
     ("feed", "Feed"),
     ("kopstal", "Kopstal reels"),
+    ("bodrum", "Bodrum Reels"),
     ("milan", "Milano reels"),
     ("editoryel", "Editöryel"),
     ("single", "Tekli post"),
@@ -42,7 +43,7 @@ GROUPS = [
     ("playbook", "Playbook"),
     ("playbook-v2", "Playbook V2"),
 ]
-NESTED = ("kopstal", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage",
+NESTED = ("kopstal", "bodrum", "milan", "editorial", "single", "details", "process-carousel", "portfolio", "recordings", "montage",
           "playbook")
 
 # Videos are served from the insta-art-archive repo (same paths under posts/),
@@ -89,6 +90,7 @@ def item(folder, rel, group):
         "title": title,
         "kind": kind,
         "videos": videos,
+        **({"videoParts": spec["videoParts"]} if spec.get("videoParts") else {}),
         **({"lfs": True} if spec.get("lfs") else {}),
         "cover": next((name for name in ("cover.png", "cover.jpg") if name in files), slides[0] if slides else ""),
         # a video can have its own cover: cover-<video name>.jpg (e.g. test versions)
@@ -1556,22 +1558,56 @@ function grid() {
 // fetched as soon as a post is opened and the tap shares what is ready.
 const cache = {};
 const canShareFiles = !!(navigator.canShare && navigator.share);
+// Split archive files are reassembled once, in order, for playback, sharing and download.
+async function archiveVideo(u, info) {
+  const parts = new Array(info.count);
+  let next = 0;
+  async function worker() {
+    while (next < parts.length) {
+      const i = next++;
+      const link = u + "." + String(i).padStart(3, "0");
+      const expected = Math.min(info.chunkSize, info.size - i * info.chunkSize);
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const r = await fetch(link, attempt ? {cache:"reload"} : {});
+          if (!r.ok) throw Error("HTTP " + r.status);
+          const b = await r.blob();
+          if (b.size !== expected) throw Error("Eksik video parçası");
+          parts[i] = b;
+          break;
+        } catch (err) {
+          if (attempt >= 2) throw err;
+          await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+        }
+      }
+    }
+  }
+  await Promise.all(Array.from({length: 5}, worker));
+  return new Blob(parts, {type:"video/mp4"});
+}
 function prep(it, f) {
   const u = url(it, f);
   if (!cache[u]) {
-    cache[u] = fetch(u).then(r => r.blob()).then(b => {
+    const info = MEDIA && it.videoParts?.[f];
+    const request = info ? archiveVideo(u, info) : fetch(u).then(r => r.blob());
+    cache[u] = request.then(b => {
       const type = f.endsWith(".mp4") ? "video/mp4" : (b.type || (f.endsWith(".png") ? "image/png" : "image/jpeg"));
       const file = new File([b], f, { type });
       cache[u].file = file; return file;
-    });
+    }).catch(err => { delete cache[u]; throw err; });
   }
   return cache[u];
 }
 function download(it, files) {
-  files.forEach(f => { const a = document.createElement("a"); a.href = url(it, f); a.download = f; document.body.appendChild(a); a.click(); a.remove(); });
+  files.forEach(f => { const a = document.createElement("a"); a.href = cache[url(it, f)]?.objectURL || url(it, f); a.download = f; document.body.appendChild(a); a.click(); a.remove(); });
 }
 function share(it, files) {
-  if (!canShareFiles) { download(it, files); return; }
+  if (!canShareFiles && !it.videoParts) { download(it, files); return; }
+  if (!canShareFiles) {
+    if (files.every(f => !it.videoParts[f] || cache[url(it, f)]?.objectURL)) download(it, files);
+    else toast("Video hazırlanıyor…");
+    return;
+  }
   const ready = files.map(f => (cache[url(it, f)] || {}).file);
   if (ready.every(Boolean)) {
     if (!navigator.canShare({ files: ready })) { download(it, files); return; }
@@ -1643,8 +1679,23 @@ function open(it) {
   armButtons(it);
   // raw.githubusercontent serves videos as octet-stream, which iPhone will not
   // play directly: fetch the file and play it from memory as video/mp4.
-  $("#view").querySelectorAll("video[data-file]").forEach(v =>
-    prep(it, v.dataset.file).then(file => { if (v.isConnected) v.src = URL.createObjectURL(file); }));
+  $("#view").querySelectorAll("video[data-file]").forEach(v => {
+    const f = v.dataset.file;
+    const link = it.videoParts?.[f] && v.nextElementSibling.querySelector("a[download]");
+    if (link) { link.removeAttribute("href"); link.textContent = "Video hazırlanıyor…"; }
+    prep(it, f).then(file => {
+      if (!v.isConnected) return;
+      const entry = cache[url(it, f)];
+      if (!entry.objectURL) entry.objectURL = URL.createObjectURL(file);
+      v.src = entry.objectURL;
+      if (link) { link.href = v.src; link.textContent = "İndir (" + f + ")"; }
+    }).catch(() => {
+      if (!link || !v.isConnected) return;
+      link.textContent = "Yeniden dene";
+      link.href = "#";
+      link.onclick = e => { e.preventDefault(); open(it); };
+    });
+  });
   $("#dlg").showModal();
   history.replaceState(null, "", "#" + it.id);
 }
